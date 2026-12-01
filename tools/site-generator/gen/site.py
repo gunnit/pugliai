@@ -15,6 +15,9 @@ GA_ID = 'G-L7711R1PDP'
 FORMCARRY = 'https://formcarry.com/s/xWKwXtJvS4C'
 # Applications use the configured PugliAI inbox; their source field identifies them.
 FORMCARRY_ACCELERATOR = FORMCARRY
+# The chat service (chatniuexa.onrender.com) answered 503 "Service Suspended" on
+# 1 Dec 2026. Set CHAT_ENABLED back to True once the service is running again.
+CHAT_ENABLED = False
 CHAT_WIDGET = '<script src="https://chatniuexa.onrender.com/widget.js" data-chatbot-id="cmm7mojtm0001fzrkekjpfh84" defer></script>'
 OG_IMAGE = SITE + '/src/assets/img/2026/og-pugliai-2026.jpg'
 OG_IMAGE_SIZE = ('1200', '630')
@@ -425,7 +428,7 @@ def shell(page, body_html):
         scripts += f'\n    <script src="{p}src/assets/js/form-security.js" defer></script>'
     if page.extra_scripts:
         scripts += '\n    ' + page.extra_scripts
-    if page.chat:
+    if page.chat and CHAT_ENABLED:
         scripts += '\n    ' + CHAT_WIDGET
     if not page.standalone_body:
         scripts += f'\n    <script type="module" src="{p}{versioned_asset("src/assets/js/cinematic/interior.js")}"></script>'
