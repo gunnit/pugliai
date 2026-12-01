@@ -13,10 +13,10 @@ TEMPLATES = Path(__file__).with_name('cinematic')
 
 
 META = {
-    'it': ('PugliAI — Consulenza AI, agenti e soluzioni on-premise',
-           'L’intelligenza artificiale al lavoro nella tua impresa. Consulenza, agenti AI e soluzioni sui tuoi server. Partiamo da un processo concreto.'),
-    'en': ('PugliAI — AI consulting, agents and on-premise solutions',
-           'Put artificial intelligence to work in your business. Consulting, AI agents and solutions on your own servers. Start with one real process.'),
+    'it': ('Agenti AI e consulenza AI per PMI | PugliAI',
+           'Agenti AI che riducono le ore su email, ordini e preventivi nelle PMI italiane. KPI nel contratto e sessione strategica gratuita di 45 minuti.'),
+    'en': ('AI agents and AI consulting for SMEs | PugliAI',
+           'AI agents that cut the hours Italian SMEs spend on emails, orders and quotes. KPIs in the contract and a free 45-minute strategy session.'),
 }
 
 

@@ -111,7 +111,8 @@
             if (!/^(\+39|0039)?[\s]?([0-9]{9,11})$/.test(clean) &&
                 !/^(\+39|0039)?[\s]?3[0-9]{8,9}$/.test(clean) &&
                 !/^(\+39|0039)?[\s]?0[0-9]{8,10}$/.test(clean) &&
-                !/^[0-9]{9,11}$/.test(clean)) error = msg.phone;
+                !/^[0-9]{9,11}$/.test(clean) &&
+                !/^(\+|00)[1-9][0-9]{6,14}$/.test(clean)) error = msg.phone;
         }
         if (!error && !input.validity.valid) error = msg.invalid;
         if (error) { showError(input, error); return false; }
