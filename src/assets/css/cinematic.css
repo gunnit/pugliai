@@ -136,3 +136,19 @@ html:not([data-motion="active"]) :is(.hero-media,.hero-content,.hero-content-dep
 
 /* The art-directed phone poster occupies the same media layer as the film. */
 .hero-media>picture{display:block;width:100%;height:100%}
+
+/* Keep the order example legible even at phone widths. */
+.hero-actions .hero-note{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;color:#fff;font-size:13px;text-underline-offset:4px}
+.hero-actions .hero-note:hover{text-decoration:underline}
+.workflow-steps strong{font-size:15px}
+.workflow-steps li div>span{display:block;font-size:14px;line-height:1.45;color:#494949}
+.demo-bottom p,.demo-next{font-size:13px}
+.demo-bottom p{max-width:245px;color:#494949}
+@media(max-width:700px){
+  .workflow-steps strong{font-size:14px}
+  .workflow-steps li div>span{font-size:13px}
+  .workflow-steps .step-icon{flex-shrink:0}
+  .demo-bottom{flex-wrap:wrap}
+  .demo-bottom p{flex:1 0 115px;font-size:12px}
+  .demo-next{font-size:12px;margin-left:auto}
+}

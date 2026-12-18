@@ -39,6 +39,8 @@
             },
             items: [
                 { label: 'Servizi', href: 'servizi.html', all: 'Tutti i servizi', sub: [
+                    { label: 'Sviluppo server MCP', href: 'sviluppo-mcp.html' },
+                    { label: 'Plugin AI e connettori', href: 'plugin-ai.html' },
                     { label: 'Consulenza strategica', href: 'consulenza-strategica.html' },
                     { label: 'Agenti AI', href: 'agenti-ai.html' },
                     { label: 'Infrastrutture AI', href: 'infrastrutture-ai.html' },
@@ -57,6 +59,7 @@
                     { label: 'Servizi finanziari', href: 'servizi-finanziari.html' }
                 ] },
                 { label: 'Risorse', href: 'risorse.html', all: 'Tutte le risorse', sub: [
+                    { label: 'Cos’è MCP?', href: 'cos-e-mcp.html' },
                     { label: 'Guida AI per CEO', href: 'guida-ai-ceo-2025.html' },
                     { label: 'Casi studio', href: 'casi-studio.html' },
                     { label: 'Calcolatore ROI', href: 'roi-calculator.html' },
@@ -83,6 +86,8 @@
             },
             items: [
                 { label: 'Services', href: 'services.html', all: 'All services', sub: [
+                    { label: 'MCP server development', href: 'mcp-development.html' },
+                    { label: 'AI plugins and connectors', href: 'ai-plugins.html' },
                     { label: 'Strategic consulting', href: 'strategic-consulting.html' },
                     { label: 'AI agents', href: 'ai-agents.html' },
                     { label: 'AI infrastructure', href: 'ai-infrastructure.html' },
@@ -101,6 +106,7 @@
                     { label: 'Financial services', href: 'financial-services.html' }
                 ] },
                 { label: 'Resources', href: 'resources.html', all: 'All resources', sub: [
+                    { label: 'What is MCP?', href: 'what-is-mcp.html' },
                     { label: 'CEO AI guide', href: 'ceo-ai-guide-2025.html' },
                     { label: 'Case studies', href: 'case-studies.html' },
                     { label: 'ROI calculator', href: 'roi-calculator.html' },
@@ -129,6 +135,9 @@
         'prodotti.html': 'products.html',
         'voiceai-on-premise.html': 'voiceai-on-premise.html',
         'knowledgeai-enterprise.html': 'knowledgeai-enterprise.html',
+        'sviluppo-mcp.html': 'mcp-development.html',
+        'plugin-ai.html': 'ai-plugins.html',
+        'cos-e-mcp.html': 'what-is-mcp.html',
         'hosting-mcp.html': 'mcp-hosting.html',
         'settori.html': 'sectors.html',
         'manifatturiero.html': 'manufacturing.html',

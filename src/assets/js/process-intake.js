@@ -33,8 +33,9 @@
         fields.querySelectorAll('label').forEach(function (label) {
           label.classList.toggle('form-label--required', process);
         });
-        messageLabel.textContent = process ? form.dataset.processMessage : form.dataset.generalMessage;
-        message.placeholder = process ? form.dataset.processPlaceholder : form.dataset.generalPlaceholder;
+        var prompt = process ? 'process' : inquiry.value === 'mcp' ? 'mcp' : 'general';
+        messageLabel.textContent = form.dataset[prompt + 'Message'];
+        message.placeholder = form.dataset[prompt + 'Placeholder'];
         submitLabel.textContent = process ? form.dataset.processSubmit : form.dataset.generalSubmit;
       }
 
@@ -46,6 +47,7 @@
       // Apply intentional CTA navigation, including another click on the current
       // fragment. A manual enquiry change remains in place until that next visit.
       if (window.location.hash === '#valuta-processo') inquiry.value = 'process';
+      else if (new URL(window.location.href).searchParams.get('interesse') === 'mcp') inquiry.value = 'mcp';
       window.addEventListener('hashchange', function () {
         if (window.location.hash === '#valuta-processo') activateProcess();
       });

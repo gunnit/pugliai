@@ -132,7 +132,7 @@
         if (source === 'acceleratore-candidatura') return 'accelerator';
         if (source === 'landing-sessione-strategica') return 'strategy-session';
         const selected = form.elements.inquiry_type && form.elements.inquiry_type.value;
-        return ['process', 'voiceai', 'knowledgeai', 'other'].includes(selected) ? selected : 'other';
+        return ['process', 'mcp', 'voiceai', 'knowledgeai', 'other'].includes(selected) ? selected : 'other';
     }
     function analyticsGranted() {
         try { return window.PugliAIConsent.read().analytics === true; } catch (_) { return false; }

@@ -61,6 +61,10 @@ def risorse(lang):
             cats.append(category_block(slug, name, f'{len(items)} guide' if len(items) > 1 else '1 guida', cards))
         sections = [
             ('html', f'<div class="container"><p class="caption muted">Ultimo aggiornamento: {modified_date_text("risorse.html", "it")}</p></div>'),
+            ('features', 'AI e gestionale', 'Come collegare l’AI ai dati aziendali.', None, [
+                ('book', 'Cos’è MCP?', 'Segui una domanda sugli ordini, dalla chat alla risposta del magazzino.', 'cos-e-mcp.html', 'Leggi la guida'),
+                ('plug', 'Plugin AI e connettori', 'Come scegliere un’app per ChatGPT o un connettore per Claude.', 'plugin-ai.html', 'Confronta le opzioni'),
+                ('server', 'Sviluppo e hosting MCP', 'Quando serve un collegamento su misura e come mantenerlo attivo.', 'sviluppo-mcp.html', 'Valuta il progetto')], 3),
             ('features', 'Da dove iniziare', 'Gli strumenti più usati.', None, tools, 3),
             ('html', section(section_head('Novità 2026', 'Le guide aggiornate nel 2026.', 'Agenti AI, conformità all’AI Act e misurazione del ROI: i tre temi più richiesti dalle PMI italiane.') + featured, cls='section--white')),
             ('html', section(section_head('Tutte le guide', f'{N_GUIDES} guide, organizzate per tema.', 'Ogni guida riporta esempi italiani, azioni concrete e la data dell’ultimo aggiornamento. Gli articoli sono in italiano.') + stack(cats))),
@@ -94,6 +98,10 @@ def risorse(lang):
                      for slug, _name, items in RES_CATS], 4)
     sections = [
         ('html', f'<div class="container"><p class="caption muted">Last updated: {modified_date_text("en/resources.html", "en")}</p></div>'),
+        ('features', 'AI and business software', 'Connect AI to company data.', None, [
+            ('book', 'What is MCP?', 'Follow a question about orders from the chat to the warehouse and back.', 'what-is-mcp.html', 'Read the guide'),
+            ('plug', 'AI plugins and connectors', 'How to choose an app for ChatGPT or a connector for Claude.', 'ai-plugins.html', 'Compare options'),
+            ('server', 'MCP development and hosting', 'When you need a custom connection and how to keep it running.', 'mcp-development.html', 'Explore a project')], 3),
         ('features', 'Where to start', 'The most used tools.', None, tools, 3),
         ('html', section(section_head('Italian guide library', f'{N_GUIDES} guides, written for the Italian market.', 'Our editorial team publishes in Italian. These are the three most recent 2026 updates; the full library is one click away.') + featured + '<div class="mt-8">' + link('Browse the full Italian library', '../risorse.html') + '</div>', cls='section--white')),
         ('html', section(section_head('By topic', 'Eight areas, from fundamentals to market.', None) + overview, cls='section--flush-top')),

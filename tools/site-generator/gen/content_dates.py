@@ -64,6 +64,13 @@ CONTENT_UPDATES = {
           'acceleratore-candidatura.html', 'en/accelerator-apply.html',
           'roi-calculator.html', 'en/roi-calculator.html', 'risorse-formative.html'), '2026-11-13',
          'Added contextual routes to services, sectors, pricing, resources and startup applications; clarified application preparation.'),
+        (('index.html', 'en/index.html', 'sviluppo-mcp.html', 'en/mcp-development.html',
+          'hosting-mcp.html', 'en/mcp-hosting.html', 'plugin-ai.html', 'en/ai-plugins.html',
+          'cos-e-mcp.html', 'en/what-is-mcp.html', 'servizi.html', 'en/services.html',
+          'prodotti.html', 'en/products.html', 'agenti-ai.html', 'en/ai-agents.html',
+          'infrastrutture-ai.html', 'en/ai-infrastructure.html', 'risorse.html', 'en/resources.html',
+          'contatti.html', 'en/contact.html'), '2026-12-18',
+         'Explained MCP with business examples, separated development and hosting, and added direct integration enquiries.'),
     )
     for path in paths
 }

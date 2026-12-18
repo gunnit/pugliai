@@ -1,6 +1,6 @@
 """Products hub + product pages (IT/EN)."""
 from .html import *
-from .site import ld_product, offer, UPDATED_IT, UPDATED_EN, SITE, url_of
+from .site import ld_product, modified_date_text, offer, SITE, url_of
 from .templates import detail_page
 
 IMG_WORK = 'src/assets/img/2026/officina.jpg'
@@ -28,7 +28,7 @@ def prodotti(lang):
         products = [
             ('mic', 'VoiceAI On-Premise', 'Assistente vocale che risponde per la tua azienda 24 ore su 24: centralino intelligente, servizio clienti automatizzato, trascrizione delle chiamate. Elaborazione vocale locale e integrazioni configurabili.', ['Risposta automatica in italiano naturale', 'Integrazione con CRM, gestionale e ticketing', 'Latenza misurata sul carico concordato', 'Controllo degli accessi e trattamento locale'], 'voiceai-on-premise.html', 'Scopri VoiceAI', 'da €25.000'),
             ('book', 'KnowledgeAI Enterprise', 'Chat aziendale che interroga i tuoi documenti (manuali, contratti, procedure) con tecnologia RAG. Risposte corredate di riferimenti ai documenti, da verificare nel contesto della richiesta.', ['PDF, Word, Excel, email e database indicizzati', 'Riferimenti ai documenti consultati', 'Permessi per ruolo e per documento', 'Tracciabilità completa delle richieste'], 'knowledgeai-enterprise.html', 'Scopri KnowledgeAI', 'da €30.000'),
-            ('plug', 'Hosting MCP', 'Ospitiamo e gestiamo i server Model Context Protocol sulla tua infrastruttura: gli agenti AI accedono al gestionale, al CRM e ai documenti in sicurezza.', ['Connettori per gestionale, CRM ed ERP', 'Server monitorati e aggiornati per te', 'Permessi per strumento e per operazione', 'Flussi dati e accessi configurabili'], 'hosting-mcp.html', 'Scopri l’hosting MCP', 'da €290/mese'),
+            ('plug', 'Hosting MCP', 'Il tuo assistente AI può consultare il gestionale per dirti se un ordine è partito. Installiamo e gestiamo il server MCP, il programma che rende possibile il collegamento.', ['Connettori per gestionale, CRM e documenti', 'Aggiornamenti e monitoraggio', 'Permessi per ogni operazione', 'Registro degli accessi'], 'hosting-mcp.html', 'Vedi i piani di hosting MCP', 'da €290/mese'),
             ('bolt', 'Agenti AI autonomi', 'Agenti che leggono i dati dai tuoi sistemi, pianificano ed eseguono attività complete su più strumenti, con supervisione umana sui passaggi critici.', ['Processi eseguiti end-to-end', 'Integrazione con i tuoi strumenti tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], 'agenti-ai.html', 'Scopri gli agenti AI', 'da €490/mese'),
         ]
         spec = dict(
@@ -47,10 +47,10 @@ def prodotti(lang):
                   ('Agenti AI autonomi', 'Eseguono processi end-to-end sui tuoi strumenti tramite MCP, con supervisione umana. Da €490 al mese.'),
                   ('Dove girano', 'Sui server dell’azienda o in cloud privato europeo. Il perimetro locale e le integrazioni esterne vengono definiti nel progetto.'),
                   ('Supporto alla conformità', 'Registro delle attività e controllo degli accessi. Obblighi GDPR e AI Act da valutare per uso, dati e ruoli coinvolti.')],
-                 f'A cura del team PugliAI · Prezzi IVA esclusa · Ultimo aggiornamento: {UPDATED_IT}'),
-                ('services', 'I prodotti', 'Quattro soluzioni, una regola: i dati restano tuoi.', 'Acquistabili singolarmente o insieme ai percorsi di consulenza.', products),
+                 f'A cura del team PugliAI · Prezzi IVA esclusa · Aggiornato il {modified_date_text("prodotti.html", lang)}'),
+                ('services', 'I prodotti', 'Quattro soluzioni per la tua azienda.', 'Acquistabili singolarmente o insieme ai percorsi di consulenza.', products),
                 ('table', 'Confronto', 'On-premise o cloud: le differenze che contano.', None, ['', 'On-premise PugliAI', 'Cloud di terzi'], [
-                    ('Dove risiedono i dati', 'Sui tuoi server', 'Su server di terzi'),
+                    ('Dove vengono elaborati i dati', 'Sui tuoi server e negli eventuali servizi esterni collegati', 'Sui server dei fornitori coinvolti'),
                     ('Latenza', 'Dipende da hardware, modello e carico locale', 'Dipende da servizio, carico e connessione'),
                     ('GDPR e AI Act', 'Valutazione di uso, dati, ruoli e misure locali', 'Valutazione di uso, dati, ruoli, fornitori e trasferimenti'),
                     ('Costi', 'Progetto e gestione definiti nel preventivo', 'Abbonamento, consumo o accordo con il fornitore')], 'confronto'),
@@ -60,7 +60,7 @@ def prodotti(lang):
                     ('Perché scegliere l’on-premise invece del cloud?', 'Per avere controllo diretto su dati, accessi e infrastruttura e ridurre la dipendenza dalla connessione per le funzioni locali. La scelta dipende da dati trattati, integrazioni, competenze IT e costi; l’on-premise non rende automaticamente conforme un trattamento.'),
                     ('L’on-premise garantisce la conformità a GDPR e AI Act?', '<p>No. L’hosting locale è una scelta tecnica, non una certificazione di conformità. Occorre valutare finalità e basi giuridiche, ruoli, misure di sicurezza, diritti delle persone e, per l’AI Act, tipo di sistema e obblighi applicabili. Riferimenti: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/ita">GDPR</a> e <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">AI Act</a>.</p>'),
                     ('Quanto costano i prodotti on-premise di PugliAI?', 'VoiceAI On-Premise da €25.000 a €75.000; KnowledgeAI Enterprise da €30.000 a €85.000; hosting MCP da €290 al mese; agenti AI autonomi da €490 al mese. Il costo dipende da utenti, volumi e integrazioni richieste. Prezzi IVA esclusa.'),
-                    ('I prodotti si integrano con i sistemi aziendali esistenti?', 'Sì. VoiceAI si collega a CRM, gestionale e ticketing; KnowledgeAI indicizza PDF, Word, Excel, email e database; l’hosting MCP fornisce connettori verso gestionali ed ERP italiani (Zucchetti, TeamSystem, SAP), CRM e archivi documentali.'),
+                    ('Posso collegare l’AI al gestionale che uso già?', '<p>Verifichiamo la versione del gestionale, i permessi e le funzioni disponibili per il collegamento. Se manca un connettore adatto, valutiamo lo <a href="sviluppo-mcp.html">sviluppo di un server MCP su misura</a>. Con l’<a href="hosting-mcp.html">hosting MCP</a> ci occupiamo anche di installazione, aggiornamenti e monitoraggio.</p>'),
                     ('Serve hardware dedicato?', 'Per VoiceAI e KnowledgeAI serve un server con GPU; forniamo i requisiti oppure un server preconfigurato in opzione. L’hosting MCP e gli agenti possono girare anche su un cloud privato europeo che controlli tu.')]),
                 ('cta_default',),
             ])
@@ -74,7 +74,7 @@ def prodotti(lang):
     products = [
         ('mic', 'VoiceAI On-Premise', 'A voice assistant that answers for your company around the clock: intelligent switchboard, automated customer service, call transcription. Local voice processing and configurable integrations.', ['Automatic answers in natural Italian and English', 'Integration with CRM, ERP and ticketing', 'Latency measured on the agreed workload', 'Access control and local processing'], 'voiceai-on-premise.html', 'Explore VoiceAI', 'from €25,000'),
         ('book', 'KnowledgeAI Enterprise', 'A company chat that queries your documents (manuals, contracts, procedures) with RAG technology. Answers with document references to verify in the context of the request.', ['PDF, Word, Excel, email and databases indexed', 'References to the documents consulted', 'Permissions per role and per document', 'Full traceability of requests'], 'knowledgeai-enterprise.html', 'Explore KnowledgeAI', 'from €30,000'),
-        ('plug', 'MCP Hosting', 'We host and manage Model Context Protocol servers on your infrastructure: AI agents access your ERP, CRM and documents securely.', ['Connectors for ERP, CRM and management software', 'Servers monitored and updated for you', 'Permissions per tool and per operation', 'Configurable data flows and access'], 'mcp-hosting.html', 'Explore MCP hosting', 'from €290/month'),
+        ('plug', 'MCP Hosting', 'Your AI assistant can check your order system and tell you if an order has shipped. We install and manage the MCP server, the software that connects the two.', ['Connectors for ERP, CRM and documents', 'Updates and monitoring', 'Permissions for each action', 'Access log'], 'mcp-hosting.html', 'See MCP hosting plans', 'from €290/month'),
         ('bolt', 'Autonomous AI agents', 'Agents that read data from your systems, plan and execute complete tasks across several tools, with human oversight on critical steps.', ['End-to-end processes', 'Integration with your tools via MCP', 'Human oversight on critical steps', 'Full activity log'], 'ai-agents.html', 'Explore AI agents', 'from €490/month'),
     ]
     spec = dict(
@@ -93,10 +93,10 @@ def prodotti(lang):
               ('Autonomous AI agents', 'Run end-to-end processes on your tools via MCP, with human oversight. From €490 per month.'),
               ('Where they run', 'On the company’s servers or in a European private cloud. The local data boundary and external integrations are defined for each project.'),
               ('Compliance support', 'Activity log and access control. GDPR and AI Act obligations must be assessed for the use, data and roles involved.')],
-             f'By the PugliAI team · Prices exclude VAT · Last updated: {UPDATED_EN}'),
-            ('services', 'The products', 'Four solutions, one rule: the data stays yours.', 'Available individually or together with the consulting programmes.', products),
+             f'By the PugliAI team · Prices exclude VAT · Updated on {modified_date_text("en/products.html", lang)}'),
+            ('services', 'The products', 'Four solutions for your business.', 'Available individually or together with the consulting programmes.', products),
             ('table', 'Comparison', 'On-premise or cloud: the differences that matter.', None, ['', 'PugliAI on-premise', 'Third-party cloud'], [
-                ('Where data lives', 'On your servers', 'On third-party servers'),
+                ('Where data is processed', 'On your servers and by any connected external services', 'On the servers of the providers involved'),
                 ('Latency', 'Depends on hardware, model and local load', 'Depends on service, load and connection'),
                 ('GDPR and AI Act', 'Assess use, data, roles and local safeguards', 'Assess use, data, roles, vendors and transfers'),
                 ('Costs', 'Project and operation specified in the quote', 'Subscription, usage or vendor agreement')], 'comparison'),
@@ -106,7 +106,7 @@ def prodotti(lang):
                 ('Why choose on-premise over the cloud?', 'For direct control over data, access and infrastructure, and less dependence on connectivity for local functions. The choice depends on the data, integrations, IT capabilities and costs; on-premise deployment does not automatically make processing compliant.'),
                 ('Does on-premise deployment guarantee GDPR and AI Act compliance?', '<p>No. Local hosting is a technical choice, not a compliance certification. Purposes and lawful bases, roles, security measures, individual rights and, under the AI Act, the system type and applicable obligations must be assessed. References: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a> and <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act</a>.</p>'),
                 ('How much do PugliAI’s on-premise products cost?', 'VoiceAI On-Premise from €25,000 to €75,000; KnowledgeAI Enterprise from €30,000 to €85,000; MCP hosting from €290 per month; autonomous AI agents from €490 per month. Cost depends on users, volumes and required integrations. Prices exclude VAT.'),
-                ('Do the products integrate with existing business systems?', 'Yes. VoiceAI connects to CRM, ERP and ticketing; KnowledgeAI indexes PDF, Word, Excel, email and databases; MCP hosting provides connectors to Italian ERPs (Zucchetti, TeamSystem, SAP), CRMs and document archives.'),
+                ('Can I connect AI to my existing business software?', '<p>We check the software version, permissions and available integration options. If there is no suitable connector, we assess whether you need <a href="mcp-development.html">custom MCP server development</a>. With <a href="mcp-hosting.html">MCP hosting</a>, we also handle installation, updates and monitoring.</p>'),
                 ('Is dedicated hardware required?', 'VoiceAI and KnowledgeAI need a server with a GPU; we provide the requirements or an optional pre-configured server. MCP hosting and agents can also run on a European private cloud you control.')]),
             ('cta_default',),
         ])
@@ -333,99 +333,93 @@ def knowledgeai(lang):
 
 def hosting_mcp(lang):
     if lang == 'it':
+        path = 'hosting-mcp.html'
+        contact = 'contatti.html?interesse=mcp#richiesta'
         spec = dict(
-            path='hosting-mcp.html', alt='en/mcp-hosting.html', chat=False,
-            title='Hosting MCP on-premise: server MCP gestiti | PugliAI',
-            description='Server MCP (Model Context Protocol) gestiti sulla tua infrastruttura: gli agenti AI accedono a gestionale, CRM e documenti in modo tracciato. Da €290 al mese.',
-            eyebrow='Prodotto on-premise · Novità 2026', h1='Hosting MCP: collega l’AI ai tuoi sistemi, con accessi controllati.',
-            lead='Installiamo, configuriamo e gestiamo i server Model Context Protocol sulla tua infrastruttura. Modelli e agenti AI accedono a gestionale, CRM, ERP e documenti con permessi granulari e registro di ogni accesso.',
-            cta=('Richiedi una valutazione gratuita', 'contatti.html'), ghost=('Vedi i prezzi', '#prezzi'),
-            image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Server MCP · esempio', ['Connettore gestionale: lettura ordini', 'Connettore CRM: lettura e aggiornamento', 'Ogni accesso registrato']),
-            breadcrumb=[('Home', 'index.html'), ('Prodotti', 'prodotti.html'), ('Hosting MCP', '')], crumb_urls=['index.html', 'prodotti.html', 'hosting-mcp.html'],
+            path=path, alt='en/mcp-hosting.html', chat=False,
+            title='Hosting server MCP per PMI italiane da €290/mese | PugliAI',
+            description='PugliAI installa e gestisce il server MCP che collega l’AI al tuo gestionale. In azienda o in cloud privato, da €290 al mese con monitoraggio e aggiornamenti.',
+            eyebrow='Server in azienda o in cloud privato', h1='Hosting MCP per le PMI italiane.',
+            lead='«È partito l’ordine 482?» Il tuo assistente AI può verificarlo nel gestionale. Noi installiamo, aggiorniamo e teniamo sotto controllo il programma che li collega, da €290 al mese.',
+            cta=('Richiedi una valutazione gratuita', contact), ghost=('Confronta i piani', '#prezzi'),
+            image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Esempio · Ufficio vendite', ['Lettura dello stato dell’ordine', 'Modifiche disattivate', 'Consultazione registrata']),
+            breadcrumb=[('Home', 'index.html'), ('Prodotti', 'prodotti.html'), ('Hosting MCP', '')], crumb_urls=['index.html', 'prodotti.html', path],
             sections=[
-                ('answer', '<strong>Il Model Context Protocol (MCP) è uno standard aperto</strong> che permette ai modelli di intelligenza artificiale di collegarsi a strumenti, dati e applicazioni aziendali in modo uniforme e sicuro. Invece di un’integrazione su misura per ogni sistema, un server MCP espone in modo controllato le funzioni di un’applicazione, così che un modello o un agente possa usarle attraverso un’unica interfaccia.',
-                 [('Cos’è l’hosting MCP', 'Il servizio con cui PugliAI installa, configura e gestisce i server MCP sulla tua infrastruttura o su un cloud privato che controlli tu.'),
-                  ('A cosa serve', 'L’AI accede ai dati aziendali ed esegue attività sui tuoi sistemi con permessi definiti. Modelli e connettori scelti determinano dove vengono elaborati i dati.'),
-                  ('Cosa include', 'Server gestiti e aggiornati, connettori su misura, permessi per strumento e per operazione, monitoraggio, registro degli accessi, formazione.'),
-                  ('Prezzi', 'Starter €290/mese, Business €590/mese, Enterprise su misura. IVA esclusa, aggiornamenti e monitoraggio inclusi.'),
-                  ('Insieme a', 'Agenti AI autonomi e KnowledgeAI Enterprise, che usano i server MCP come ponte sicuro verso i tuoi sistemi.')],
-                 f'A cura del team PugliAI · Ultimo aggiornamento: {UPDATED_IT}'),
-                ('steps', 'Come funziona', 'Dall’analisi al server in produzione.', None, [
-                    ('Analisi dei sistemi', 'Mappiamo i sistemi da collegare (gestionale, CRM, ERP, documenti) e i casi d’uso AI prioritari.'),
-                    ('Installazione on-premise', 'Installiamo i server MCP sulla tua infrastruttura o su un cloud privato che controlli tu.'),
-                    ('Connettori sicuri', 'Colleghiamo i tuoi strumenti con connettori dedicati, autenticazione, permessi e registro degli accessi.'),
-                    ('Gestione continua', 'Monitoriamo, aggiorniamo e mettiamo in sicurezza i server nel tempo.')]),
-                ('features', 'Cosa include', 'Un servizio gestito, dall’installazione alla manutenzione.', None, [
-                    ('server', 'Server MCP gestiti', 'Installazione, configurazione e gestione sulla tua infrastruttura, con aggiornamenti e correzioni di sicurezza inclusi.'),
-                    ('plug', 'Connettori su misura', 'Verso gestionali ed ERP italiani, CRM, database, archivi documentali e API interne.'),
-                    ('lock', 'Permessi e registro', 'Permessi per strumento e per operazione, autenticazione e registro completo di ogni accesso dell’AI ai dati.'),
-                    ('eye', 'Monitoraggio continuo', 'Disponibilità e prestazioni sotto controllo, con avvisi e report periodici sull’utilizzo.'),
-                    ('bolt', 'Pronto per gli agenti', 'Infrastruttura compatibile con agenti AI autonomi e assistenti conversazionali.'),
-                    ('users', 'Supporto e formazione', 'Affiancamento del tuo team tecnico e documentazione: l’azienda governa la propria infrastruttura AI.')], 3),
-                ('features_white', 'Casi d’uso', 'Cosa diventa possibile.', None, [
-                    ('database', 'Assistente sul gestionale', 'Un agente legge ordini, giacenze e scadenze e risponde al team in linguaggio naturale, entro i permessi e i flussi dati configurati.'),
-                    ('chat', 'Servizio clienti collegato al CRM', 'L’AI consulta lo storico del cliente, apre ticket e aggiorna i dati nei sistemi autorizzati, con tracciamento delle operazioni.'),
-                    ('doc', 'Ricerca sui documenti', 'Un connettore verso l’archivio documentale alimenta risposte precise su contratti, procedure e manuali, con tracciamento delle consultazioni.')], 3),
-                ('packages', 'Prezzi', 'Un canone mensile trasparente.', 'Prezzi IVA esclusa. Aggiornamenti e monitoraggio sempre inclusi.', [
-                    ('Starter', '€290/mese', '1 server', 'Per collegare l’AI ai primi sistemi.', ['Fino a 2 connettori standard', 'Aggiornamenti e correzioni di sicurezza', 'Monitoraggio della disponibilità', 'Registro degli accessi', 'Supporto via email'], 'contatti.html', 'Richiedi una valutazione'),
-                    ('Business', '€590/mese', 'alta affidabilità', 'Per collegare più sistemi e più team.', ['Fino a 5 connettori', 'Accesso unico (SSO)', 'Registro degli accessi avanzato', 'Livello di servizio garantito', 'Report di utilizzo mensili'], 'contatti.html', 'Richiedi una demo'),
-                    ('Enterprise', 'su misura', 'multi-sede', 'Per infrastrutture complesse.', ['Connettori illimitati', 'Integrazioni su misura', 'Alta disponibilità e ridondanza', 'Regole di governo avanzate', 'Supporto dedicato'], 'contatti.html', 'Parla con il team')], 'Abbina l’hosting MCP agli agenti AI autonomi per far eseguire attività end-to-end sui tuoi sistemi.', ('Scopri gli agenti AI', 'agenti-ai.html'), 'prezzi'),
+                ('answer', '<strong>Un server MCP è un programma che permette all’assistente AI di usare alcune funzioni del tuo software.</strong> MCP sta per Model Context Protocol, lo standard che l’assistente e il server usano per comunicare. Con l’hosting gestito, PugliAI si occupa del server anche dopo l’installazione.',
+                 [('Dove lo installiamo', 'Sui server della tua azienda oppure in un cloud privato che controlli tu.'),
+                  ('Cosa decidi tu', 'Chi può fare una richiesta, quali dati può leggere e se può anche modificarli.'),
+                  ('Cosa gestiamo noi', 'Configurazione dei collegamenti, aggiornamenti, monitoraggio della disponibilità e registro degli accessi.'),
+                  ('Quanto costa', 'Starter €290 al mese, Business €590 al mese, Enterprise su preventivo. Prezzi IVA esclusa.')],
+                 f'A cura del team PugliAI · Aggiornato il {modified_date_text(path, lang)}'),
+                ('steps', 'Un esempio di sola lettura', 'Il cliente chiama per una spedizione.', 'Ecco come potrebbe rispondere l’ufficio vendite senza copiare i dati dell’ordine nella chat.', [
+                    ('La domanda', 'La persona che segue il cliente chiede all’assistente se l’ordine 482 è partito.'),
+                    ('La verifica', 'Il server MCP controlla i permessi e chiede al gestionale solo lo stato della spedizione e la data prevista per il ritiro.'),
+                    ('La risposta', 'Se il gestionale indica un ritiro programmato, l’assistente può rispondere «Il ritiro dell’ordine 482 è previsto oggi alle 16». Con questi permessi non può cambiare la consegna.')]),
+                ('features', 'Il servizio di hosting', 'Chi si occupa del server MCP?', 'Tu scegli quali attività affidare all’assistente. Il team PugliAI si occupa della gestione tecnica.', [
+                    ('server', 'Installazione', 'Con il tuo referente tecnico scegliamo dove far funzionare il server e come collegarlo ai programmi aziendali.'),
+                    ('plug', 'Connettori', 'Un connettore permette al server di interrogare un programma specifico. Verifichiamo se ne esiste già uno adatto al tuo gestionale, al CRM o all’archivio documenti.'),
+                    ('lock', 'Gestione degli accessi', 'Configuriamo i permessi per ogni operazione e registriamo gli accessi per consentire le verifiche.'),
+                    ('eye', 'Monitoraggio', 'Controlliamo se il server risponde e configuriamo avvisi in caso di problemi. Il piano Business include un rapporto mensile sull’utilizzo.'),
+                    ('cog', 'Aggiornamenti', 'Applichiamo gli aggiornamenti del server MCP e le correzioni di sicurezza. Sono inclusi in tutti i piani.'),
+                    ('users', 'Supporto e formazione', 'Affianchiamo il tuo personale tecnico e documentiamo le funzioni disponibili e le regole di accesso.')], 3),
+                ('packages', 'Prezzi', 'Quanto costa l’hosting MCP?', 'Canoni mensili IVA esclusa. Tutti i piani includono aggiornamenti e monitoraggio.', [
+                    ('Starter', '€290/mese', '1 server', 'Per iniziare con uno o due collegamenti.', ['Fino a 2 connettori standard', 'Aggiornamenti e correzioni di sicurezza', 'Monitoraggio della disponibilità', 'Registro degli accessi', 'Supporto via email'], contact, 'Valuta il piano Starter'),
+                    ('Business', '€590/mese', 'alta affidabilità', 'Per collegare più sistemi e reparti.', ['Fino a 5 connettori', 'Accesso unico (SSO)', 'Registro degli accessi avanzato', 'Livello di servizio garantito', 'Rapporti mensili sull’utilizzo'], contact, 'Richiedi una demo'),
+                    ('Enterprise', 'su misura', 'più sedi', 'Per infrastrutture complesse.', ['Connettori illimitati', 'Integrazioni su misura', 'Alta disponibilità e ridondanza', 'Regole di accesso avanzate', 'Supporto dedicato'], contact, 'Parla con il team')], 'Prima di scegliere il piano, verifichiamo se il tuo software richiede un connettore su misura.', ('Scopri lo sviluppo di server MCP', 'sviluppo-mcp.html'), 'prezzi'),
                 ('faq', [
-                    ('Che cos’è il Model Context Protocol (MCP)?', 'Uno standard aperto che permette ai modelli di AI di collegarsi a strumenti, dati e applicazioni aziendali in modo uniforme e sicuro. Un server MCP espone in modo controllato le funzioni di un sistema (gestionale, CRM, archivio) perché un modello o un agente possa usarle senza integrazioni su misura per ogni strumento.'),
-                    ('Cosa significa hosting MCP on-premise?', 'I server MCP vengono installati e gestiti sulla tua infrastruttura. PugliAI cura installazione, aggiornamenti e monitoraggio. Un modello remoto o un connettore cloud può comportare trasferimenti di dati: permessi, destinatari e obblighi GDPR vanno valutati per la configurazione scelta.'),
-                    ('Quanto costa l’hosting MCP?', 'Da €290 al mese per il piano Starter (un server e fino a due connettori), €590 al mese per il piano Business (fino a cinque connettori, SSO e livello di servizio garantito) e prezzo su misura per il piano Enterprise. Aggiornamenti e monitoraggio inclusi.'),
-                    ('A quali sistemi si può collegare un server MCP?', 'Gestionali ed ERP italiani (Zucchetti, TeamSystem, SAP), CRM (Salesforce, HubSpot, Zoho), archivi documentali, database SQL, posta elettronica e strumenti interni tramite API REST. Sviluppiamo e manteniamo i connettori necessari.'),
-                    ('Che differenza c’è tra hosting MCP e agenti AI?', 'L’hosting MCP è l’infrastruttura che collega l’AI ai tuoi dati e strumenti; gli agenti sono i sistemi che la usano per eseguire attività. Il server MCP è il ponte, l’agente è ciò che lo attraversa. Funzionano bene insieme, ma si possono adottare anche separatamente.')]),
-                ('cta_default',),
+                    ('Che differenza c’è tra sviluppo e hosting MCP?', 'Lo sviluppo serve a creare il collegamento e a definire le operazioni disponibili, come cercare una spedizione. L’hosting serve a far funzionare il server nel tempo. Se hai già un server MCP, possiamo prima valutarne la compatibilità con la tua infrastruttura.'),
+                    ('Serve un nuovo server fisico in ufficio?', 'Dipende dalle risorse disponibili. Possiamo valutare i server che usi già in azienda, una soluzione detta anche on-premise, oppure un cloud privato che controlli tu.'),
+                    ('Se installo il server MCP in azienda, dove vanno i dati?', 'Se usi un assistente AI in cloud, i risultati della ricerca possono arrivare al suo fornitore anche quando il server MCP è in azienda. Prima di attivare il collegamento, verifichiamo quali informazioni servono, chi le riceve e quali campi escludere.'),
+                    ('Posso usare ChatGPT o Claude con il mio gestionale?', '<p>Verifichiamo il piano dell’assistente, le autorizzazioni e la versione del gestionale, per esempio Zucchetti, TeamSystem o SAP. Controlliamo poi quali funzioni il produttore permette di collegare. Leggi la guida a <a href="plugin-ai.html">plugin AI, app e connettori</a>.</p>'),
+                    ('Devo acquistare anche un agente AI?', '<p>Puoi iniziare con un assistente compatibile e una richiesta alla volta. Per automatizzare più passaggi, come controllare gli ordini e preparare un riepilogo ogni mattina, puoi valutare gli <a href="agenti-ai.html">agenti AI</a>.</p>'),
+                    ('Che cosa significa MCP in parole semplici?', '<p>È un insieme di regole comuni che permette all’assistente AI di chiedere informazioni a un altro programma e ricevere il risultato. Nella guida <a href="cos-e-mcp.html">Che cos’è MCP?</a> trovi esempi per capire come funziona e cosa puoi autorizzare.</p>')]),
+                ('cta', 'Quale programma vuoi collegare?', 'Indicaci il nome del software, l’assistente che usi e una domanda che vorresti fargli. Bastano dati di esempio.', 'Richiedi una valutazione gratuita', contact, 'Scrivi a sales@pugliai.com', 'mailto:sales@pugliai.com'),
             ])
-        ld = [ld_product(_pg(lang, 'hosting-mcp.html'), 'Hosting MCP On-Premise', spec['description'], offer(price=290, unit='MONTH'), 'Managed MCP servers')]
     else:
+        path = 'en/mcp-hosting.html'
+        contact = 'contact.html?interesse=mcp#richiesta'
         spec = dict(
-            path='en/mcp-hosting.html', alt='hosting-mcp.html', chat=False,
-            title='On-premise MCP hosting: managed MCP servers | PugliAI',
-            description='Managed MCP (Model Context Protocol) servers on your infrastructure: your AI agents reach ERP, CRM and documents in a controlled, logged way. From €290/month.',
-            eyebrow='On-premise product · New in 2026', h1='MCP hosting: connect AI to your systems with controlled access.',
-            lead='We install, configure and manage Model Context Protocol servers on your infrastructure. AI models and agents access ERP, CRM and documents with granular permissions and a log of every access.',
-            cta=('Request a free assessment', 'contact.html'), ghost=('See pricing', '#pricing'),
-            image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('MCP server · sample', ['ERP connector: read orders', 'CRM connector: read and update', 'Every access logged']),
-            breadcrumb=[('Home', 'index.html'), ('Products', 'products.html'), ('MCP hosting', '')], crumb_urls=['en/index.html', 'en/products.html', 'en/mcp-hosting.html'],
+            path=path, alt='hosting-mcp.html', chat=False,
+            title='MCP hosting for Italian SMEs from €290/month | PugliAI',
+            description='PugliAI manages the MCP server connecting AI to your business software. On site or in a private cloud, from €290 per month with monitoring and updates.',
+            eyebrow='On site or in a private cloud', h1='Managed MCP hosting for Italian SMEs.',
+            lead='“Has order 482 shipped?” Your AI assistant can check your order system. We install, update and monitor the software that connects the two, starting at €290 per month.',
+            cta=('Request a free assessment', contact), ghost=('Compare plans', '#pricing'),
+            image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('Example · Sales team', ['Read order status', 'Changes disabled', 'Lookup logged']),
+            breadcrumb=[('Home', 'index.html'), ('Products', 'products.html'), ('MCP hosting', '')], crumb_urls=['en/index.html', 'en/products.html', path],
             sections=[
-                ('answer', '<strong>The Model Context Protocol (MCP) is an open standard</strong> that lets artificial-intelligence models connect to business tools, data and applications in a uniform, secure way. Instead of a custom integration for each system, an MCP server exposes an application’s functions in a controlled way so that a model or agent can use them through a single interface.',
-                 [('What MCP hosting is', 'The service with which PugliAI installs, configures and manages MCP servers on your infrastructure or on a private cloud you control.'),
-                  ('What it is for', 'AI accesses company data and performs tasks on your systems with defined permissions. The selected models and connectors determine where data is processed.'),
-                  ('What it includes', 'Managed and updated servers, custom connectors, permissions per tool and per operation, monitoring, access log, training.'),
-                  ('Pricing', 'Starter €290/month, Business €590/month, Enterprise on quotation. VAT excluded, updates and monitoring included.'),
-                  ('Works with', 'Autonomous AI agents and KnowledgeAI Enterprise, which use MCP servers as a secure bridge to your systems.')],
-                 f'By the PugliAI team · Last updated: {UPDATED_EN}'),
-                ('steps', 'How it works', 'From analysis to a server in production.', None, [
-                    ('Systems analysis', 'We map the systems to connect (ERP, CRM, documents) and the priority AI use cases.'),
-                    ('On-premise installation', 'We install the MCP servers on your infrastructure or on a private cloud you control.'),
-                    ('Secure connectors', 'We connect your tools with dedicated connectors, authentication, permissions and access log.'),
-                    ('Ongoing management', 'We monitor, update and secure the servers over time.')]),
-                ('features', 'What is included', 'A managed service, from installation to maintenance.', None, [
-                    ('server', 'Managed MCP servers', 'Installation, configuration and management on your infrastructure, with updates and security patches included.'),
-                    ('plug', 'Custom connectors', 'To Italian ERPs, CRMs, databases, document archives and internal APIs.'),
-                    ('lock', 'Permissions and log', 'Permissions per tool and per operation, authentication and a full log of every AI access to data.'),
-                    ('eye', 'Continuous monitoring', 'Availability and performance under control, with alerts and periodic usage reports.'),
-                    ('bolt', 'Ready for agents', 'Infrastructure compatible with autonomous AI agents and conversational assistants.'),
-                    ('users', 'Support and training', 'Support for your technical team and documentation: the company governs its own AI infrastructure.')], 3),
-                ('features_white', 'Use cases', 'What becomes possible.', None, [
-                    ('database', 'ERP assistant', 'An agent reads orders, stock and deadlines and answers the team in natural language, within the configured permissions and data flows.'),
-                    ('chat', 'Customer service connected to the CRM', 'AI consults customer history, opens tickets and updates data in authorised systems, with operations logged.'),
-                    ('doc', 'Document search', 'A connector to the document archive feeds precise answers on contracts, procedures and manuals, with access tracking.')], 3),
-                ('packages', 'Pricing', 'A transparent monthly fee.', 'Prices exclude VAT. Updates and monitoring always included.', [
-                    ('Starter', '€290/month', '1 server', 'To connect AI to the first systems.', ['Up to 2 standard connectors', 'Updates and security patches', 'Availability monitoring', 'Access log', 'Email support'], 'contact.html', 'Request an assessment'),
-                    ('Business', '€590/month', 'high availability', 'To connect more systems and teams.', ['Up to 5 connectors', 'Single sign-on', 'Advanced access log', 'Guaranteed service level', 'Monthly usage reports'], 'contact.html', 'Request a demo'),
-                    ('Enterprise', 'on quotation', 'multi-site', 'For complex infrastructures.', ['Unlimited connectors', 'Custom integrations', 'High availability and redundancy', 'Advanced governance rules', 'Dedicated support'], 'contact.html', 'Talk to the team')], 'Combine MCP hosting with autonomous AI agents to run end-to-end tasks on your systems.', ('Explore AI agents', 'ai-agents.html'), 'pricing'),
+                ('answer', '<strong>An MCP server is a program that lets an AI assistant use selected features of your business software.</strong> MCP stands for Model Context Protocol, the standard the assistant and server use to communicate. With managed hosting, PugliAI keeps the server running once it’s installed.',
+                 [('Where it runs', 'On your company’s servers or in a private cloud you control.'),
+                  ('What you decide', 'Who can make a request, what they can read and whether they can also make changes.'),
+                  ('What we manage', 'Connection settings, updates, availability monitoring and access logs.'),
+                  ('How much it costs', 'Starter €290 per month, Business €590 per month, Enterprise by quotation. Prices exclude VAT.')],
+                 f'By the PugliAI team · Updated on {modified_date_text(path, lang)}'),
+                ('steps', 'A read-only example', 'A customer calls about a shipment.', 'Here’s how sales staff could respond without copying order details into the chat.', [
+                    ('The question', 'The sales representative asks the assistant if order 482 has shipped.'),
+                    ('The lookup', 'The MCP server checks permissions and requests only the shipment status and scheduled pickup time from the order system.'),
+                    ('The answer', 'If the system shows a scheduled pickup, the assistant can reply “Order 482 is due for pickup at 4 pm today.” With these permissions it cannot change the delivery.')]),
+                ('features', 'Managed hosting', 'Who looks after the MCP server?', 'You choose which tasks to give the assistant. PugliAI handles the technical work.', [
+                    ('server', 'Installation', 'We work with your IT team to choose where to run the server and how to connect it to your software.'),
+                    ('plug', 'Connectors', 'A connector lets the server query a specific program. We check for existing connectors that work with your ERP, CRM or document library.'),
+                    ('lock', 'Access management', 'We configure permissions for each operation and log access for review.'),
+                    ('eye', 'Monitoring', 'We check that the server responds and set up alerts for issues. The Business plan includes a monthly usage report.'),
+                    ('cog', 'Updates', 'We apply MCP server updates and security patches. These are included in all plans.'),
+                    ('users', 'Support and training', 'We work with your IT staff and document the available functions and access rules.')], 3),
+                ('packages', 'Pricing', 'How much does MCP hosting cost?', 'Monthly fees exclude VAT. All plans include updates and monitoring.', [
+                    ('Starter', '€290/month', '1 server', 'For your first one or two connections.', ['Up to 2 standard connectors', 'Updates and security patches', 'Availability monitoring', 'Access log', 'Email support'], contact, 'Discuss the Starter plan'),
+                    ('Business', '€590/month', 'high availability', 'For multiple systems and teams.', ['Up to 5 connectors', 'Single sign-on', 'Advanced access log', 'Guaranteed service level', 'Monthly usage reports'], contact, 'Request a demo'),
+                    ('Enterprise', 'custom pricing', 'multi-site', 'For complex infrastructure.', ['Unlimited connectors', 'Custom integrations', 'High availability and redundancy', 'Advanced access rules', 'Dedicated support'], contact, 'Talk to the team')], 'Before you pick a plan, we check whether your software needs a custom connector.', ('Explore MCP server development', 'mcp-development.html'), 'pricing'),
                 ('faq', [
-                    ('What is the Model Context Protocol (MCP)?', 'An open standard that lets AI models connect to business tools, data and applications in a uniform, secure way. An MCP server exposes a system’s functions (ERP, CRM, archive) in a controlled way so that a model or agent can use them without custom integrations for every tool.'),
-                    ('What does on-premise MCP hosting mean?', 'MCP servers are installed and managed on your infrastructure. PugliAI handles installation, updates and monitoring. A remote model or cloud connector may transfer data: permissions, recipients and GDPR obligations must be assessed for the chosen configuration.'),
-                    ('How much does MCP hosting cost?', 'From €290 per month for the Starter plan (one server and up to two connectors), €590 per month for the Business plan (up to five connectors, SSO and guaranteed service level) and a custom price for the Enterprise plan. Updates and monitoring included.'),
-                    ('Which systems can an MCP server connect to?', 'Italian ERPs (Zucchetti, TeamSystem, SAP), CRMs (Salesforce, HubSpot, Zoho), document archives, SQL databases, email and internal tools via REST APIs. We develop and maintain the necessary connectors.'),
-                    ('What is the difference between MCP hosting and AI agents?', 'MCP hosting is the infrastructure that connects AI to your data and tools; agents are the systems that use it to perform tasks. The MCP server is the bridge, the agent is what crosses it. They work well together but can also be adopted separately.')]),
-                ('cta_default',),
+                    ('What is the difference between MCP development and hosting?', 'Development creates the connection and defines available actions, such as looking up a shipment. Hosting keeps the server running. If you already have an MCP server, we can check whether it fits your infrastructure.'),
+                    ('Do I need a new physical server in my office?', 'That depends on your available capacity. We can assess your existing on-premise servers or a private cloud you control.'),
+                    ('Where does data go if I host the MCP server on site?', 'If you use a cloud AI assistant, its provider may receive search results even when you host the MCP server on site. Before enabling a connection, we review what information is needed, who receives it and which fields to exclude.'),
+                    ('Can I use ChatGPT or Claude with my business software?', '<p>We check your AI plan, permissions and software version, for example Zucchetti, TeamSystem or SAP. We then check which functions the vendor supports for integration. Read our guide to <a href="ai-plugins.html">AI plugins, apps and connectors</a>.</p>'),
+                    ('Do I also need to buy an AI agent?', '<p>You can start with a compatible assistant and one question at a time. For multi-step tasks such as checking orders and preparing a summary each morning, consider <a href="ai-agents.html">AI agents</a>.</p>'),
+                    ('What does MCP mean in plain English?', '<p>It is a common set of rules an AI assistant can use to request information from another program and get a result. Our <a href="what-is-mcp.html">introduction to MCP</a> shows how this works and what you can authorise.</p>')]),
+                ('cta', 'Which software do you want to connect?', 'Tell us which software and assistant you use and give us one question you’d like to ask. Sample data is enough.', 'Request a free assessment', contact, 'Email sales@pugliai.com', 'mailto:sales@pugliai.com'),
             ])
-        ld = [ld_product(_pg(lang, 'en/mcp-hosting.html'), 'On-Premise MCP Hosting', spec['description'], offer(price=290, unit='MONTH'), 'Managed MCP servers')]
+    name = 'Hosting MCP On-Premise' if lang == 'it' else 'On-Premise MCP Hosting'
+    ld = [ld_product(_pg(lang, path), name, spec['description'], offer(price=290, unit='MONTH'), 'Managed MCP servers')]
     return detail_page(lang, spec, ld)
 
 

@@ -13,10 +13,10 @@ TEMPLATES = Path(__file__).with_name('cinematic')
 
 
 META = {
-    'it': ('PugliAI — Consulenza AI, agenti e soluzioni on-premise',
-           'L’intelligenza artificiale al lavoro nella tua impresa. Consulenza, agenti AI e soluzioni sui tuoi server. Partiamo da un processo concreto.'),
-    'en': ('PugliAI — AI consulting, agents and on-premise solutions',
-           'Put artificial intelligence to work in your business. Consulting, AI agents and solutions on your own servers. Start with one real process.'),
+    'it': ('Sviluppo e hosting server MCP in Italia | PugliAI',
+           'PugliAI collega ChatGPT e Claude al tuo gestionale, al CRM e ai documenti. Sviluppo di server MCP, plugin AI e hosting gestito per le PMI italiane.'),
+    'en': ('MCP server development and hosting in Italy | PugliAI',
+           'PugliAI connects ChatGPT and Claude to your business software, CRM and documents. Custom MCP servers, AI plugins and managed hosting for Italian SMEs.'),
 }
 
 
@@ -112,11 +112,13 @@ def build(lang):
     body = body.replace('{{FOOTER_DIRECTORY}}', footer_directory(lang))
     body = body.replace('{{LEGAL_LINKS}}', legal_links(lang))
     body = body.replace('{{COMPANY_DETAILS}}', company_details(lang))
-    products = ([('Agenti AI', '/agenti-ai.html'), ('KnowledgeAI', '/knowledgeai-enterprise.html'),
-                 ('VoiceAI', '/voiceai-on-premise.html'), ('Hosting MCP', '/hosting-mcp.html')]
+    products = ([('Sviluppo server MCP', '/sviluppo-mcp.html'), ('Hosting MCP', '/hosting-mcp.html'),
+                 ('Plugin AI e connettori', '/plugin-ai.html'), ('Agenti AI', '/agenti-ai.html'),
+                 ('KnowledgeAI', '/knowledgeai-enterprise.html'), ('VoiceAI', '/voiceai-on-premise.html')]
                 if lang == 'it' else
-                [('AI agents', '/en/ai-agents.html'), ('KnowledgeAI', '/en/knowledgeai-enterprise.html'),
-                 ('VoiceAI', '/en/voiceai-on-premise.html'), ('MCP Hosting', '/en/mcp-hosting.html')])
+                [('MCP server development', '/en/mcp-development.html'), ('MCP hosting', '/en/mcp-hosting.html'),
+                 ('AI plugins and connectors', '/en/ai-plugins.html'), ('AI agents', '/en/ai-agents.html'),
+                 ('KnowledgeAI', '/en/knowledgeai-enterprise.html'), ('VoiceAI', '/en/voiceai-on-premise.html')])
     product_list = {'@context': 'https://schema.org', '@type': 'ItemList',
                     'name': 'Soluzioni PugliAI' if lang == 'it' else 'PugliAI solutions',
                     'numberOfItems': len(products), 'itemListElement': [

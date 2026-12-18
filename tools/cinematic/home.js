@@ -52,8 +52,8 @@ tabs.forEach((tab, index) => {
 let demoStep = 0;
 const isEnglish = document.documentElement.lang === 'en';
 const demoMessages = isEnglish
-  ? ['The information becomes a draft to review.', 'The team reviews and decides what happens next.', 'The process starts with a request.']
-  : ['Le informazioni diventano una bozza da verificare.', 'Il team verifica e decide come procedere.', 'Il processo parte dalla richiesta.'];
+  ? ['Only shipment data is requested.', 'Two orders are late. No records were changed.', 'You asked for a list of late orders.']
+  : ['La richiesta riguarda solo le spedizioni.', 'Due ordini in ritardo. Nessun dato modificato.', 'Hai chiesto l’elenco degli ordini in ritardo.'];
 document.querySelector('.demo-next').addEventListener('click', () => {
   const message = demoMessages[demoStep];
   demoStep = (demoStep + 1) % 3;

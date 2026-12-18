@@ -83,6 +83,11 @@ def servizi(lang):
                   ('Settori', 'Manifatturiero, moda e lusso, servizi finanziari, sanità, turismo, agroalimentare, retail e studi professionali.'),
                   ('Prerequisiti', 'Nessuna competenza tecnica richiesta. PMI da 10 a 500 dipendenti, in tutta Italia.')],
                  f'A cura di <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prezzi IVA esclusa · Ultimo aggiornamento: {modified_date_text("servizi.html", lang)}'),
+                ('features', 'Integrazioni per le PMI', 'Collega ChatGPT o Claude al tuo gestionale.',
+                 '«Quali ordini dovevano partire ieri e sono ancora in magazzino?» Con un collegamento su misura, l’assistente può cercare la risposta nel gestionale senza che tu debba esportare un foglio Excel.', [
+                    ('plug', 'Sviluppo di server MCP', 'MCP è lo standard che permette all’AI di comunicare con il tuo software. Creiamo il collegamento e definiamo con te quali dati può leggere.', 'sviluppo-mcp.html', 'Come sviluppiamo il collegamento'),
+                    ('server', 'Hosting MCP gestito', 'Installiamo il server in azienda o nel tuo cloud privato. Ci occupiamo degli aggiornamenti e controlliamo che il collegamento funzioni.', 'hosting-mcp.html', 'Servizi e prezzi di hosting'),
+                    ('chat', 'Plugin AI e connettori', 'Aggiungi funzioni alla chat. Per esempio, puoi chiedere una bozza di risposta al cliente con la data di consegna prevista.', 'plugin-ai.html', 'Scopri i plugin AI')], 3),
                 ('html', process_fit(lang)),
                 ('features', 'Cosa comprende', 'Tutto quello che serve, in un unico percorso.', None, [
                     ('chart', 'Consulenza strategica', 'Roadmap AI su misura, sessioni settimanali o mensili, priorità decise sulla base dei numeri.', 'consulenza-strategica.html', 'Scopri'),
@@ -131,6 +136,11 @@ def servizi(lang):
                   ('Sectors', 'Manufacturing, fashion and luxury, financial services, healthcare, tourism, agrifood, retail and professional firms.'),
                   ('Prerequisites', 'No technical skills required. SMEs with 10 to 500 employees, across Italy.')],
                  f'By <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prices exclude VAT · Last updated: {modified_date_text("en/services.html", lang)}'),
+                ('features', 'Integrations for SMEs', 'Connect ChatGPT or Claude to your business software.',
+                 '“Which orders were due to ship yesterday but are still in the warehouse?” With a custom connection, your assistant can check your order system without you having to export a spreadsheet.', [
+                    ('plug', 'MCP server development', 'MCP is the standard that lets AI communicate with your software. We build the connection and work with you to decide which data the assistant can read.', 'mcp-development.html', 'How we build the connection'),
+                    ('server', 'Managed MCP hosting', 'We install the server on your premises or in your private cloud. We handle updates and monitor the connection.', 'mcp-hosting.html', 'Hosting services and pricing'),
+                    ('chat', 'AI plugins and connectors', 'Add new features to your chat. For example, ask your assistant to draft a customer reply with the expected delivery date.', 'ai-plugins.html', 'Explore AI plugins')], 3),
                 ('html', process_fit(lang)),
                 ('features', 'What is included', 'Everything you need, in one programme.', None, [
                     ('chart', 'Strategic consulting', 'A tailored AI roadmap, weekly or monthly sessions, priorities decided on the numbers.', 'strategic-consulting.html', 'Learn more'),
@@ -274,9 +284,9 @@ def agenti(lang):
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Esecuzione · esempio', ['Lette 42 fatture scadute dal gestionale', 'Bozze di sollecito preparate', '3 casi in attesa di approvazione']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Agenti AI', '')], crumb_urls=['index.html', 'servizi.html', 'agenti-ai.html'],
             sections=[
-                ('answer', '<strong>Un agente AI autonomo non si limita a rispondere</strong>: ragiona, pianifica ed esegue attività end-to-end sui tuoi strumenti, con supervisione umana sui passaggi critici. PugliAI progetta e gestisce agenti collegati ai sistemi aziendali tramite server MCP on-premise.',
+                ('answer', '<strong>Un agente AI può controllare le fatture scadute nel gestionale</strong>, preparare i solleciti e aspettare la tua approvazione prima di inviarli. Scopri <a href="cos-e-mcp.html">come funziona MCP</a>, lo standard che usiamo per collegare l’agente ai tuoi programmi.',
                  [('Cosa fanno', 'Leggono ordini, ticket e documenti, preparano bozze e report, aggiornano CRM e gestionale, completano processi ripetitivi su più strumenti.'),
-                  ('Come si collegano', 'Tramite l’hosting MCP: i dati restano in azienda e ogni accesso è tracciato.'),
+                  ('Come si collegano', 'Configuriamo il server MCP per consentire solo le operazioni autorizzate e registrare ogni accesso.'),
                   ('Supervisione', 'Definisci tu quali azioni richiedono conferma umana; l’agente si ferma dove serve il tuo controllo.'),
                   ('Prezzi', 'Agenti AI autonomi da €490/mese; assistenti conversazionali su preventivo. Prezzi IVA esclusa.'),
                   ('Tempi', 'Un assistente conversazionale in 2 settimane; un agente autonomo in 2–6 settimane a seconda dei sistemi da collegare.')],
@@ -305,7 +315,7 @@ def agenti(lang):
                     ('Che differenza c’è tra un chatbot e un agente AI autonomo?', 'Un chatbot conversa e risponde a domande; un agente autonomo ragiona, pianifica ed esegue attività end-to-end sui tuoi sistemi. Collegato ai tuoi strumenti tramite l’hosting MCP, può creare ordini, aggiornare ticket o preparare report, con supervisione umana sui passaggi critici.'),
                     ('Quanto tempo serve per implementare un agente AI?', 'Un assistente conversazionale di base è pronto in circa 2 settimane. Un agente autonomo richiede 2–6 settimane a seconda dei sistemi da collegare. La formazione del team avviene in parallelo.'),
                     ('Gli agenti AI sostituiscono i dipendenti?', 'No. Automatizzano i compiti ripetitivi e lasciano alle persone le decisioni, le relazioni con i clienti e le attività a maggiore valore. L’obiettivo è aumentare la produttività del team, non ridurlo.'),
-                    ('Gli agenti sono sicuri per i dati aziendali?', 'Gli agenti accedono ai dati solo attraverso il server MCP, con permessi per strumento e per operazione e un registro di ogni accesso. Con l’hosting on-premise i dati non lasciano l’azienda; in ogni caso rispettiamo il GDPR e l’AI Act europeo.'),
+                    ('Quali dati riceve l’agente AI?', 'Per preparare un sollecito, ad esempio, l’agente può ricevere il numero della fattura, l’importo e la scadenza. Se usi un assistente in cloud, il suo fornitore può elaborare questi dati anche quando il server MCP è in azienda. Prima di attivare il collegamento definiamo insieme quali informazioni condividere e con chi.'),
                     ('Quanto costano gli agenti AI?', 'Gli agenti AI autonomi partono da €490 al mese, hosting MCP escluso. Gli assistenti conversazionali e i progetti su misura vengono quotati dopo la sessione strategica gratuita.')]),
                 ('cta_default',),
             ])
@@ -321,9 +331,9 @@ def agenti(lang):
             image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Run · sample', ['Read 42 overdue invoices from the ERP', 'Reminder drafts prepared', '3 cases awaiting approval']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('AI agents', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/ai-agents.html'],
             sections=[
-                ('answer', '<strong>An autonomous AI agent does more than answer</strong>: it reasons, plans and executes end-to-end tasks on your tools, with human oversight on critical steps. PugliAI designs and runs agents connected to business systems through on-premise MCP servers.',
+                ('answer', '<strong>An AI agent can check your accounting software for overdue invoices</strong>, draft reminders and wait for your approval before sending them. Learn <a href="what-is-mcp.html">how MCP works</a> and how we use this standard to connect agents to your software.',
                  [('What they do', 'Read orders, tickets and documents, prepare drafts and reports, update CRM and ERP, complete repetitive processes across several tools.'),
-                  ('How they connect', 'Through MCP hosting: data stays in the company and every access is logged.'),
+                  ('How they connect', 'We configure the MCP server to allow only authorised actions and log every access.'),
                   ('Oversight', 'You decide which actions require human confirmation; the agent stops where your control is needed.'),
                   ('Pricing', 'Autonomous AI agents from €490/month; conversational assistants on quotation. Prices exclude VAT.'),
                   ('Timing', 'A conversational assistant in 2 weeks; an autonomous agent in 2–6 weeks depending on the systems to connect.')],
@@ -352,7 +362,7 @@ def agenti(lang):
                     ('What is the difference between a chatbot and an autonomous AI agent?', 'A chatbot converses and answers questions; an autonomous agent reasons, plans and executes end-to-end tasks on your systems. Connected to your tools through MCP hosting, it can create orders, update tickets or prepare reports, with human oversight on critical steps.'),
                     ('How long does it take to implement an AI agent?', 'A basic conversational assistant is ready in about 2 weeks. An autonomous agent takes 2–6 weeks depending on the systems to connect. Team training runs in parallel.'),
                     ('Do AI agents replace employees?', 'No. They automate repetitive tasks and leave decisions, customer relationships and higher-value work to people. The goal is to increase the team’s productivity, not to reduce it.'),
-                    ('Are agents safe for company data?', 'Agents access data only through the MCP server, with permissions per tool and per operation and a log of every access. With on-premise hosting data never leaves the company; in every case we comply with GDPR and the EU AI Act.'),
+                    ('Which data does the AI agent receive?', 'To draft a payment reminder, for example, the agent might receive the invoice number, amount and due date. If you use a cloud assistant, its provider may process this data even when your MCP server runs on site. Before we activate the connection, we agree with you which information to share and with whom.'),
                     ('How much do AI agents cost?', 'Autonomous AI agents start at €490 per month, MCP hosting excluded. Conversational assistants and custom projects are quoted after the free strategy session.')]),
                 ('cta_default',),
             ])
@@ -371,7 +381,7 @@ def infrastrutture(lang):
             eyebrow='Infrastrutture AI', h1='L’infrastruttura giusta perché l’AI giri dove vuoi tu.',
             lead='Server on-premise, cloud privato europeo o architetture ibride: progettiamo, installiamo e gestiamo la base tecnica dei tuoi progetti AI, con sicurezza e costi prevedibili.',
             cta=('Richiedi una valutazione gratuita', 'contatti.html'), ghost=('Vedi l’architettura tecnica', 'architettura-tecnica.html'),
-            image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Infrastruttura · esempio', ['Server MCP on-premise · attivo', 'Backup e monitoraggio 24/7', 'Dati sempre in azienda']),
+            image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Infrastruttura · esempio', ['Server MCP on-premise · attivo', 'Backup e monitoraggio 24/7', 'Accesso agli ordini in sola lettura']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Infrastrutture AI', '')], crumb_urls=['index.html', 'servizi.html', 'infrastrutture-ai.html'],
             sections=[
                 ('features', 'Cosa progettiamo', 'Sei componenti, una sola responsabilità: la tua.', 'Ogni infrastruttura è dimensionata sui carichi reali dell’azienda, non su listini standard.', [
@@ -410,7 +420,7 @@ def infrastrutture(lang):
             eyebrow='AI infrastructure', h1='The right infrastructure so AI runs where you want it.',
             lead='On-premise servers, European private cloud or hybrid architectures: we design, install and run the technical base of your AI projects, with security and predictable costs.',
             cta=('Request a free assessment', 'contact.html'), ghost=('See the technical architecture', 'technical-architecture.html'),
-            image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('Infrastructure · sample', ['On-premise MCP server · live', 'Backup and 24/7 monitoring', 'Data always in the company']),
+            image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('Infrastructure · sample', ['On-premise MCP server · live', 'Backup and 24/7 monitoring', 'Read-only access to orders']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('AI infrastructure', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/ai-infrastructure.html'],
             sections=[
                 ('features', 'What we design', 'Six components, one responsibility: yours.', 'Every infrastructure is sized on the company’s real workloads, not on standard price lists.', [

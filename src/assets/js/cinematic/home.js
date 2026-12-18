@@ -256,13 +256,13 @@ u.forEach((e, t) => {
 	});
 });
 var f = 0, p = document.documentElement.lang === "en", m = p ? [
-	"The information becomes a draft to review.",
-	"The team reviews and decides what happens next.",
-	"The process starts with a request."
+	"Only shipment data is requested.",
+	"Two orders are late. No records were changed.",
+	"You asked for a list of late orders."
 ] : [
-	"Le informazioni diventano una bozza da verificare.",
-	"Il team verifica e decide come procedere.",
-	"Il processo parte dalla richiesta."
+	"La richiesta riguarda solo le spedizioni.",
+	"Due ordini in ritardo. Nessun dato modificato.",
+	"Hai chiesto l’elenco degli ordini in ritardo."
 ];
 document.querySelector(".demo-next").addEventListener("click", () => {
 	let e = m[f];

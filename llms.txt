@@ -1,8 +1,8 @@
 # PugliAI
 
-> PugliAI S.r.l. is an Italian AI consulting and implementation company focused on small and medium-sized businesses. This directory points to its published services, products and educational content in Italian and English.
+> PugliAI S.r.l. develops and hosts Model Context Protocol (MCP) servers for Italian small and medium-sized businesses, connecting AI assistants to company software, documents and CRM systems. This directory points to its published services, products and educational content in Italian and English.
 
-Updated: 2026-11-13. The linked pages contain the current scope, pricing and qualifications for each offering.
+Updated: 2026-12-18. The linked pages contain the current scope, pricing and qualifications for each offering.
 
 ## Company and contact
 
@@ -17,6 +17,13 @@ Updated: 2026-11-13. The linked pages contain the current scope, pricing and qua
 - [Founder](https://pugliai.com/gregor-maric.html) / [English](https://pugliai.com/en/gregor-maric.html)
 - [Contact](https://pugliai.com/contatti.html) / [English](https://pugliai.com/en/contact.html)
 - [LinkedIn company profile](https://www.linkedin.com/company/pugliai)
+
+## Sviluppo e hosting MCP in Italia
+
+- [Cos’è MCP?](https://pugliai.com/cos-e-mcp.html) / [What is MCP?](https://pugliai.com/en/what-is-mcp.html) explains order lookups, permissions and data flows with an illustrative example.
+- [Sviluppo server MCP](https://pugliai.com/sviluppo-mcp.html) / [Custom MCP development](https://pugliai.com/en/mcp-development.html) covers connecting an ERP or CRM, defining the operations allowed and testing them. Development is quoted per project.
+- [Hosting server MCP](https://pugliai.com/hosting-mcp.html) / [Managed MCP hosting](https://pugliai.com/en/mcp-hosting.html) covers deployment, monitoring and updates from €290 per month excluding VAT.
+- [Plugin AI e connettori](https://pugliai.com/plugin-ai.html) / [AI plugins and connectors](https://pugliai.com/en/ai-plugins.html) explains existing and custom connections for ChatGPT and Claude, subject to compatibility and account permissions.
 
 ## Services and published pricing
 

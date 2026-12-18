@@ -144,10 +144,10 @@ def ld_org(lang='it'):
         '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization',
         'name': 'PugliAI', 'alternateName': 'PugliAI S.r.l.', 'legalName': 'PugliAI S.r.l.', 'vatID': ORG['vat'],
         'url': SITE, 'logo': LOGO_URL, 'image': OG_IMAGE, 'foundingDate': ORG['founded'], 'email': ORG['email'],
-        'description': ('Società di consulenza AI per le piccole e medie imprese italiane: consulenza strategica, agenti AI, '
-                        'infrastrutture e prodotti on-premise.' if lang == 'it' else
-                        'AI consulting firm for Italian small and mid-sized companies: strategic consulting, AI agents, '
-                        'infrastructure and on-premise products.'),
+        'description': ('PugliAI sviluppa e gestisce server MCP per le PMI italiane. Collega gli assistenti AI a gestionali, '
+                        'CRM e documenti e offre consulenza e formazione.' if lang == 'it' else
+                        'PugliAI builds and hosts MCP servers for Italian SMEs. It connects AI assistants to business '
+                        'software, CRM and documents and provides consulting and training.'),
         'address': [
             {'@type': 'PostalAddress', 'streetAddress': ORG['addr1'][0], 'addressLocality': ORG['addr1'][1], 'addressRegion': ORG['addr1'][2], 'postalCode': ORG['addr1'][3], 'addressCountry': 'IT'},
             {'@type': 'PostalAddress', 'streetAddress': ORG['addr2'][0], 'addressLocality': ORG['addr2'][1], 'addressRegion': ORG['addr2'][2], 'postalCode': ORG['addr2'][3], 'addressCountry': 'IT'},
@@ -156,7 +156,7 @@ def ld_org(lang='it'):
         'sameAs': [ORG['linkedin'], ORG['twitter']],
         'founder': {'@type': 'Person', '@id': SITE + '/gregor-maric.html#person', 'name': 'Gregor Marić', 'jobTitle': 'CEO & Founder', 'sameAs': ORG['founder_linkedin']},
         'areaServed': {'@type': 'Country', 'name': 'Italy'},
-        'knowsAbout': ['Intelligenza artificiale', 'Agenti AI', 'Model Context Protocol', 'Automazione dei processi', 'AI on-premise', 'Consulenza AI per PMI'],
+        'knowsAbout': ['Intelligenza artificiale', 'Agenti AI', 'Model Context Protocol', 'Sviluppo server MCP', 'Hosting MCP', 'Plugin AI', 'Automazione dei processi', 'AI on-premise', 'Consulenza AI per PMI'],
     }
 
 
@@ -243,12 +243,12 @@ def ld_article(page, headline, date_published, date_modified, section, image=OG_
 FOOTER = {
     'it': {
         'cols': [
-            ('Servizi', [('Consulenza strategica', 'consulenza-strategica.html'), ('Agenti AI', 'agenti-ai.html'), ('Infrastrutture AI', 'infrastrutture-ai.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'acceleratore.html'), ('Tutti i servizi', 'servizi.html')]),
+            ('Servizi', [('Sviluppo server MCP', 'sviluppo-mcp.html'), ('Plugin AI e connettori', 'plugin-ai.html'), ('Consulenza strategica', 'consulenza-strategica.html'), ('Agenti AI', 'agenti-ai.html'), ('Infrastrutture AI', 'infrastrutture-ai.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'acceleratore.html'), ('Tutti i servizi', 'servizi.html')]),
             ('Prodotti', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('Hosting MCP', 'hosting-mcp.html'), ('Architettura tecnica', 'architettura-tecnica.html'), ('Tutti i prodotti', 'prodotti.html')]),
             ('Settori', [('Manifatturiero', 'manifatturiero.html'), ('Moda e lusso', 'moda-lusso.html'), ('Servizi finanziari', 'servizi-finanziari.html'), ('Tutti i settori', 'settori.html')]),
-            ('Risorse', [('Guida AI per CEO', 'guida-ai-ceo-2025.html'), ('Casi studio', 'casi-studio.html'), ('Calcolatore ROI', 'roi-calculator.html'), ('Risorse formative', 'risorse-formative.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html'), ('Tutte le risorse', 'risorse.html')]),
+            ('Risorse', [('Cos’è MCP?', 'cos-e-mcp.html'), ('Guida AI per CEO', 'guida-ai-ceo-2025.html'), ('Casi studio', 'casi-studio.html'), ('Calcolatore ROI', 'roi-calculator.html'), ('Risorse formative', 'risorse-formative.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html'), ('Tutte le risorse', 'risorse.html')]),
         ],
-        'tagline': 'Consulenza AI per le PMI italiane, dal 2023. Strategia, sviluppo e formazione, con attenzione alla protezione dei dati.',
+        'tagline': 'Sviluppo e hosting di server MCP per le PMI italiane. Colleghiamo l’AI agli strumenti che usi ogni giorno.',
         'legal': [('Privacy', 'privacy.html'), ('Cookie', 'cookie.html'), ('Termini', 'termini.html')],
         'prefs': 'Preferenze cookie',
         'reply': 'Risposta entro 2 ore lavorative, lun–ven 9:00–18:00',
@@ -258,12 +258,12 @@ FOOTER = {
     },
     'en': {
         'cols': [
-            ('Services', [('Strategic consulting', 'strategic-consulting.html'), ('AI agents', 'ai-agents.html'), ('AI infrastructure', 'ai-infrastructure.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'accelerator.html'), ('All services', 'services.html')]),
+            ('Services', [('MCP server development', 'mcp-development.html'), ('AI plugins and connectors', 'ai-plugins.html'), ('Strategic consulting', 'strategic-consulting.html'), ('AI agents', 'ai-agents.html'), ('AI infrastructure', 'ai-infrastructure.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'accelerator.html'), ('All services', 'services.html')]),
             ('Products', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('MCP Hosting', 'mcp-hosting.html'), ('Technical architecture', 'technical-architecture.html'), ('All products', 'products.html')]),
             ('Sectors', [('Manufacturing', 'manufacturing.html'), ('Fashion & luxury', 'fashion-luxury.html'), ('Financial services', 'financial-services.html'), ('All sectors', 'sectors.html')]),
-            ('Resources', [('CEO AI guide', 'ceo-ai-guide-2025.html'), ('Case studies', 'case-studies.html'), ('ROI calculator', 'roi-calculator.html'), ('Training resources', 'training-resources.html'), ('About us', 'about-us.html'), ('Contact', 'contact.html'), ('All resources', 'resources.html')]),
+            ('Resources', [('What is MCP?', 'what-is-mcp.html'), ('CEO AI guide', 'ceo-ai-guide-2025.html'), ('Case studies', 'case-studies.html'), ('ROI calculator', 'roi-calculator.html'), ('Training resources', 'training-resources.html'), ('About us', 'about-us.html'), ('Contact', 'contact.html'), ('All resources', 'resources.html')]),
         ],
-        'tagline': 'AI consulting for Italian SMEs since 2023. Strategy, development and training, with attention to data protection.',
+        'tagline': 'MCP server development and hosting for Italian SMEs. We connect AI to the tools you use every day.',
         'legal': [('Privacy', 'privacy.html'), ('Cookies', 'cookie.html'), ('Terms', 'terms.html')],
         'prefs': 'Cookie preferences',
         'reply': 'Reply within 2 business hours, Mon–Fri 9:00–18:00 CET',
@@ -304,10 +304,10 @@ def navigation_fallback(page, main_id='main-content'):
     """Native disclosure navigation remains usable before JS loads or without it."""
     it = page.lang == 'it'
     lp = page.prefix if it else ''
-    links = ([('Servizi', 'servizi.html'), ('Prodotti', 'prodotti.html'), ('Settori', 'settori.html'),
+    links = ([('Sviluppo MCP', 'sviluppo-mcp.html'), ('Servizi', 'servizi.html'), ('Prodotti', 'prodotti.html'), ('Settori', 'settori.html'),
               ('Risorse', 'risorse.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html')]
              if it else
-             [('Services', 'services.html'), ('Products', 'products.html'), ('Sectors', 'sectors.html'),
+             [('MCP development', 'mcp-development.html'), ('Services', 'services.html'), ('Products', 'products.html'), ('Sectors', 'sectors.html'),
               ('Resources', 'resources.html'), ('About', 'about-us.html'), ('Contact', 'contact.html')])
     menu_links = ''.join(f'<a href="{lp + href}">{esc(label)} <span aria-hidden="true">↗</span></a>' for label, href in links)
     other_lang = 'en' if it else 'it'
@@ -420,9 +420,9 @@ def shell(page, body_html):
     scripts += f'\n    <script src="{p}src/assets/js/consent.js" defer></script>'
     scripts += f'\n    <script src="{p}src/assets/js/lead-attribution.js" defer></script>'
     if page.form_source == 'contatti':
-        scripts += f'\n    <script src="{p}src/assets/js/process-intake.js" defer></script>'
+        scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/process-intake.js")}" defer></script>'
     if page.form_source:
-        scripts += f'\n    <script src="{p}src/assets/js/form-security.js" defer></script>'
+        scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/form-security.js")}" defer></script>'
     if page.extra_scripts:
         scripts += '\n    ' + page.extra_scripts
     if page.chat:
