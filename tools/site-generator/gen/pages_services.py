@@ -280,7 +280,7 @@ def agenti(lang):
             description='Agenti AI per le PMI: assistenti conversazionali e agenti autonomi che eseguono processi sui tuoi sistemi via MCP, con supervisione umana. Da €490/mese.',
             eyebrow='Agenti AI · Novità 2026', h1='Agenti AI che eseguono, non solo rispondono.',
             lead='Dai chatbot per il servizio clienti agli agenti autonomi che leggono i dati dai tuoi sistemi, pianificano ed eseguono attività complete. Con supervisione umana sui passaggi critici.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Vedi l’hosting MCP', 'hosting-mcp.html'),
+            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Come colleghiamo l’agente al gestionale', 'sviluppo-mcp.html'),
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Esecuzione · esempio', ['Lette 42 fatture scadute dal gestionale', 'Bozze di sollecito preparate', '3 casi in attesa di approvazione']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Agenti AI', '')], crumb_urls=['index.html', 'servizi.html', 'agenti-ai.html'],
             sections=[
@@ -309,7 +309,7 @@ def agenti(lang):
                     ('building', 'Studi professionali', 'Ricerca su pratiche e normative, bozze di documenti, gestione delle scadenze.')], 3),
                 ('links', 'Approfondimenti', 'Per capire cosa aspettarsi dagli agenti AI.', [
                     ('Agenti AI per PMI nel 2026', 'Tendenze, opportunità e casi d’uso per le piccole e medie imprese.', 'guida-ai/agenti-ai-pmi-2026.html'),
-                    ('Automazione con agenti AI', 'Come gli agenti automatizzano processi complessi e ripetitivi.', 'guida-ai/agenti-ai-pmi-2026.html'),
+                    ('Automazione dei processi con l’AI', 'Come scegliere un’attività ripetitiva da affidare all’AI e verificare il risultato.', 'guida-ai/automazione-ai-processi.html'),
                     ('Chatbot AI per il servizio clienti', 'Guida agli assistenti intelligenti per il servizio clienti.', 'guida-ai/chatbot-ai-customer-service.html')]),
                 ('faq', [
                     ('Che differenza c’è tra un chatbot e un agente AI autonomo?', 'Un chatbot conversa e risponde a domande; un agente autonomo ragiona, pianifica ed esegue attività end-to-end sui tuoi sistemi. Collegato ai tuoi strumenti tramite l’hosting MCP, può creare ordini, aggiornare ticket o preparare report, con supervisione umana sui passaggi critici.'),
@@ -327,7 +327,7 @@ def agenti(lang):
             description='AI agents for SMEs: conversational assistants and autonomous agents that run processes on your systems via MCP, with human oversight. From €490/month.',
             eyebrow='AI agents · New in 2026', h1='AI agents that execute, not just answer.',
             lead='From customer-service chatbots to autonomous agents that read data from your systems, plan and execute complete tasks. With human oversight on critical steps.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('See MCP hosting', 'mcp-hosting.html'),
+            cta=('Book the strategy session', 'strategy-session.html'), ghost=('How we connect the agent to your software', 'mcp-development.html'),
             image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Run · sample', ['Read 42 overdue invoices from the ERP', 'Reminder drafts prepared', '3 cases awaiting approval']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('AI agents', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/ai-agents.html'],
             sections=[
@@ -356,7 +356,7 @@ def agenti(lang):
                     ('building', 'Professional firms', 'Research on files and regulations, document drafts, deadline management.')], 3),
                 ('links', 'Further reading', 'To understand what to expect from AI agents.', [
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html'),
-                    ('MCP hosting', 'The infrastructure that connects AI to your systems securely.', 'mcp-hosting.html'),
+                    ('Connecting your software', 'Which systems an agent can use and how you control access.', 'technical-architecture.html'),
                     ('Case studies', 'Six representative AI scenarios by sector.', 'case-studies.html')]),
                 ('faq', [
                     ('What is the difference between a chatbot and an autonomous AI agent?', 'A chatbot converses and answers questions; an autonomous agent reasons, plans and executes end-to-end tasks on your systems. Connected to your tools through MCP hosting, it can create orders, update tickets or prepare reports, with human oversight on critical steps.'),

@@ -19,6 +19,49 @@ function anchors(html, base) {
   return Array.from(html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi), m => new URL(m[1].replaceAll('&amp;', '&'), base));
 }
 
+function main(file) {
+  return read(file).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+}
+
+for (const [lang, development, guide, plugin, hosting, incoming] of [
+  ['it', 'sviluppo-mcp.html', 'cos-e-mcp.html#esempio', 'plugin-ai.html#scelta', 'hosting-mcp.html#prezzi',
+    ['agenti-ai.html', 'architettura-tecnica.html', 'guida-ai/automazione-ai-processi.html', 'guida-ai/agenti-ai-pmi-2026.html']],
+  ['en', 'en/mcp-development.html', 'en/what-is-mcp.html#example', 'en/ai-plugins.html#options', 'en/mcp-hosting.html#pricing',
+    ['en/ai-agents.html', 'en/technical-architecture.html']],
+]) {
+  test(`${development} has a readable stock example and a local recording`, () => {
+    const body = main(development);
+    assert.match(body, /data-stock-total>80</);
+    assert.match(body, /data-stock-reserved>45</);
+    assert.match(body, /data-stock-available>35</);
+    for (const action of ['stock', 'cost', 'reserve']) {
+      assert.ok(body.includes(`data-stock-action="${action}"`));
+      assert.ok(body.includes(`<div data-stock-reply="${action}">`), 'missing static answer');
+    }
+    for (const asset of ['js/mcp-demo.js', 'css/mcp-demo.css', `video/mcp-demo-${lang}.mp4`]) {
+      const file = 'src/assets/' + asset;
+      const hash = require('node:crypto').createHash('sha256')
+        .update(fs.readFileSync(path.join(__dirname, '../..', file))).digest('hex').slice(0, 12);
+      assert.ok(read(development).includes(`/${file}?v=${hash}`), 'missing or stale ' + file);
+    }
+  });
+
+  test(`${development} links to the working examples and plans within the page body`, () => {
+    const links = anchors(main(development), site + development);
+    for (const target of [guide, plugin, hosting]) {
+      const [file, id] = target.split('#');
+      assert.ok(links.some(link => link.href === site + target), target);
+      assert.ok(main(file).includes(`id="${id}"`), target);
+    }
+    const [plans, prices] = hosting.split('#');
+    const beforePrices = main(plans).split(`id="${prices}"`)[0];
+    assert.ok(anchors(beforePrices, site + plans).some(link => link.href === site + development));
+    for (const file of incoming) {
+      assert.ok(anchors(main(file), site + file).some(link => link.href === site + development), file);
+    }
+  });
+}
+
 for (const [it, en] of pairs) {
   test(`${it} ↔ ${en} language switcher`, () => {
     assert.equal(toggle[it], path.basename(en));

@@ -357,7 +357,7 @@ def hosting_mcp(lang):
                     ('La risposta', 'Se il gestionale indica un ritiro programmato, l’assistente può rispondere «Il ritiro dell’ordine 482 è previsto oggi alle 16». Con questi permessi non può cambiare la consegna.')]),
                 ('features', 'Il servizio di hosting', 'Chi si occupa del server MCP?', 'Tu scegli quali attività affidare all’assistente. Il team PugliAI si occupa della gestione tecnica.', [
                     ('server', 'Installazione', 'Con il tuo referente tecnico scegliamo dove far funzionare il server e come collegarlo ai programmi aziendali.'),
-                    ('plug', 'Connettori', 'Un connettore permette al server di interrogare un programma specifico. Verifichiamo se ne esiste già uno adatto al tuo gestionale, al CRM o all’archivio documenti.'),
+                    ('plug', 'Connettori', 'Cerchiamo un collegamento già pronto per il tuo gestionale, il CRM o l’archivio documenti. Se manca, valutiamo con te come realizzarlo.', 'sviluppo-mcp.html', 'Quando serve un server MCP su misura?'),
                     ('lock', 'Gestione degli accessi', 'Configuriamo i permessi per ogni operazione e registriamo gli accessi per consentire le verifiche.'),
                     ('eye', 'Monitoraggio', 'Controlliamo se il server risponde e configuriamo avvisi in caso di problemi. Il piano Business include un rapporto mensile sull’utilizzo.'),
                     ('cog', 'Aggiornamenti', 'Applichiamo gli aggiornamenti del server MCP e le correzioni di sicurezza. Sono inclusi in tutti i piani.'),
@@ -400,7 +400,7 @@ def hosting_mcp(lang):
                     ('The answer', 'If the system shows a scheduled pickup, the assistant can reply “Order 482 is due for pickup at 4 pm today.” With these permissions it cannot change the delivery.')]),
                 ('features', 'Managed hosting', 'Who looks after the MCP server?', 'You choose which tasks to give the assistant. PugliAI handles the technical work.', [
                     ('server', 'Installation', 'We work with your IT team to choose where to run the server and how to connect it to your software.'),
-                    ('plug', 'Connectors', 'A connector lets the server query a specific program. We check for existing connectors that work with your ERP, CRM or document library.'),
+                    ('plug', 'Connectors', 'We check for an existing connector to your ERP, CRM or document library. If you need a new one, we discuss how to build it with you.', 'mcp-development.html', 'When do you need a custom MCP server?'),
                     ('lock', 'Access management', 'We configure permissions for each operation and log access for review.'),
                     ('eye', 'Monitoring', 'We check that the server responds and set up alerts for issues. The Business plan includes a monthly usage report.'),
                     ('cog', 'Updates', 'We apply MCP server updates and security patches. These are included in all plans.'),
@@ -443,7 +443,7 @@ def architettura(lang):
                     ('cpu', 'Modelli', 'Modelli linguistici, visione artificiale ed elaborazione del linguaggio, ospitati on-premise o in cloud privato.'),
                     ('database', 'Dati', 'Database relazionali e vettoriali, code di messaggi e pipeline per dati strutturati e non.'),
                     ('server', 'Infrastruttura', 'Server on-premise, cloud privato europeo o architetture ibride, con infrastruttura come codice.'),
-                    ('plug', 'Integrazioni', 'Connettori MCP verso gestionali, CRM, ERP e archivi documentali.')], 3),
+                    ('plug', 'Integrazioni', 'Un server MCP collega l’assistente ai tuoi programmi. Può cercare un ordine nel gestionale o una scheda cliente nel CRM, nei limiti dei permessi che decidi tu.', 'sviluppo-mcp.html', 'Come colleghiamo i tuoi programmi')], 3),
                 ('specs', 'Stack tecnologico', 'Componenti sostituibili, con licenze e dipendenze esplicite.', None, [
                     ('Modelli e orchestrazione', ['Modelli linguistici open e commerciali (OpenAI, Anthropic, Mistral, Meta)', 'PyTorch, Hugging Face, vLLM per l’esecuzione locale', 'LangChain e server MCP per l’orchestrazione', 'MLflow per il ciclo di vita dei modelli']),
                     ('Dati e applicazione', ['PostgreSQL, Redis, database vettoriali', 'Apache Kafka per i flussi in tempo reale', 'FastAPI e Kubernetes per i servizi', 'Docker e Terraform per rilasci ripetibili']),
@@ -453,7 +453,7 @@ def architettura(lang):
                     ('shield', 'Privacy fin dalla progettazione', 'Minimizzazione dei dati, tempi di conservazione e gestione dei diritti. Basi giuridiche e misure di protezione vengono valutate in base al trattamento.'),
                     ('users', 'Controllo degli accessi', 'Permessi per ruolo, autenticazione a più fattori e registro completo delle attività.'),
                     ('flag', 'Conformità', 'Supporto alle verifiche GDPR e AI Act del cliente e dei suoi consulenti, in base a uso, dati, ruoli e rischi del sistema.')], 4),
-                ('table', 'Integrazioni', 'Sistemi con cui le nostre soluzioni dialogano.', None, ['Categoria', 'Sistemi', 'Modalità'], [
+                ('table', 'Integrazioni', 'Quali programmi possiamo collegare?', 'Ecco alcuni esempi. Prima di iniziare verifichiamo la versione del programma, la licenza e le operazioni consentite dal fornitore.', ['Categoria', 'Sistemi', 'Modalità'], [
                     ('Gestionali ed ERP', 'Zucchetti, TeamSystem, SAP, Odoo', 'Connettori MCP e API'),
                     ('CRM', 'Salesforce, HubSpot, Zoho, Pipedrive', 'Connettori MCP e API'),
                     ('Collaborazione', 'Microsoft 365, Google Workspace, Slack, Teams', 'API e webhook'),
@@ -481,7 +481,7 @@ def architettura(lang):
                     ('cpu', 'Models', 'Language models, computer vision and language processing, hosted on-premise or in a private cloud.'),
                     ('database', 'Data', 'Relational and vector databases, message queues and pipelines for structured and unstructured data.'),
                     ('server', 'Infrastructure', 'On-premise servers, European private cloud or hybrid architectures, with infrastructure as code.'),
-                    ('plug', 'Integrations', 'MCP connectors to ERP, CRM and document archives.')], 3),
+                    ('plug', 'Integrations', 'An MCP server connects the assistant to your software. It can look up an order in your ERP or a customer record in your CRM, within the permissions you set.', 'mcp-development.html', 'How we connect your software')], 3),
                 ('specs', 'Technology stack', 'Replaceable components, with explicit licences and dependencies.', None, [
                     ('Models and orchestration', ['Open and commercial language models (OpenAI, Anthropic, Mistral, Meta)', 'PyTorch, Hugging Face, vLLM for local execution', 'LangChain and MCP servers for orchestration', 'MLflow for the model lifecycle']),
                     ('Data and application', ['PostgreSQL, Redis, vector databases', 'Apache Kafka for real-time flows', 'FastAPI and Kubernetes for services', 'Docker and Terraform for repeatable releases']),
@@ -491,7 +491,7 @@ def architettura(lang):
                     ('shield', 'Privacy by design', 'Data minimisation, retention periods and rights management. Lawful bases and safeguards are assessed for the processing involved.'),
                     ('users', 'Access control', 'Role-based permissions, multi-factor authentication and a full activity log.'),
                     ('flag', 'Compliance', 'Support for GDPR and AI Act assessments by the client and its advisers, based on the system’s use, data, roles and risks.')], 4),
-                ('table', 'Integrations', 'Systems our solutions talk to.', None, ['Category', 'Systems', 'Method'], [
+                ('table', 'Integrations', 'Which systems can we connect?', 'Here are some examples. Before we start, we check your software version, licence and the operations the vendor allows.', ['Category', 'Systems', 'Method'], [
                     ('ERP', 'Zucchetti, TeamSystem, SAP, Odoo', 'MCP connectors and APIs'),
                     ('CRM', 'Salesforce, HubSpot, Zoho, Pipedrive', 'MCP connectors and APIs'),
                     ('Collaboration', 'Microsoft 365, Google Workspace, Slack, Teams', 'APIs and webhooks'),

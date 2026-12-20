@@ -71,6 +71,11 @@ CONTENT_UPDATES = {
           'infrastrutture-ai.html', 'en/ai-infrastructure.html', 'risorse.html', 'en/resources.html',
           'contatti.html', 'en/contact.html'), '2026-12-18',
          'Explained MCP with business examples, separated development and hosting, and added direct integration enquiries.'),
+        (('sviluppo-mcp.html', 'en/mcp-development.html'), '2026-12-20',
+         'Added a warehouse simulation and recording, supplier checks, quote guidance and examples of access rules.'),
+        (('agenti-ai.html', 'en/ai-agents.html', 'hosting-mcp.html', 'en/mcp-hosting.html',
+          'architettura-tecnica.html', 'en/technical-architecture.html'), '2026-12-20',
+         'Clarified how agents use business software and where to assess an existing or custom connection.'),
     )
     for path in paths
 }

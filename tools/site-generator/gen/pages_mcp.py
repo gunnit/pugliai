@@ -1,6 +1,6 @@
 """MCP services and introductory guide, including their English mirrors."""
-from .html import faq, section, section_head
-from .site import ld_service, modified_date_text
+from .html import esc, faq, section, section_head
+from .site import ld_service, modified_date_text, versioned_asset
 from .templates import detail_page
 
 
@@ -23,6 +23,11 @@ def render(lang, kind, label, spec, service=None):
     root = '' if it else 'en/'
     spec.update(path=path, alt=alt, breadcrumb=[('Home', 'index.html'), parent, (label, '')],
                 crumb_urls=[root + 'index.html', root + parent[1], path])
+    if kind == 'development':
+        css = versioned_asset('/src/assets/css/mcp-demo.css')
+        js = versioned_asset('/src/assets/js/mcp-demo.js')
+        spec.update(extra_head=f'\n    <link rel="stylesheet" href="{css}">',
+                    extra_scripts=f'<script src="{js}" defer></script>')
     page, body = detail_page(lang, spec)
     if service:
         page.jsonld.append(ld_service(page, label, page.description, service))
@@ -123,6 +128,91 @@ def guide(lang):
 
 
 
+def stock_example(lang):
+    """The three questions and answers are readable even without JavaScript."""
+    if lang == 'it':
+        heading = ('Esempio di magazzino', '«Posso promettere 50 pezzi al cliente?»',
+                   'Immagina di lavorare nell’ufficio vendite. Hai 80 pezzi in magazzino, ma 45 sono già prenotati. Quanti ne puoi offrire oggi?')
+        label, role = 'Simulazione con dati inventati', 'Ufficio vendite'
+        record = 'Scheda articolo A12'
+        fields = ('In magazzino', 'Già prenotati', 'Disponibili')
+        quantity, ask = 'Pezzi richiesti dal cliente', 'Cosa vuoi chiedere all’assistente?'
+        questions = [
+            ('stock', 'Bastano i pezzi?', 'No, mancano 15 pezzi.',
+             'Puoi offrirne 35. Prima di prometterne 50, verifica quando arriverà la prossima fornitura.'),
+            ('cost', 'Quanto li abbiamo pagati?', 'Il costo di acquisto è riservato.',
+             'In questo esempio solo la direzione può vedere i costi. Il gestionale comunica all’assistente le quantità e tiene nascosti i prezzi di acquisto.'),
+            ('reserve', 'Prenotali per me.', 'Nessuna prenotazione effettuata.',
+             'Puoi controllare le scorte. Per mettere da parte i pezzi devi chiedere al responsabile del magazzino.')]
+        check = 'Per controllare la risposta, apri la scheda dello stesso articolo nel tuo gestionale e confronta la disponibilità nello stesso deposito.'
+        instructions = 'Cambia la quantità e prova a chiedere il prezzo di acquisto o a prenotare i pezzi.'
+        watch = 'Guarda la simulazione in 20 secondi'
+        transcript = 'Nel video senza audio, su 80 pezzi ne restano 35 disponibili. Per un ordine da 50 ne mancano 15, per uno da 30 bastano. Il prezzo di acquisto resta nascosto e il magazzino non cambia.'
+        next_step = 'Ora passa all’ordine 482.'
+        guide, link_text = 'cos-e-mcp.html#esempio', 'Prova cosa può chiedere l’ufficio vendite'
+    else:
+        heading = ('Warehouse example', '“Can I promise the customer 50 units?”',
+                   'Imagine you work in sales. You have 80 units in stock, but 45 are already reserved. How many can you offer today?')
+        label, role = 'Simulation with sample data', 'Sales team'
+        record = 'Inventory record A12'
+        fields = ('In stock', 'Reserved', 'Available')
+        quantity, ask = 'Units requested by the customer', 'What would you like to ask the assistant?'
+        questions = [
+            ('stock', 'Do we have enough?', 'No, you’re 15 units short.',
+             'You can offer 35. Check when the next delivery is due before promising 50.'),
+            ('cost', 'What did we pay?', 'The purchase price is private.',
+             'Only management can see costs in this example. The inventory system shares quantities with the assistant and keeps purchase prices private.'),
+            ('reserve', 'Reserve them for me.', 'No units have been reserved.',
+             'You can check stock levels. Ask the warehouse manager to set units aside.')]
+        check = 'To check the answer, look up the same item in your software and compare the available quantity at the same warehouse.'
+        instructions = 'Change the quantity, then try asking for the purchase price or reserving stock.'
+        watch = 'Watch the 20-second simulation'
+        transcript = 'In this silent video, 35 of 80 units are available. An order for 50 falls 15 short. There is enough for 30. The purchase price stays hidden and stock levels do not change.'
+        next_step = 'Now try order 482.'
+        guide, link_text = 'what-is-mcp.html#example', 'See what the sales team can ask'
+
+    facts = ''.join(f'<div><dt>{esc(field)}</dt><dd data-stock-{key}>{n}</dd></div>'
+                    for field, key, n in zip(fields, ('total', 'reserved', 'available'), (80, 45, 35)))
+    buttons = ''.join(f'<button type="button" data-stock-action="{key}">{esc(question)}</button>'
+                      for key, question, _, _ in questions)
+    answers = ''.join(f'<div data-stock-reply="{key}"><p class="stock-demo__question">{esc(question)}</p>'
+                      f'<strong>{esc(title)}</strong><p>{esc(explanation)}</p></div>'
+                      for key, question, title, explanation in questions)
+    video = versioned_asset(f'/src/assets/video/mcp-demo-{lang}.mp4')
+    panel = f"""
+        <p class="stock-instructions" hidden>{instructions}</p>
+        <div class="stock-demo" lang="{lang}">
+          <div class="stock-demo__bar"><span>{label}</span><span>{role}</span></div>
+          <div class="stock-demo__body">
+            <div class="stock-demo__record">
+              <h3>{record}</h3>
+              <dl>{facts}</dl>
+              <div class="stock-demo__quantity" hidden>
+                <label for="stock-units">{quantity} <strong data-stock-quantity>50</strong></label>
+                <input id="stock-units" type="range" min="1" max="80" value="50">
+              </div>
+            </div>
+            <div class="stock-demo__dialog">
+              <h3>{ask}</h3>
+              <div class="stock-demo__actions" role="group" aria-label="{esc(ask)}" hidden>{buttons}</div>
+              <div class="stock-demo__answers" aria-live="polite" aria-atomic="true">{answers}</div>
+            </div>
+          </div>
+        </div>
+        <details class="stock-video">
+          <summary>{watch}</summary>
+          <video controls muted playsinline preload="none" width="1584" height="606"
+                 aria-label="{watch}" aria-describedby="stock-transcript" src="{video}"></video>
+          <p id="stock-transcript">{transcript}</p>
+        </details>
+        <div class="stock-notes prose">
+          <p>{check}</p>
+          <p>{next_step} <a href="{guide}">{link_text}</a>.</p>
+        </div>"""
+    return ('html', section(section_head(*heading) + panel, container='container--narrow',
+                            id_='magazzino' if lang == 'it' else 'warehouse'))
+
+
 def development(lang):
     if lang == 'it':
         return render(lang, 'development', 'Sviluppo server MCP', dict(
@@ -133,27 +223,34 @@ def development(lang):
             image=('src/assets/img/2026/scrivania.jpg', 'Computer e quaderno su una scrivania'),
             cta=('Valutiamo il tuo gestionale', CONTACT[lang]), ghost=('Cos’è MCP?', 'cos-e-mcp.html'),
             sections=[
-                ('answer', '<strong>Un server MCP è un programma che collega l’assistente AI al software che usi in azienda.</strong> MCP, o Model Context Protocol, è lo standard con cui si scambiano le richieste. PugliAI sviluppa il collegamento quando le funzioni già disponibili non coprono il tuo lavoro.',
+                ('answer', '<strong>Un server MCP è un programma che collega l’assistente AI al software che usi in azienda.</strong> MCP è la sigla di Model Context Protocol, l’insieme di regole che permette ai due programmi di capirsi. Tu fai la domanda in italiano. Noi impostiamo il collegamento perché l’assistente riceva solo i dati che puoi vedere.',
                  [('Tu ci racconti', 'Quale programma usi, chi farà la domanda e quale risposta si aspetta.'),
                   ('Noi verifichiamo', 'La versione del gestionale, le funzioni che mette a disposizione e i permessi necessari.'),
                   ('Insieme proviamo', 'Confrontiamo la risposta con i dati del gestionale e controlliamo che un utente senza permessi non possa ottenerla.')],
                  'Per le imprese di tutta Italia · PugliAI, Latiano (BR) e Bergamo'),
-                ('steps', 'Un esempio di magazzino', '«Posso promettere 50 pezzi al cliente?»',
-                 'In questo esempio il magazzino contiene 80 pezzi. Per rispondere serve sapere quanti sono già impegnati.', [
-                     ('Il gestionale riporta 80 pezzi', 'Il collegamento cerca il codice articolo nel deposito richiesto. L’ufficio vendite può consultare le quantità. Il prezzo di acquisto resta escluso.'),
-                     ('Ne risultano prenotati 45', 'Usiamo il criterio di disponibilità del tuo gestionale. In questo caso sottraiamo i 45 pezzi riservati ad altri ordini.'),
-                     ('Ne puoi offrire 35', '«Per arrivare a 50 mancano 15 pezzi.» Il commerciale controlla la data del prossimo arrivo prima di promettere la consegna. La chat non conferma l’ordine.')]),
-                ('features', 'Il progetto', 'Che cosa sviluppiamo per te', None, [
-                     ('plug', 'Il collegamento', 'Usiamo le funzioni che il fornitore rende disponibili per lo scambio dei dati, chiamate API. Se mancano, verifichiamo insieme se esiste un altro accesso autorizzato.'),
-                     ('lock', 'Le regole di accesso', 'Definiamo chi può consultare ogni dato. Per operazioni come creare una bozza di preventivo, concordiamo una regola a parte e chi può approvarla.'),
-                     ('check', 'Le prove di utilizzo', 'Proviamo anche codici sconosciuti, dati mancanti e richieste fuori dai permessi. Ti mostriamo come controllare la risposta e come revocare l’accesso.')], 3),
-                ('links', 'Le alternative', 'Hai già un collegamento?', [
-                     ('Cerco un plugin pronto', 'Controlla se un’app o un connettore disponibile copre il lavoro che devi fare.', 'plugin-ai.html'),
-                     ('Ho già un server MCP', 'Scopri cosa comprende la gestione del server e confronta i canoni di hosting.', 'hosting-mcp.html'),
-                     ('Voglio capire come funziona', 'Prova a consultare un ordine, chiedere i costi e cambiare la data di ritiro.', 'cos-e-mcp.html#esempio')]),
+                stock_example(lang),
+                ('text', 'La scelta', 'Quando serve un server MCP su misura?', [
+                     'Per sapere se un ordine è partito, potrebbe bastare un <a href="plugin-ai.html#scelta">connettore già disponibile</a>. È un’app che permette all’assistente di consultare il tuo programma.',
+                     'Se l’app mostra solo gli 80 pezzi in magazzino, rischi di promettere merce già venduta. <strong>Serve un collegamento su misura</strong> se manca un modo per contare anche le prenotazioni o per rispettare i permessi di chi chiede.',
+                     'Hai già un server MCP? Con l’<a href="hosting-mcp.html#prezzi">hosting gestito</a> ci occupiamo di tenerlo in funzione e aggiornarlo.']),
+                ('text', 'Il preventivo', 'Cosa serve per stimare tempi e costi?', [
+                     'Indicaci <strong>nome e versione del gestionale</strong>, chi userà l’assistente e una domanda tipica. Usa dati inventati, senza inviare password o documenti aziendali.',
+                     'Una prova per leggere le scorte richiede meno lavoro di un progetto che collega più programmi o permette di modificare gli ordini. I tempi dipendono anche da quando il fornitore ci dà accesso a un ambiente di prova.',
+                     '<strong>Lo sviluppo è su preventivo.</strong> Dopo le verifiche ti indichiamo tempi e costi. Se vuoi affidarci anche la gestione del server, i <a href="hosting-mcp.html#prezzi">piani di hosting partono da 290 € al mese, IVA esclusa</a>.']),
+                ('steps', 'Il primo progetto', 'Dalla tua domanda alla prima prova', None, [
+                     ('Verifichiamo gli accessi', 'Chiediamo al fornitore come leggere le scorte e le prenotazioni, se la tua licenza lo consente e come fare una prova con un accesso limitato.'),
+                     ('Ti mostriamo il collegamento', 'Partiamo da una sola domanda. Il collegamento legge le quantità. Insieme controlliamo che nasconda i costi e che lasci gli ordini invariati.'),
+                     ('Decidi se attivarlo', 'Confronti le risposte con il gestionale. Ti mostriamo come togliere l’accesso. Per aggiungere modifiche agli ordini, decidiamo prima chi può approvarle.')]),
+                ('table', 'Il tuo gestionale', 'Quale domanda vorresti fare?',
+                 'Sono esempi da verificare con il tuo fornitore. Controlliamo la versione, la licenza, le funzioni attive e i dati che il programma permette di leggere.',
+                 ['Programma', 'Domanda di esempio'], [
+                     ('TeamSystem Contabilità in Cloud', 'È arrivata tutta la merce ordinata al fornitore?'),
+                     ('Zucchetti Ad Hoc Revolution Web', 'Il preventivo accettato è già diventato un ordine?'),
+                     ('SAP S/4HANA Cloud', 'A che punto è la consegna dell’ordine 482?')], 'gestionali'),
                 ('faq', [
                      ('Posso collegare ChatGPT a TeamSystem, Zucchetti o SAP?', 'Dipende dal prodotto, dalla versione e dalla licenza. Verifichiamo con chi gestisce il software se la funzione richiesta è disponibile, poi controlliamo il piano dell’assistente e le regole dell’azienda.'),
                      ('Quanto costa sviluppare un server MCP?', 'Prepariamo un preventivo in base ai programmi da collegare, alle operazioni e ai profili di accesso. Il canone di hosting parte da €290 al mese, IVA esclusa. È il prezzo della gestione del server. Lo sviluppo su misura si valuta a parte.'),
+                     ('Posso chiedere una referenza?', 'Sì. Scrivi a sales@pugliai.com e descrivi il tuo caso. Se abbiamo una referenza pertinente e il cliente ha dato il consenso, la condividiamo in privato. La prova di magazzino usa dati inventati.'),
                      ('Dovrò cambiare gestionale?', 'Partiamo dal programma che usi. Se il fornitore non consente un accesso adatto, ti spieghiamo il limite prima di avviare lo sviluppo.'),
                      ('Lo stesso server funziona con ChatGPT e Claude?', 'Entrambi supportano MCP. Prima di usare lo stesso server verifichiamo per ciascun assistente le modalità di collegamento, il piano, le autorizzazioni e le singole funzioni.')]),
                 enquiry(lang)]), 'Sviluppo di server MCP e integrazioni con gestionali e CRM')
@@ -165,27 +262,34 @@ def development(lang):
         image=('src/assets/img/2026/scrivania.jpg', 'Computer and notebook on a desk'),
         cta=('Discuss your software', CONTACT[lang]), ghost=('What is MCP?', 'what-is-mcp.html'),
         sections=[
-            ('answer', '<strong>An MCP server is a program that connects an AI assistant to your business software.</strong> MCP, or Model Context Protocol, is the standard they use to exchange requests. PugliAI builds the connection when existing features fall short.',
+            ('answer', '<strong>An MCP server is a program that connects an AI assistant to your business software.</strong> MCP stands for Model Context Protocol. It gives the two programs a common set of rules. You ask a question in plain language. We set up the connection so the assistant receives only the data you have permission to see.',
              [('You tell us', 'Which software you use, who will ask the question and what they expect back.'),
               ('We check', 'Your software version, the functions it offers and the permissions needed.'),
               ('Together we test', 'We compare answers against the source and verify that users without permission cannot see them.')],
              'Serving companies across Italy · PugliAI, Latiano (BR) and Bergamo'),
-            ('steps', 'An inventory example', '“Can I promise the customer 50 units?”',
-             'In this example the warehouse holds 80 units. To answer, you also need to know how many are already reserved.', [
-                 ('The system lists 80 units', 'The connection looks up the product code at the selected warehouse. Sales can see quantities. Purchase prices remain hidden.'),
-                 ('45 are reserved', 'We follow your inventory system’s availability rules. Here we deduct 45 units reserved for other orders.'),
-                 ('You can offer 35', '“You are 15 units short.” Sales checks the next delivery before making a promise. The assistant does not confirm the order.')]),
-            ('features', 'The project', 'What we build for you', None, [
-                 ('plug', 'The connection', 'We use the interfaces your software vendor provides for exchanging data, known as APIs. Where unavailable, we check for other authorised access.'),
-                 ('lock', 'Access rules', 'We define who can view each field. For actions such as drafting a quote, we agree on a separate rule and who can approve it.'),
-                 ('check', 'Practical tests', 'We also test unknown codes, missing data and requests outside the user’s permissions. We show you how to verify answers and revoke access.')], 3),
-            ('links', 'Options', 'Already have a connection?', [
-                 ('Find an existing plugin', 'Check whether an available app or connector already covers your task.', 'ai-plugins.html'),
-                 ('Host an existing MCP server', 'See what server management includes and compare monthly hosting prices.', 'mcp-hosting.html'),
-                 ('See how it works', 'Try looking up an order, asking about costs and changing a pickup date.', 'what-is-mcp.html#example')]),
+            stock_example(lang),
+            ('text', 'Your options', 'When do you need a custom MCP server?', [
+                 'To check if an order has shipped, an <a href="ai-plugins.html#options">existing connector</a> may be enough. This is an app that lets the assistant look up information in your software.',
+                 'If the app only shows the 80 units in stock, you could promise items already sold. <strong>A custom connection makes sense</strong> if there is no way to include reservations or respect each person’s access rights.',
+                 'Already have an MCP server? Our <a href="mcp-hosting.html#pricing">managed hosting</a> service keeps it running and up to date.']),
+            ('text', 'Your quote', 'What do we need to estimate time and cost?', [
+                 'Tell us the <strong>name and version of your software</strong>, who will use it and one question they need answered. Use sample data. Keep passwords and company documents private.',
+                 'A stock lookup takes less work than connecting several systems or allowing staff to change orders. Timing also depends on when your supplier can provide access to a test environment.',
+                 '<strong>We quote for development separately.</strong> After the checks, we give you a timeline and a price. If you also want us to manage your server, <a href="mcp-hosting.html#pricing">hosting plans start at €290 a month excluding VAT</a>.']),
+            ('steps', 'Your first project', 'From your question to a working example', None, [
+                 ('Check access', 'We ask your supplier how to read stock and reservations, whether your licence covers this and how to test it with limited access.'),
+                 ('Try the connection', 'We start with one question. The connection reads quantities. Together we check that it hides costs and leaves orders unchanged.'),
+                 ('Decide whether to go live', 'Compare answers with your software. We show you how to revoke access. Before enabling changes to orders, we agree who can approve them.')]),
+            ('table', 'Your software', 'What would you like to ask?',
+             'We check these examples with your supplier. What’s possible depends on the version, licence, features enabled and data your software allows us to read.',
+             ['Software', 'Sample question'], [
+                 ('TeamSystem Contabilità in Cloud', 'Has everything we ordered from our supplier arrived?'),
+                 ('Zucchetti Ad Hoc Revolution Web', 'Has the accepted quote been turned into an order yet?'),
+                 ('SAP S/4HANA Cloud', 'What is the delivery status of order 482?')], 'software'),
             ('faq', [
                  ('Can I connect ChatGPT to TeamSystem, Zucchetti or SAP?', 'It depends on the product, version and licence. We check the required function with your software administrator, then review the assistant plan and company policies.'),
                  ('How much does MCP development cost?', 'We quote based on systems, operations and access roles. Hosting starts at €290 per month excluding VAT for server management. Custom development is assessed separately.'),
+                 ('Can I ask for a reference?', 'Yes. Tell us about your project at sales@pugliai.com. If we have a relevant reference and the client has agreed, we share it privately. The warehouse simulation uses sample data.'),
                  ('Do we need to replace our ERP?', 'We start with the software you have. If the vendor does not offer suitable access, we explain the limitation before development begins.'),
                  ('Can ChatGPT and Claude use the same server?', 'Both support MCP. Before sharing a server we check connection methods, plans, permissions and individual functions for each assistant.')]),
             enquiry(lang)]), 'Custom MCP servers and ERP and CRM integrations')
