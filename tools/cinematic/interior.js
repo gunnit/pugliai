@@ -17,6 +17,44 @@ const protectedSelector = 'form, input, select, textarea, output, [contenteditab
 const safe = (element) => !element.closest(protectedSelector) && !element.querySelector(protectedSelector);
 const ease = [0.16, 1, 0.3, 1];
 const hero = document.querySelector('.hero--cinematic, .page-head, .article-hero, .has-sticky-cta .hero, .success-hero');
+// Minimal landing pages have their own header and no expanded menu.
+const landingHeader = document.querySelector('.lp-header__actions');
+if (landingHeader && toggle) landingHeader.prepend(toggle);
+
+// The fixed shortcut must never cover the form it takes visitors to.
+const session = document.getElementById('prenota');
+const shortcut = document.querySelector('.lp-sticky-cta');
+if (session && shortcut) {
+  new IntersectionObserver(([entry]) => {
+    shortcut.hidden = entry.isIntersecting;
+  }, { rootMargin: '-90px 0px -80px' }).observe(session);
+}
+
+// Point out wide tables only when horizontal scrolling is possible.
+for (const wrap of document.querySelectorAll('.table-wrap')) {
+  const table = wrap.querySelector('table');
+  if (!table) continue;
+  const hint = document.createElement('p');
+  hint.className = 'table-hint';
+  hint.textContent = english ? 'Scroll horizontally for all columns →' : 'Scorri in orizzontale per leggere tutte le colonne →';
+  hint.hidden = true;
+  wrap.before(hint);
+  const named = wrap.hasAttribute('aria-label');
+  const update = () => {
+    hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 1;
+    wrap.tabIndex = hint.hidden ? -1 : 0;
+    if (!named) {
+      const title = table.caption?.textContent || table.querySelector('thead')?.innerText;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', title?.trim() || (english ? 'Data table' : 'Tabella dati'));
+    }
+  };
+  const observer = new ResizeObserver(update);
+  observer.observe(wrap);
+  observer.observe(table);
+  update();
+}
+
 let paused = readMotionPause();
 let suspended = false;
 let entered = false;
@@ -122,7 +160,7 @@ function setup() {
   const active = !paused && !preference.matches && !print.matches;
   root.dataset.motion = active ? 'active' : preference.matches ? 'reduced' : 'paused';
   if (toggle) {
-    toggle.hidden = false;
+    toggle.hidden = preference.matches;
     toggle.disabled = preference.matches;
     toggle.setAttribute('aria-pressed', String(!active));
     toggle.querySelector('.motion-toggle-label').textContent = preference.matches ? labels.reduced : active ? labels.pause : labels.play;

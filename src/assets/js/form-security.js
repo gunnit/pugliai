@@ -7,7 +7,7 @@
     const english = document.documentElement.lang === 'en' || location.pathname.includes('/en/');
     const msg = english ? {
         required: 'This field is required', email: 'Please enter a valid email address',
-        phone: 'Please enter a valid phone number', invalid: 'Please check this value',
+        phone: 'Enter 7 to 15 digits. For an international number, start with + and the country code.', invalid: 'Please check this value',
         privacy: 'You must accept the Privacy Policy to continue',
         rate: 'Too many requests. Please wait a minute before trying again.',
         busy: 'Sending…', retry: 'Please wait at least 15 seconds before trying again.',
@@ -15,7 +15,7 @@
         uncertain: 'We cannot confirm your submission. Your request may have arrived: please wait a moment before trying again, or write to sales@pugliai.com.'
     } : {
         required: 'Questo campo è obbligatorio', email: 'Inserisci un indirizzo email valido',
-        phone: 'Inserisci un numero di telefono valido', invalid: 'Controlla questo valore',
+        phone: 'Inserisci da 7 a 15 cifre. Per i numeri internazionali usa + e il prefisso del Paese.', invalid: 'Controlla questo valore',
         privacy: 'Devi accettare la Privacy Policy per continuare',
         rate: 'Troppe richieste. Attendi un minuto prima di riprovare.',
         busy: 'Invio in corso…', retry: 'Attendi almeno 15 secondi prima di riprovare.',
@@ -107,11 +107,9 @@
         else if ((input.required && !value) || input.validity.valueMissing) error = msg.required;
         else if (input.type === 'email' && value && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value)) error = msg.email;
         else if (input.type === 'tel' && value) {
-            const clean = value.replace(/[\s\-\(\)]/g, '');
-            if (!/^(\+39|0039)?[\s]?([0-9]{9,11})$/.test(clean) &&
-                !/^(\+39|0039)?[\s]?3[0-9]{8,9}$/.test(clean) &&
-                !/^(\+39|0039)?[\s]?0[0-9]{8,10}$/.test(clean) &&
-                !/^[0-9]{9,11}$/.test(clean)) error = msg.phone;
+            // Check format only. Preserve the submitted number, including local leading zeros.
+            const clean = value.replace(/[\s.()\-]/g, '').replace(/^00/, '+');
+            if (!/^(?:\+[1-9]\d{6,14}|\d{7,15})$/.test(clean)) error = msg.phone;
         }
         if (!error && !input.validity.valid) error = msg.invalid;
         if (error) { showError(input, error); return false; }
@@ -132,7 +130,8 @@
         if (source === 'acceleratore-candidatura') return 'accelerator';
         if (source === 'landing-sessione-strategica') return 'strategy-session';
         const selected = form.elements.inquiry_type && form.elements.inquiry_type.value;
-        return ['process', 'mcp', 'voiceai', 'knowledgeai', 'other'].includes(selected) ? selected : 'other';
+        return ['process', 'mcp', 'voiceai', 'knowledgeai', 'quote', 'training', 'technical',
+            'demo', 'agents', 'poc', 'infrastructure', 'consulting', 'roi'].includes(selected) ? selected : 'other';
     }
     function analyticsGranted() {
         try { return window.PugliAIConsent.read().analytics === true; } catch (_) { return false; }
@@ -227,6 +226,7 @@
                 const { response, body } = result;
                 if (response.ok && body && body.code === 200 && body.status === 'success') {
                     state = 'accepted';
+                    form.setAttribute('data-accepted', '');
                     form.style.display = 'none'; success.style.display = 'block';
                     success.tabIndex = -1; success.focus();
                     emitAccepted(form, submittedType);

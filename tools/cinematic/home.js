@@ -26,12 +26,6 @@ function activateTab(tab, moveFocus = false) {
     document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
   });
   if (moveFocus) tab.focus({ preventScroll: true });
-  // Keep the active option visible in the narrow-screen horizontal tab list.
-  const list = tab.parentElement;
-  const left = tab.offsetLeft - list.offsetLeft;
-  if (left < list.scrollLeft || left + tab.offsetWidth > list.scrollLeft + list.clientWidth) {
-    list.scrollTo({ left: Math.max(0, left - 12), behavior: motionAllowed() ? 'smooth' : 'instant' });
-  }
   if (motionAllowed()) {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
     animate(panel, { opacity: [0, 1], transform: ['translateY(6px)', 'translateY(0px)'] }, { duration: 0.22, ease: 'easeOut' });
@@ -43,6 +37,9 @@ tabs.forEach((tab, index) => {
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
     if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    if (matchMedia('(max-width: 760px)').matches && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
+      next = (index + 2) % tabs.length;
+    }
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = tabs.length - 1;
     if (next !== undefined) { event.preventDefault(); activateTab(tabs[next], true); }

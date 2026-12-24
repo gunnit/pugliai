@@ -1,0 +1,74 @@
+{
+  "sviluppo-mcp": [
+    "Sviluppo server MCP",
+    "Quanti pezzi|posso offrire?",
+    "Esempio di magazzino",
+    "Articolo A12",
+    ["In magazzino", "80"],
+    ["Prenotati", "45"],
+    ["Disponibili", "35"]
+  ],
+  "en/mcp-development": [
+    "MCP server development",
+    "How many units|can I offer?",
+    "Inventory example",
+    "Item A12",
+    ["In stock", "80"],
+    ["Reserved", "45"],
+    ["Available", "35"]
+  ],
+  "hosting-mcp": [
+    "Hosting MCP",
+    "Quale piano|per il tuo server?",
+    "Al mese, IVA esclusa",
+    "Prezzi mensili",
+    ["Starter", "€290"],
+    ["Business", "€590"],
+    ["Enterprise", "Su richiesta"]
+  ],
+  "en/mcp-hosting": [
+    "MCP hosting",
+    "Which plan fits|your server?",
+    "Per month, excluding VAT",
+    "Monthly pricing",
+    ["Starter", "€290"],
+    ["Business", "€590"],
+    ["Enterprise", "By quote"]
+  ],
+  "cos-e-mcp": [
+    "Cos’è MCP?",
+    "È partito|l’ordine 482?",
+    "Esempio di accesso ai dati",
+    "Permessi di vendita",
+    ["Spedizione", "Visibile"],
+    ["Costi", "Riservati"],
+    ["Modifiche", "Bloccate"]
+  ],
+  "en/what-is-mcp": [
+    "What is MCP?",
+    "Has order 482|shipped?",
+    "Data access example",
+    "Sales permissions",
+    ["Shipment", "Visible"],
+    ["Costs", "Restricted"],
+    ["Edits", "Blocked"]
+  ],
+  "plugin-ai": [
+    "Plugin e connettori AI",
+    "Quali preventivi|scadono oggi?",
+    "Esempio di collegamento al CRM",
+    "Flusso di lavoro",
+    ["01", "Consulta il CRM"],
+    ["02", "Prepara la bozza"],
+    ["03", "Verifica e invia"]
+  ],
+  "en/ai-plugins": [
+    "AI plugins and connectors",
+    "Which quotes|expire today?",
+    "CRM connection example",
+    "Workflow",
+    ["01", "Check the CRM"],
+    ["02", "Draft a message"],
+    ["03", "Review and send"]
+  ]
+}

@@ -2,7 +2,7 @@
 
 > PugliAI S.r.l. develops and hosts Model Context Protocol (MCP) servers for Italian small and medium-sized businesses, connecting AI assistants to company software, documents and CRM systems. This directory points to its published services, products and educational content in Italian and English.
 
-Updated: 2026-12-18. The linked pages contain the current scope, pricing and qualifications for each offering.
+Updated: 2026-12-21. The linked pages contain the current scope, pricing and qualifications for each offering.
 
 ## Company and contact
 
@@ -21,13 +21,13 @@ Updated: 2026-12-18. The linked pages contain the current scope, pricing and qua
 ## Sviluppo e hosting MCP in Italia
 
 - [Cos’è MCP?](https://pugliai.com/cos-e-mcp.html) / [What is MCP?](https://pugliai.com/en/what-is-mcp.html) explains order lookups, permissions and data flows with an illustrative example.
-- [Sviluppo server MCP](https://pugliai.com/sviluppo-mcp.html) / [Custom MCP development](https://pugliai.com/en/mcp-development.html) covers connecting an ERP or CRM, defining the operations allowed and testing them. Development is quoted per project.
-- [Hosting server MCP](https://pugliai.com/hosting-mcp.html) / [Managed MCP hosting](https://pugliai.com/en/mcp-hosting.html) covers deployment, monitoring and updates from €290 per month excluding VAT.
+- [Sviluppo server MCP](https://pugliai.com/sviluppo-mcp.html) / [Custom MCP development](https://pugliai.com/en/mcp-development.html) covers connecting an ERP or CRM, defining the operations allowed and testing them. Development is quoted per project. The [warehouse simulation](https://pugliai.com/sviluppo-mcp.html#magazzino) and its [English version](https://pugliai.com/en/mcp-development.html#warehouse) use fictional stock figures to demonstrate read-only access.
+- [Hosting server MCP](https://pugliai.com/hosting-mcp.html) / [Managed MCP hosting](https://pugliai.com/en/mcp-hosting.html) covers deployment on company servers or in a private cloud, monitoring and updates from €290 per month excluding VAT. The hosting fee is separate from custom development.
 - [Plugin AI e connettori](https://pugliai.com/plugin-ai.html) / [AI plugins and connectors](https://pugliai.com/en/ai-plugins.html) explains existing and custom connections for ChatGPT and Claude, subject to compatibility and account permissions.
 
 ## Services and published pricing
 
-PugliAI publishes consulting programmes covering assessment, implementation, team training and measurement. Scope and terms depend on the selected engagement; list prices below exclude VAT.
+PugliAI publishes consulting programmes covering assessment, implementation, team training and measurement. Scope and terms depend on the selected engagement. Programme and product prices below exclude VAT.
 
 | Programme | Published price | Duration |
 |-----------|-----------------|----------|
@@ -42,17 +42,19 @@ PugliAI publishes consulting programmes covering assessment, implementation, tea
 
 ## Products
 
+VoiceAI and KnowledgeAI have a one-time licence plus annual support. The [price comparison](https://pugliai.com/investimenti-ai.html) shows the licence tiers separately from monthly services.
+
 - [VoiceAI On-Premise](https://pugliai.com/voiceai-on-premise.html) / [English](https://pugliai.com/en/voiceai-on-premise.html): voice assistant, call routing and transcription. Published tiers: €25,000 Starter, €45,000 Business, Enterprise from €75,000.
 - [KnowledgeAI Enterprise](https://pugliai.com/knowledgeai-enterprise.html) / [English](https://pugliai.com/en/knowledgeai-enterprise.html): document retrieval and question answering with RAG, source references and access permissions. Published tiers: €30,000 Team, €55,000 Business, Enterprise from €85,000.
 - [MCP hosting](https://pugliai.com/hosting-mcp.html) / [English](https://pugliai.com/en/mcp-hosting.html): installation and management of Model Context Protocol servers connecting AI to business tools. Starter €290/month, Business €590/month, Enterprise on quotation.
-- [Autonomous AI agents](https://pugliai.com/agenti-ai.html) / [English](https://pugliai.com/en/ai-agents.html): multi-step workflows across business tools with human oversight of critical steps. From €490/month.
+- [Autonomous AI agents](https://pugliai.com/agenti-ai.html) / [English](https://pugliai.com/en/ai-agents.html): multi-step workflows across business tools with human oversight of critical steps. From €490 per agent per month, excluding MCP hosting. Conversational assistants are quoted individually.
 - [Product overview](https://pugliai.com/prodotti.html) / [English](https://pugliai.com/en/products.html)
 
-Local deployment can give the customer control over models, documents and access. External data flows depend on the selected models, connectors and services. On-premise hosting alone does not establish GDPR or EU AI Act compliance; applicable obligations depend on the use case, data, roles, risks and safeguards.
+Local deployment can give the customer control over models, documents and access. External data flows depend on the selected models, connectors and services. On-premise hosting alone does not establish GDPR or EU AI Act compliance. Applicable obligations depend on the use case, data, roles, risks and safeguards.
 
 ## Guides, methods and sector content
 
-The Italian guide library contains 39 article URLs: 36 current articles and 3 archived editions whose canonical URLs point to their replacements. It has no full English mirror; the English CEO guide is an overview. Sector scenarios are illustrative and are not verified client case studies. Calculator outputs are estimates based on the stated inputs and assumptions, not observed customer results.
+The Italian guide library contains 36 current articles and 3 archived editions whose canonical URLs point to their replacements. The English CEO guide is an overview. Sector scenarios are illustrative and are not verified client case studies. Calculator outputs are estimates based on the stated inputs and assumptions, not observed customer results.
 
 - [Italian CEO guide and article index](https://pugliai.com/guida-ai-ceo-2025.html)
 - [English CEO guide overview](https://pugliai.com/en/ceo-ai-guide-2025.html)
@@ -70,41 +72,41 @@ The Italian guide library contains 39 article URLs: 36 current articles and 3 ar
 | Article | URL |
 |---------|-----|
 | Agenti AI per le PMI Italiane nel 2026: Guida Completa all'Adozione | /guida-ai/agenti-ai-pmi-2026.html |
-| AI Act 2026: Checklist di Conformità per le PMI Italiane | /guida-ai/ai-act-conformita-pmi-2026.html |
-| AI nel Settore Agroalimentare: Innovazione Made in Italy 2026 | /guida-ai/ai-agroalimentare-made-italy.html |
-| AI e Cybersecurity Aziendale: Proteggere la Tua PMI nel 2026 | /guida-ai/ai-cybersecurity-aziendale.html |
-| AI Generativa: Cos'è e Come Usarla in Azienda nel 2026 | /guida-ai/ai-generativa-aziende.html |
-| AI per HR e Recruiting: Automatizzare le Risorse Umane nel 2026 | /guida-ai/ai-hr-recruiting.html |
-| Incentivi e Finanziamenti AI Italia 2025: Guida Completa | /guida-ai/ai-incentivi-finanziamenti-italia.html |
-| AI nel Manifatturiero: Industria 4.0 per le PMI Italiane | /guida-ai/ai-manifatturiero-industria-40.html |
-| AI per Marketing e Vendite: Strategie che Funzionano | /guida-ai/ai-marketing-vendite.html |
-| AI nel Settore Moda e Lusso: Made in Italy Digitale | /guida-ai/ai-moda-lusso-made-italy.html |
-| AI Predittiva e Data Analytics: Decisioni Data-Driven per PMI 2026 | /guida-ai/ai-predittiva-data-analytics.html |
-| AI per Retail ed E-commerce: Strategie Omnichannel Italia 2026 | /guida-ai/ai-retail-ecommerce.html |
-| AI nella Sanità: Opportunità per Aziende Healthcare Italia 2026 | /guida-ai/ai-sanita-healthcare.html |
-| AI per i Servizi Finanziari: Innovazione nel Settore Bancario | /guida-ai/ai-servizi-finanziari.html |
-| AI per la Sostenibilità e ESG: Green Technology per le PMI 2026 | /guida-ai/ai-sostenibilita-esg.html |
-| AI per Studi Professionali: Avvocati, Commercialisti, Consulenti 2026 | /guida-ai/ai-studi-professionali.html |
-| AI nel Turismo e Hospitality: Guida per Albergatori Italiani 2026 | /guida-ai/ai-turismo-hospitality.html |
-| Automazione AI: I 10 Processi Aziendali da Automatizzare | /guida-ai/automazione-ai-processi.html |
+| AI Act per le PMI: scadenze e checklist aggiornate al 2026 | /guida-ai/ai-act-conformita-pmi-2026.html |
+| AI nell’agroalimentare: dati, qualità e tracciabilità per il Made in Italy | /guida-ai/ai-agroalimentare-made-italy.html |
+| AI e cybersecurity aziendale: controlli pratici per le PMI | /guida-ai/ai-cybersecurity-aziendale.html |
+| AI generativa in azienda: scegliere, provare e controllare gli strumenti | /guida-ai/ai-generativa-aziende.html |
+| AI per HR e recruiting: applicazioni, bias e controlli | /guida-ai/ai-hr-recruiting.html |
+| Incentivi per progetti AI: cosa verificare nel 2026 | /guida-ai/ai-incentivi-finanziamenti-italia.html |
+| AI nel Manifatturiero: applicazioni e valutazione per le PMI | /guida-ai/ai-manifatturiero-industria-40.html |
+| AI per marketing e vendite: dalla nuova richiesta al CRM | /guida-ai/ai-marketing-vendite.html |
+| AI nella moda e nel lusso: una guida pratica per il Made in Italy | /guida-ai/ai-moda-lusso-made-italy.html |
+| AI predittiva e data analytics: come valutare le previsioni nella PMI | /guida-ai/ai-predittiva-data-analytics.html |
+| AI per retail ed e-commerce: applicazioni e misurazione | /guida-ai/ai-retail-ecommerce.html |
+| AI nella sanità: applicazioni, evidenze e controlli | /guida-ai/ai-sanita-healthcare.html |
+| AI nei servizi finanziari: applicazioni e controlli | /guida-ai/ai-servizi-finanziari.html |
+| AI per sostenibilità ed ESG: misure, dati e obblighi | /guida-ai/ai-sostenibilita-esg.html |
+| AI per studi professionali: applicazioni, dati e regole | /guida-ai/ai-studi-professionali.html |
+| AI nel turismo e hospitality: guida operativa per gli albergatori | /guida-ai/ai-turismo-hospitality.html |
+| Automazione AI: 10 processi aziendali da valutare | /guida-ai/automazione-ai-processi.html |
 | Chatbot AI per Customer Service: Guida Completa PMI | /guida-ai/chatbot-ai-customer-service.html |
 | ChatGPT per Aziende: Guida Pratica all'Implementazione | /guida-ai/chatgpt-aziende-guida.html |
-| Come Iniziare con l'AI: 7 Primi Passi per le PMI | /guida-ai/come-iniziare-ai-pmi.html |
-| Come Scegliere una Società di Consulenza AI in Italia: Guida Definitiva 2026 | /guida-ai/come-scegliere-consulenza-ai-italia.html |
-| Competenze Digitali AI: Quali Servono nel 2026 | /guida-ai/competenze-digitali-ai.html |
-| Consulenza AI in Puglia: Le Migliori Aziende e Come Sceglierle | /guida-ai/consulenza-ai-puglia.html |
-| Cos'è l'Intelligenza Artificiale per le PMI: Guida Completa 2026 | /guida-ai/cos-e-intelligenza-artificiale-pmi.html |
+| Come iniziare con l’AI: 7 passi per un pilota nella PMI | /guida-ai/come-iniziare-ai-pmi.html |
+| Come scegliere una consulenza AI: criteri e prove per le PMI | /guida-ai/come-scegliere-consulenza-ai-italia.html |
+| Competenze digitali AI: una mappa per i ruoli della PMI | /guida-ai/competenze-digitali-ai.html |
+| Consulenza AI in Puglia: come scegliere il partner per la PMI | /guida-ai/consulenza-ai-puglia.html |
+| Cos’è l’intelligenza artificiale per le PMI: guida pratica | /guida-ai/cos-e-intelligenza-artificiale-pmi.html |
 | Quanto Costa l'AI per una PMI? Budget e Investimenti 2026 | /guida-ai/costi-ai-pmi-budget.html |
-| Cultura Aziendale e AI: Superare le Resistenze al Cambiamento | /guida-ai/cultura-aziendale-ai.html |
-| Eccellenze AI nel Sud Italia: Puglia Leader dell'Innovazione | /guida-ai/eccellenze-ai-sud-italia.html |
-| Formazione AI per Dipendenti: Come Preparare il Team | /guida-ai/formazione-ai-dipendenti.html |
-| GDPR e Intelligenza Artificiale: Come Garantire la Compliance | /guida-ai/gdpr-intelligenza-artificiale.html |
-| Leadership AI: Come Guidare la Trasformazione Digitale nella PMI | /guida-ai/leadership-ai-trasformazione.html |
-| Migliori Aziende AI in Italia 2026: Classifica e Guida Completa | /guida-ai/migliori-aziende-ai-italia-2025.html |
-| ROI dell'Intelligenza Artificiale 2026: Come Misurare e Massimizzare il Ritorno | /guida-ai/roi-intelligenza-artificiale-2026.html |
-| Startup AI Italiane 2026: Le Migliori 15 da Conoscere | /guida-ai/startup-ai-italiane-2025.html |
-| Trasformazione Digitale e AI per le PMI Pugliesi: Guida Completa 2026 | /guida-ai/trasformazione-digitale-pmi-puglia.html |
-| Trend AI 2026: Cosa Aspettarsi per le PMI Italiane | /guida-ai/trend-ai-2025-2026.html |
+| Cultura aziendale e AI: coinvolgere il team e gestire il cambiamento | /guida-ai/cultura-aziendale-ai.html |
+| Ecosistema AI in Puglia: ricerca, imprese e collaborazioni | /guida-ai/eccellenze-ai-sud-italia.html |
+| Formazione AI per dipendenti: progettare e verificare il percorso | /guida-ai/formazione-ai-dipendenti.html |
+| GDPR e AI in azienda: dati, controlli e data breach | /guida-ai/gdpr-intelligenza-artificiale.html |
+| Leadership AI nella PMI: responsabilità, decisioni e misure | /guida-ai/leadership-ai-trasformazione.html |
+| Aziende AI in Italia: come scegliere il partner per la tua PMI | /guida-ai/migliori-aziende-ai-italia-2025.html |
+| ROI dell’AI nelle PMI: formula, costi ed esempio di calcolo | /guida-ai/roi-intelligenza-artificiale-2026.html |
+| Startup e aziende AI italiane: 15 operatori da valutare nel 2026 | /guida-ai/startup-ai-italiane-2025.html |
+| Trasformazione digitale e AI per le PMI pugliesi: da dove partire | /guida-ai/trasformazione-digitale-pmi-puglia.html |
+| Trend AI 2026–2027 per le PMI: sette decisioni pratiche | /guida-ai/trend-ai-2025-2026.html |
 
 
 ### Archived article URLs (3)

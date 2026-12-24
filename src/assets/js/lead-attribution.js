@@ -157,6 +157,38 @@
         getFields();
     }
 
+    // Only fixed category names enter the analytics funnel. Never send form
+    // values, link text, search parameters or the attribution record to GA.
+    function measure(event, fields) {
+        if (!hasConsent() || typeof window.gtag !== 'function') return;
+        try { window.gtag('event', event, fields); } catch (_) { /* optional analytics */ }
+    }
+    document.addEventListener('click', function (event) {
+        var a = event.target.closest && event.target.closest('a[href]');
+        if (!a || a.origin !== window.location.origin) return;
+        var destination = /\/(contatti|contact)\.html$/.test(a.pathname) ? 'contact'
+            : /\/(sessione-strategica|strategy-session)\.html$/.test(a.pathname) ? 'session'
+            : /\/(acceleratore-candidatura|accelerator-apply)\.html$/.test(a.pathname) ? 'accelerator' : '';
+        if (!destination || a.hash === '#contatti' || (a.pathname === location.pathname && !['#richiesta', '#valuta-processo', '#prenota'].includes(a.hash))) return;
+        var interest = new URL(a.href).searchParams.get('interesse');
+        var allowed = ['mcp', 'voiceai', 'knowledgeai', 'quote', 'training', 'technical', 'demo', 'agents', 'poc', 'infrastructure', 'consulting', 'roi'];
+        var topic = a.hash === '#valuta-processo' ? 'process' : allowed.includes(interest) ? interest : destination;
+        var placement = a.closest('header') ? 'header' : a.closest('footer') ? 'footer'
+            : a.closest('#resultsCard') ? 'calculator' : a.closest('.workflow-demo') ? 'demo'
+            : a.closest('table') ? 'comparison' : a.closest('article') ? 'article' : 'body';
+        measure('enquiry_click', { destination: destination, placement: placement, inquiry_type: topic });
+    });
+    var started = false;
+    document.addEventListener('input', function (event) {
+        if (started || !hasConsent()) return;
+        var form = event.target.form;
+        if (!form || !form.matches('form.contact-form')) return;
+        started = true;
+        var type = form.id === 'accelerator-application' ? 'accelerator'
+            : document.body.classList.contains('has-sticky-cta') ? 'session' : 'contact';
+        measure('enquiry_start', { form_type: type });
+    });
+
     window.PugliAIAttribution = { getFields: getFields };
     window.addEventListener('pugliai:consent-change', initialise);
     window.addEventListener('storage', function (event) {

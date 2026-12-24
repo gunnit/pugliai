@@ -1,7 +1,8 @@
 """Services hub + service detail pages (IT/EN)."""
 from .html import *
-from .site import ld_service, offer, UPDATED_IT, UPDATED_EN, SITE, modified_date_text
+from .site import ld_service, offer, SITE, modified_date_text
 from .templates import detail_page
+from .offer_links import enquiry_url, minimum_offer, tier_offers
 
 IMG_DESK = 'src/assets/img/2026/scrivania.jpg'
 IMG_MEET = 'src/assets/img/2026/incontro.jpg'
@@ -11,12 +12,12 @@ IMG_OLIVE = 'src/assets/img/2026/uliveti.jpg'
 
 def packages(lang):
     if lang == 'it':
-        return [('AI Accelerator', '€15.000 – €25.000', '3 mesi', 'Per chi parte da zero.', ['Audit AI iniziale', '2–3 automazioni pronte all’uso', 'Implementazione di una soluzione principale', 'Formazione del team (fino a 5 persone)', 'Dashboard ROI'], 'sessione-strategica.html', 'Prenota una sessione'),
-                ('AI Transformation', '€50.000 – €70.000', '6 mesi', 'Per estendere l’AI a più processi.', ['5–7 automazioni', '2–3 soluzioni su misura', 'Formazione fino a 15 persone', 'Integrazione con i sistemi esistenti', 'Change management incluso'], 'sessione-strategica.html', 'Prenota una sessione'),
-                ('AI Partnership', 'da €100.000', '12 mesi', 'Per fare dell’AI un vantaggio duraturo.', ['Team dedicato e stratega AI', 'Modelli AI su misura', 'Nessun limite al numero di automazioni', 'Revisioni trimestrali con la direzione', 'Strategia AI continuativa'], 'sessione-strategica.html', 'Parla con il team')]
-    return [('AI Accelerator', '€15,000 – €25,000', '3 months', 'For companies starting from zero.', ['Initial AI audit', '2–3 ready-made automations', 'One core solution implemented', 'Team training (up to 5 people)', 'ROI dashboard'], 'strategy-session.html', 'Book a session'),
-            ('AI Transformation', '€50,000 – €70,000', '6 months', 'To extend AI to more processes.', ['5–7 automations', '2–3 custom solutions', 'Training for up to 15 people', 'Integration with existing systems', 'Change management included'], 'strategy-session.html', 'Book a session'),
-            ('AI Partnership', 'from €100,000', '12 months', 'To make AI a lasting advantage.', ['Dedicated team and AI strategist', 'Custom AI models', 'No limit on the number of automations', 'Quarterly reviews with management', 'Ongoing AI strategy'], 'strategy-session.html', 'Talk to the team')]
+        return [('AI Accelerator', '€15.000 – €25.000', '3 mesi', 'Per chi parte da zero.', ['Audit AI iniziale', '2–3 automazioni pronte all’uso', 'Implementazione di una soluzione principale', 'Formazione del team (fino a 5 persone)', 'Dashboard ROI'], enquiry_url(lang, 'consulting', 'accelerator', 'quote'), 'Richiedi un preventivo'),
+                ('AI Transformation', '€50.000 – €70.000', '6 mesi', 'Per estendere l’AI a più processi.', ['5–7 automazioni', '2–3 soluzioni su misura', 'Formazione fino a 15 persone', 'Integrazione con i sistemi esistenti', 'Change management incluso'], enquiry_url(lang, 'consulting', 'transformation', 'quote'), 'Richiedi un preventivo'),
+                ('AI Partnership', 'da €100.000', '12 mesi', 'Per fare dell’AI un vantaggio duraturo.', ['Team dedicato e stratega AI', 'Modelli AI su misura', 'Nessun limite al numero di automazioni', 'Revisioni trimestrali con la direzione', 'Strategia AI continuativa'], enquiry_url(lang, 'consulting', 'partnership', 'quote'), 'Richiedi un preventivo')]
+    return [('AI Accelerator', '€15,000 – €25,000', '3 months', 'For companies starting from zero.', ['Initial AI audit', '2–3 ready-made automations', 'One core solution implemented', 'Team training (up to 5 people)', 'ROI dashboard'], enquiry_url(lang, 'consulting', 'accelerator', 'quote'), 'Request a quote'),
+            ('AI Transformation', '€50,000 – €70,000', '6 months', 'To extend AI to more processes.', ['5–7 automations', '2–3 custom solutions', 'Training for up to 15 people', 'Integration with existing systems', 'Change management included'], enquiry_url(lang, 'consulting', 'transformation', 'quote'), 'Request a quote'),
+            ('AI Partnership', 'from €100,000', '12 months', 'To make AI a lasting advantage.', ['Dedicated team and AI strategist', 'Custom AI models', 'No limit on the number of automations', 'Quarterly reviews with management', 'Ongoing AI strategy'], enquiry_url(lang, 'consulting', 'partnership', 'quote'), 'Request a quote')]
 
 
 PK_NOTE = {'it': 'Garanzia contrattuale: se entro 12 mesi non raggiungiamo un ROI del 150%, continuiamo a lavorare senza costi aggiuntivi. Si applicano il contratto sottoscritto e i criteri di misurazione concordati. È un impegno commerciale, non un risultato già ottenuto. Prezzi IVA esclusa.',
@@ -71,7 +72,7 @@ def servizi(lang):
             description='Consulenza strategica, automazioni e formazione in tre percorsi a prezzo fisso: AI Accelerator, AI Transformation e AI Partnership. KPI per iscritto.',
             eyebrow='Servizi', h1='Consulenza AI a prezzo fisso, con risultati misurabili.',
             lead='Strategia, automazioni, formazione e affiancamento in un unico percorso. Definiamo i KPI prima di iniziare e li mettiamo per iscritto nel contratto.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Confronta i percorsi', '#percorsi'),
+            cta=('Richiedi la sessione gratuita', 'sessione-strategica.html'), ghost=('Confronta i percorsi', '#percorsi'),
             image=(IMG_DESK, 'Scrivania con computer portatile e quaderno di appunti'), glass=('Roadmap AI · esempio', ['Automazione preventivi · attiva', 'Assistente ordini · in test', 'Formazione team · 12 persone']),
             sections=[
                 ('answer', '<strong>PugliAI offre tre percorsi di consulenza AI a prezzo fisso per le PMI italiane</strong>: AI Accelerator (€15.000–€25.000, 3 mesi), AI Transformation (€50.000–€70.000, 6 mesi) e AI Partnership (da €100.000, 12 mesi). Ogni percorso comprende consulenza strategica, automazioni, formazione del team e supporto dedicato.',
@@ -82,7 +83,7 @@ def servizi(lang):
                   ('Garanzia', 'Contrattuale: KPI misurabili definiti insieme prima dell’avvio. Se entro 12 mesi non raggiungiamo un ROI del 150%, continuiamo a lavorare senza costi aggiuntivi.'),
                   ('Settori', 'Manifatturiero, moda e lusso, servizi finanziari, sanità, turismo, agroalimentare, retail e studi professionali.'),
                   ('Prerequisiti', 'Nessuna competenza tecnica richiesta. PMI da 10 a 500 dipendenti, in tutta Italia.')],
-                 f'A cura di <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prezzi IVA esclusa · Ultimo aggiornamento: {modified_date_text("servizi.html", lang)}'),
+                 f'A cura di <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prezzi IVA esclusa · <a href="termini.html">Condizioni della garanzia</a> · Aggiornato il {modified_date_text("servizi.html", lang)}'),
                 ('features', 'Integrazioni per le PMI', 'Collega ChatGPT o Claude al tuo gestionale.',
                  '«Quali ordini dovevano partire ieri e sono ancora in magazzino?» Con un collegamento su misura, l’assistente può cercare la risposta nel gestionale senza che tu debba esportare un foglio Excel.', [
                     ('plug', 'Sviluppo di server MCP', 'MCP è lo standard che permette all’AI di comunicare con il tuo software. Creiamo il collegamento e definiamo con te quali dati può leggere.', 'sviluppo-mcp.html', 'Come sviluppiamo il collegamento'),
@@ -91,14 +92,14 @@ def servizi(lang):
                 ('html', process_fit(lang)),
                 ('features', 'Cosa comprende', 'Tutto quello che serve, in un unico percorso.', None, [
                     ('chart', 'Consulenza strategica', 'Roadmap AI su misura, sessioni settimanali o mensili, priorità decise sulla base dei numeri.', 'consulenza-strategica.html', 'Scopri'),
-                    ('bolt', 'Automazioni pronte all’uso', 'Marketing, vendite e servizio clienti attivi in 2–4 settimane, senza bisogno di competenze tecniche interne.', 'agenti-ai.html', 'Scopri'),
+                    ('bolt', 'Automazioni pronte all’uso', 'Per marketing, vendite e servizio clienti stimiamo 2–4 settimane per le prime automazioni, in base alle integrazioni.', 'agenti-ai.html', 'Scopri'),
                     ('users', 'Formazione del team', 'Workshop pratici fino a 15 persone: il team diventa autonomo nell’uso quotidiano dell’AI.', 'risorse-formative.html', 'Scopri'),
-                    ('shield', 'Supporto dedicato', 'Monitoraggio, ottimizzazioni e aggiornamenti inclusi per tutta la durata del percorso.', 'contatti.html', 'Contattaci')], 4),
+                    ('shield', 'Supporto dedicato', 'Monitoraggio, ottimizzazioni e aggiornamenti inclusi per tutta la durata del percorso.', enquiry_url(lang, 'consulting'), 'Contattaci')], 4),
                 ('packages', 'Percorsi di consulenza', 'Un percorso a prezzo fisso, definito prima di iniziare.', 'Tre percorsi per PMI da 10 a 500 dipendenti. KPI concordati per iscritto, prezzi IVA esclusa.', packages('it'), PK_NOTE['it'], ('Vedi i prodotti on-premise', 'prodotti.html'), 'percorsi'),
                 ('steps', 'Come funziona', 'Quattro passaggi, tempi certi.', None, [
                     ('Sessione strategica gratuita', 'Analizziamo i processi e individuiamo le opportunità con il ROI più alto.'),
                     ('Scelta del percorso', 'Definiamo insieme percorso, KPI e calendario. Tutto per iscritto.'),
-                    ('Implementazione rapida', 'Prime automazioni attive in 2–4 settimane, formazione del team in parallelo.'),
+                    ('Implementazione rapida', 'Stimiamo 2–4 settimane per le prime automazioni, con la formazione del team in parallelo.'),
                     ('Crescita continua', 'Monitoraggio, ottimizzazioni e nuove opportunità per tutta la durata del percorso.')]),
                 ('features', 'Servizi specialistici', 'Quattro aree di intervento.', 'Ogni percorso combina queste competenze in base alle priorità della tua azienda.', [
                     ('chart', 'Consulenza strategica', 'Valutazione della maturità AI, roadmap, business case e change management.', 'consulenza-strategica.html', 'Approfondisci'),
@@ -124,7 +125,7 @@ def servizi(lang):
             description='Strategic consulting, automations and training in three fixed-price programmes: AI Accelerator, AI Transformation and AI Partnership. KPIs agreed in writing.',
             eyebrow='Services', h1='Fixed-price AI consulting, with measurable results.',
             lead='Strategy, automations, training and hands-on support in a single programme. We define the KPIs before we start and write them into the contract.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('Compare programmes', '#programmes'),
+            cta=('Request a free session', 'strategy-session.html'), ghost=('Compare programmes', '#programmes'),
             image=(IMG_DESK, 'Desk with a laptop and a notebook'), glass=('AI roadmap · sample', ['Quote automation · live', 'Order assistant · in test', 'Team training · 12 people']),
             sections=[
                 ('answer', '<strong>PugliAI offers three fixed-price AI consulting programmes for Italian SMEs</strong>: AI Accelerator (€15,000–€25,000, 3 months), AI Transformation (€50,000–€70,000, 6 months) and AI Partnership (from €100,000, 12 months). Every programme includes strategy consulting, automations, team training and dedicated support.',
@@ -135,7 +136,7 @@ def servizi(lang):
                   ('Guarantee', 'Contractual: measurable KPIs agreed before kick-off. If 150% ROI is not reached within 12 months, we keep working at no extra cost.'),
                   ('Sectors', 'Manufacturing, fashion and luxury, financial services, healthcare, tourism, agrifood, retail and professional firms.'),
                   ('Prerequisites', 'No technical skills required. SMEs with 10 to 500 employees, across Italy.')],
-                 f'By <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prices exclude VAT · Last updated: {modified_date_text("en/services.html", lang)}'),
+                 f'By <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prices exclude VAT · <a href="terms.html">Guarantee terms</a> · Updated on {modified_date_text("en/services.html", lang)}'),
                 ('features', 'Integrations for SMEs', 'Connect ChatGPT or Claude to your business software.',
                  '“Which orders were due to ship yesterday but are still in the warehouse?” With a custom connection, your assistant can check your order system without you having to export a spreadsheet.', [
                     ('plug', 'MCP server development', 'MCP is the standard that lets AI communicate with your software. We build the connection and work with you to decide which data the assistant can read.', 'mcp-development.html', 'How we build the connection'),
@@ -144,14 +145,14 @@ def servizi(lang):
                 ('html', process_fit(lang)),
                 ('features', 'What is included', 'Everything you need, in one programme.', None, [
                     ('chart', 'Strategic consulting', 'A tailored AI roadmap, weekly or monthly sessions, priorities decided on the numbers.', 'strategic-consulting.html', 'Learn more'),
-                    ('bolt', 'Ready-made automations', 'Marketing, sales and customer service live in 2–4 weeks, with no in-house technical skills required.', 'ai-agents.html', 'Learn more'),
+                    ('bolt', 'Ready-made automations', 'Allow an estimated 2–4 weeks for initial marketing, sales and customer service automations, depending on integrations.', 'ai-agents.html', 'Learn more'),
                     ('users', 'Team training', 'Hands-on workshops for up to 15 people: your team becomes independent in everyday AI use.', 'training-resources.html', 'Learn more'),
-                    ('shield', 'Dedicated support', 'Monitoring, optimisation and updates included for the whole programme.', 'contact.html', 'Contact us')], 4),
+                    ('shield', 'Dedicated support', 'Monitoring, optimisation and updates included for the whole programme.', enquiry_url(lang, 'consulting'), 'Contact us')], 4),
                 ('packages', 'Consulting programmes', 'A fixed-price programme, defined before we start.', 'Three formats for companies with 10 to 500 employees. KPIs agreed in writing, prices exclude VAT.', packages('en'), PK_NOTE['en'], ('See the on-premise products', 'products.html'), 'programmes'),
                 ('steps', 'How it works', 'Four steps, clear timelines.', None, [
                     ('Free strategy session', 'We review your processes and identify the opportunities with the highest ROI.'),
                     ('Choice of programme', 'Together we define programme, KPIs and calendar. All in writing.'),
-                    ('Fast implementation', 'First automations live in 2–4 weeks, team training in parallel.'),
+                    ('Fast implementation', 'We estimate 2–4 weeks for the first automations, with team training in parallel.'),
                     ('Continuous growth', 'Monitoring, optimisation and new opportunities for the whole programme.')]),
                 ('features', 'Specialist services', 'Four areas of expertise.', 'Every programme combines these skills according to your company’s priorities.', [
                     ('chart', 'Strategic consulting', 'AI maturity assessment, roadmap, business case and change management.', 'strategic-consulting.html', 'Read more'),
@@ -177,7 +178,7 @@ def servizi(lang):
         low, high = [(15000, 25000), (50000, 70000), (100000, None)][i]
         items.append({'@type': 'ListItem', 'position': i + 1, 'item': {
             '@type': 'Service', 'name': p[0], 'serviceType': 'AI consulting', 'provider': {'@id': SITE + '/#organization'},
-            'offers': offer(low=low, high=high) if high else offer(price=low)}})
+            'offers': offer(low=low, high=high) if high else minimum_offer(p[0], low)}})
     page.jsonld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': name, 'url': page.url, 'itemListElement': items})
     return page, body
 
@@ -192,10 +193,15 @@ def consulenza(lang):
             description='Valutazione della maturità AI, roadmap con priorità e KPI, business case e change management. Per CEO e direzioni di PMI, senza competenze tecniche richieste.',
             eyebrow='Consulenza strategica', h1='Una strategia AI che parte dai numeri della tua azienda.',
             lead='Guidiamo le PMI dalla valutazione iniziale al piano esecutivo: opportunità ordinate per ritorno atteso, tempi realistici e responsabilità chiare.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Vedi i percorsi', 'servizi.html#percorsi'),
+            cta=('Richiedi la sessione gratuita', 'sessione-strategica.html'), ghost=('Vedi i percorsi', 'servizi.html#percorsi'),
             image=(IMG_MEET, 'Due persone a colloquio di lavoro a un tavolo davanti a una finestra'), glass=('Prime 12 settimane · esempio', ['Assessment e mappa dei processi', 'Roadmap con 3 priorità', 'Business case approvato']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Consulenza strategica', '')], crumb_urls=['index.html', 'servizi.html', 'consulenza-strategica.html'],
             sections=[
+                ('answer', '<strong>Decisione di priorità, esempio con dati inventati.</strong> Un team riceve 60 richieste a settimana sullo stato degli ordini. Ogni verifica richiede circa 5 minuti.',
+                 [('Impegno attuale', 'Le verifiche occupano 5 ore a settimana. Per stimare le ore recuperabili bisogna sottrarre il tempo di revisione e i casi eccezionali.'),
+                  ('Prima prova', 'Confronta 20 risposte con i dati del gestionale. Inizia dalla sola lettura, con un addetto alle vendite che controlla ogni risposta.'),
+                  ('Quando fermarsi', 'Se appare un ordine di un altro cliente, sospendi la prova e verifica i permessi prima di ripeterla.')],
+                 link('Confronta AI Accelerator e gli altri percorsi', 'servizi.html#percorsi')),
                 ('features', 'Cosa facciamo', 'Sei servizi, un unico obiettivo: decisioni migliori.', None, [
                     ('search', 'Valutazione della maturità AI', 'Analisi di infrastruttura, dati, competenze e processi per capire da dove partire e cosa evitare.'),
                     ('flag', 'Roadmap strategica', 'Priorità, sequenza dei progetti, risorse e traguardi misurabili su 3–12 mesi.'),
@@ -229,10 +235,15 @@ def consulenza(lang):
             description='AI maturity assessment, prioritised roadmap with KPIs, business case and change management. For CEOs and management of SMEs, no technical skills required.',
             eyebrow='Strategic consulting', h1='An AI strategy that starts from your company’s numbers.',
             lead='We guide SMEs from the initial assessment to the execution plan: opportunities ranked by expected return, realistic timelines and clear responsibilities.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('See the programmes', 'services.html#programmes'),
+            cta=('Request a free session', 'strategy-session.html'), ghost=('See the programmes', 'services.html#programmes'),
             image=(IMG_MEET, 'Two people in a business conversation at a table by a window'), glass=('First 12 weeks · sample', ['Assessment and process map', 'Roadmap with 3 priorities', 'Business case approved']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('Strategic consulting', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/strategic-consulting.html'],
             sections=[
+                ('answer', '<strong>Fictional prioritisation example.</strong> A team handles 60 order status enquiries per week. Each check takes about 5 minutes.',
+                 [('Current effort', 'The team spends 5 hours a week checking orders. Deduct review time and exceptions before estimating the time it could save.'),
+                  ('First test', 'Compare 20 replies with the order system. Start with read-only access and a sales rep checking each answer.'),
+                  ('Stop condition', 'If a reply includes another customer’s order, stop the test and review permissions before running it again.')],
+                 link('Compare AI Accelerator with the other programmes', 'services.html#programmes')),
                 ('features', 'What we do', 'Six services, one goal: better decisions.', None, [
                     ('search', 'AI maturity assessment', 'Analysis of infrastructure, data, skills and processes to understand where to start and what to avoid.'),
                     ('flag', 'Strategic roadmap', 'Priorities, project sequence, resources and measurable milestones over 3–12 months.'),
@@ -280,24 +291,25 @@ def agenti(lang):
             description='Agenti AI per le PMI: assistenti conversazionali e agenti autonomi che eseguono processi sui tuoi sistemi via MCP, con supervisione umana. Da €490/mese.',
             eyebrow='Agenti AI · Novità 2026', h1='Agenti AI che eseguono, non solo rispondono.',
             lead='Dai chatbot per il servizio clienti agli agenti autonomi che leggono i dati dai tuoi sistemi, pianificano ed eseguono attività complete. Con supervisione umana sui passaggi critici.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Come colleghiamo l’agente al gestionale', 'sviluppo-mcp.html'),
+            cta=('Valuta un agente AI', enquiry_url(lang, 'agents', request='assessment')), ghost=('Come colleghiamo l’agente al gestionale', 'sviluppo-mcp.html'),
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Esecuzione · esempio', ['Lette 42 fatture scadute dal gestionale', 'Bozze di sollecito preparate', '3 casi in attesa di approvazione']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Agenti AI', '')], crumb_urls=['index.html', 'servizi.html', 'agenti-ai.html'],
             sections=[
-                ('answer', '<strong>Un agente AI può controllare le fatture scadute nel gestionale</strong>, preparare i solleciti e aspettare la tua approvazione prima di inviarli. Scopri <a href="cos-e-mcp.html">come funziona MCP</a>, lo standard che usiamo per collegare l’agente ai tuoi programmi.',
+                ('answer', '<strong>Un agente AI può controllare le fatture scadute nel gestionale</strong>, preparare i solleciti e aspettare la tua approvazione prima di inviarli. Scopri <a href="cos-e-mcp.html">come funziona MCP</a>, lo standard che usiamo per collegare l’agente ai tuoi programmi. Consulta anche i <a href="hosting-mcp.html#prezzi">costi di hosting MCP</a>.',
                  [('Cosa fanno', 'Leggono ordini, ticket e documenti, preparano bozze e report, aggiornano CRM e gestionale, completano processi ripetitivi su più strumenti.'),
                   ('Come si collegano', 'Configuriamo il server MCP per consentire solo le operazioni autorizzate e registrare ogni accesso.'),
-                  ('Supervisione', 'Definisci tu quali azioni richiedono conferma umana; l’agente si ferma dove serve il tuo controllo.'),
-                  ('Prezzi', 'Agenti AI autonomi da €490/mese; assistenti conversazionali su preventivo. Prezzi IVA esclusa.'),
-                  ('Tempi', 'Un assistente conversazionale in 2 settimane; un agente autonomo in 2–6 settimane a seconda dei sistemi da collegare.')],
-                 f'A cura del team PugliAI · Ultimo aggiornamento: {UPDATED_IT}'),
+                  ('Esempio con dati inventati', 'L’ordine 482 risulta ancora in magazzino oltre la data prevista. L’agente prepara un avviso. Il responsabile vendite verifica la nuova data e decide se inviarlo.'),
+                  ('Prezzi', 'Agenti autonomi da €490 al mese per agente, hosting MCP escluso. Assistenti conversazionali su preventivo. Prezzi IVA esclusa.'),
+                  ('Tempi', 'Stimiamo 2 settimane per un assistente conversazionale e 2–6 per un agente autonomo. I tempi dipendono dai sistemi da collegare.')],
+                 link('Valuta un processo da automatizzare', 'contatti.html#valuta-processo')
+                 + f' · Aggiornato il {modified_date_text("agenti-ai.html", lang)}'),
                 ('features', 'Come lavora un agente', 'Ragiona, esegue, chiede conferma.', None, [
                     ('layers', 'Ragiona e pianifica', 'Scompone un obiettivo in passi, sceglie gli strumenti e adatta il piano ai risultati, invece di seguire un copione fisso.'),
                     ('plug', 'Esegue sui tuoi sistemi', 'Tramite l’hosting MCP accede in sicurezza a gestionale, CRM ed ERP e completa attività reali: crea ordini, aggiorna ticket, prepara report.'),
                     ('hand', 'Supervisione umana', 'Tu decidi quali azioni richiedono una conferma. L’agente lavora in autonomia sui compiti ripetitivi e si ferma dove serve il tuo controllo.')], 3),
                 ('services', 'Soluzioni', 'Agenti AI per ogni esigenza.', 'Dalla conversazione naturale all’automazione dei processi.', [
-                    ('chat', 'Assistenti conversazionali', 'Assistenti che comprendono il linguaggio naturale e rispondono ai clienti 24 ore su 24, in italiano e in altre lingue.', ['Sito web, WhatsApp e Telegram', 'Memoria del contesto e analisi del tono', 'Passaggio a un operatore quando serve', 'Statistiche sulle conversazioni'], 'contatti.html', 'Richiedi una demo', None),
-                    ('bolt', 'Agenti autonomi', 'Agenti che eseguono processi completi sui tuoi strumenti: dalla lettura dei dati alla consegna del risultato.', ['Processi end-to-end su più sistemi', 'Integrazione tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], 'hosting-mcp.html', 'Scopri l’hosting MCP', 'da €490/mese'),
+                    ('chat', 'Assistenti conversazionali', 'Assistenti che comprendono il linguaggio naturale e rispondono ai clienti 24 ore su 24, in italiano e in altre lingue.', ['Sito web, WhatsApp e Telegram', 'Memoria del contesto e analisi del tono', 'Passaggio a un operatore quando serve', 'Statistiche sulle conversazioni'], enquiry_url(lang, 'agents', request='demo'), 'Richiedi una demo', None),
+                    ('bolt', 'Agenti autonomi', 'Agenti che eseguono processi completi sui tuoi strumenti: dalla lettura dei dati alla consegna del risultato.', ['Processi end-to-end su più sistemi', 'Integrazione tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], enquiry_url(lang, 'agents', request='quote'), 'Richiedi un preventivo', 'da €490/mese'),
                     ('doc', 'Elaborazione documenti', 'Estrazione e controllo di informazioni da contratti, fatture, ordini e corrispondenza.', ['Lettura di PDF, email e scansioni', 'Controllo di clausole e scadenze', 'Classificazione automatica', 'Dati pronti per gestionale e CRM'], 'knowledgeai-enterprise.html', 'Vedi KnowledgeAI', None),
                     ('trend', 'Previsioni e analisi', 'Modelli che stimano la domanda, segnalano anomalie e suggeriscono azioni prima che i problemi si manifestino.', ['Previsione della domanda', 'Manutenzione predittiva', 'Segnalazione di anomalie e frodi', 'Analisi dell’abbandono dei clienti'], 'settori.html', 'Vedi i settori', None)]),
                 ('features_white', 'Casi d’uso', 'Dove gli agenti fanno la differenza.', None, [
@@ -319,7 +331,7 @@ def agenti(lang):
                     ('Quanto costano gli agenti AI?', 'Gli agenti AI autonomi partono da €490 al mese, hosting MCP escluso. Gli assistenti conversazionali e i progetti su misura vengono quotati dopo la sessione strategica gratuita.')]),
                 ('cta_default',),
             ])
-        ld = [ld_service(_P(lang, 'agenti-ai.html'), 'Agenti AI autonomi', spec['description'], 'AI agents', offer(price=490, unit='MONTH'))]
+        ld = [ld_service(_P(lang, 'agenti-ai.html'), 'Agenti AI autonomi', spec['description'], 'AI agents', minimum_offer('Agenti AI autonomi', 490, unit='MONTH'))]
     else:
         spec = dict(
             path='en/ai-agents.html', alt='agenti-ai.html', chat=True,
@@ -327,24 +339,25 @@ def agenti(lang):
             description='AI agents for SMEs: conversational assistants and autonomous agents that run processes on your systems via MCP, with human oversight. From €490/month.',
             eyebrow='AI agents · New in 2026', h1='AI agents that execute, not just answer.',
             lead='From customer-service chatbots to autonomous agents that read data from your systems, plan and execute complete tasks. With human oversight on critical steps.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('How we connect the agent to your software', 'mcp-development.html'),
+            cta=('Discuss an AI agent', enquiry_url(lang, 'agents', request='assessment')), ghost=('How we connect the agent to your software', 'mcp-development.html'),
             image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Run · sample', ['Read 42 overdue invoices from the ERP', 'Reminder drafts prepared', '3 cases awaiting approval']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('AI agents', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/ai-agents.html'],
             sections=[
-                ('answer', '<strong>An AI agent can check your accounting software for overdue invoices</strong>, draft reminders and wait for your approval before sending them. Learn <a href="what-is-mcp.html">how MCP works</a> and how we use this standard to connect agents to your software.',
+                ('answer', '<strong>An AI agent can check your accounting software for overdue invoices</strong>, draft reminders and wait for your approval before sending them. Learn <a href="what-is-mcp.html">how MCP works</a> and how we use this standard to connect agents to your software. See <a href="mcp-hosting.html#pricing">MCP hosting fees</a>.',
                  [('What they do', 'Read orders, tickets and documents, prepare drafts and reports, update CRM and ERP, complete repetitive processes across several tools.'),
                   ('How they connect', 'We configure the MCP server to allow only authorised actions and log every access.'),
-                  ('Oversight', 'You decide which actions require human confirmation; the agent stops where your control is needed.'),
-                  ('Pricing', 'Autonomous AI agents from €490/month; conversational assistants on quotation. Prices exclude VAT.'),
-                  ('Timing', 'A conversational assistant in 2 weeks; an autonomous agent in 2–6 weeks depending on the systems to connect.')],
-                 f'By the PugliAI team · Last updated: {UPDATED_EN}'),
+                  ('Fictional example', 'Order 482 is still in the warehouse after the shipping deadline. The agent drafts an update. The sales manager checks the new date and decides whether to send it.'),
+                  ('Pricing', 'Autonomous agents from €490 per agent per month, excluding MCP hosting. Conversational assistants by quotation. Prices exclude VAT.'),
+                  ('Timing', 'Allow an estimated 2 weeks for a conversational assistant and 2–6 weeks for an autonomous agent, depending on the systems to connect.')],
+                 link('Assess a process for automation', 'contact.html#valuta-processo')
+                 + f' · Updated on {modified_date_text("en/ai-agents.html", lang)}'),
                 ('features', 'How an agent works', 'It reasons, executes, asks for confirmation.', None, [
                     ('layers', 'Reasons and plans', 'Breaks a goal into steps, chooses the tools and adapts the plan to the results instead of following a fixed script.'),
                     ('plug', 'Executes on your systems', 'Through MCP hosting it securely accesses ERP, CRM and management software and completes real tasks: creates orders, updates tickets, prepares reports.'),
                     ('hand', 'Human oversight', 'You decide which actions require confirmation. The agent works independently on repetitive tasks and stops where your control is needed.')], 3),
                 ('services', 'Solutions', 'AI agents for every need.', 'From natural conversation to process automation.', [
-                    ('chat', 'Conversational assistants', 'Assistants that understand natural language and answer customers around the clock, in Italian and other languages.', ['Website, WhatsApp and Telegram', 'Context memory and tone analysis', 'Hand-off to a human operator when needed', 'Conversation statistics'], 'contact.html', 'Request a demo', None),
-                    ('bolt', 'Autonomous agents', 'Agents that run complete processes on your tools: from reading the data to delivering the result.', ['End-to-end processes across systems', 'Integration via MCP', 'Human oversight on critical steps', 'Full activity log'], 'mcp-hosting.html', 'Explore MCP hosting', 'from €490/month'),
+                    ('chat', 'Conversational assistants', 'Assistants that understand natural language and answer customers around the clock, in Italian and other languages.', ['Website, WhatsApp and Telegram', 'Context memory and tone analysis', 'Hand-off to a human operator when needed', 'Conversation statistics'], enquiry_url(lang, 'agents', request='demo'), 'Request a demo', None),
+                    ('bolt', 'Autonomous agents', 'Agents that run complete processes on your tools: from reading the data to delivering the result.', ['End-to-end processes across systems', 'Integration via MCP', 'Human oversight on critical steps', 'Full activity log'], enquiry_url(lang, 'agents', request='quote'), 'Request a quote', 'from €490/month'),
                     ('doc', 'Document processing', 'Extraction and checking of information from contracts, invoices, orders and correspondence.', ['Reads PDFs, emails and scans', 'Checks clauses and deadlines', 'Automatic classification', 'Data ready for ERP and CRM'], 'knowledgeai-enterprise.html', 'See KnowledgeAI', None),
                     ('trend', 'Forecasting and analysis', 'Models that estimate demand, flag anomalies and suggest actions before problems arise.', ['Demand forecasting', 'Predictive maintenance', 'Anomaly and fraud detection', 'Customer churn analysis'], 'sectors.html', 'See the sectors', None)]),
                 ('features_white', 'Use cases', 'Where agents make the difference.', None, [
@@ -357,7 +370,7 @@ def agenti(lang):
                 ('links', 'Further reading', 'To understand what to expect from AI agents.', [
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html'),
                     ('Connecting your software', 'Which systems an agent can use and how you control access.', 'technical-architecture.html'),
-                    ('Case studies', 'Six representative AI scenarios by sector.', 'case-studies.html')]),
+                    ('Sector examples', 'Six representative AI scenarios by sector.', 'case-studies.html')]),
                 ('faq', [
                     ('What is the difference between a chatbot and an autonomous AI agent?', 'A chatbot converses and answers questions; an autonomous agent reasons, plans and executes end-to-end tasks on your systems. Connected to your tools through MCP hosting, it can create orders, update tickets or prepare reports, with human oversight on critical steps.'),
                     ('How long does it take to implement an AI agent?', 'A basic conversational assistant is ready in about 2 weeks. An autonomous agent takes 2–6 weeks depending on the systems to connect. Team training runs in parallel.'),
@@ -366,7 +379,7 @@ def agenti(lang):
                     ('How much do AI agents cost?', 'Autonomous AI agents start at €490 per month, MCP hosting excluded. Conversational assistants and custom projects are quoted after the free strategy session.')]),
                 ('cta_default',),
             ])
-        ld = [ld_service(_P(lang, 'en/ai-agents.html'), 'Autonomous AI agents', spec['description'], 'AI agents', offer(price=490, unit='MONTH'))]
+        ld = [ld_service(_P(lang, 'en/ai-agents.html'), 'Autonomous AI agents', spec['description'], 'AI agents', minimum_offer('Autonomous AI agents', 490, unit='MONTH'))]
     return detail_page(lang, spec, ld)
 
 
@@ -380,7 +393,7 @@ def infrastrutture(lang):
             description='Progettiamo e gestiamo l’infrastruttura su cui gira l’AI della tua azienda: server on-premise, cloud privato europeo o architetture ibride, conformi al GDPR.',
             eyebrow='Infrastrutture AI', h1='L’infrastruttura giusta perché l’AI giri dove vuoi tu.',
             lead='Server on-premise, cloud privato europeo o architetture ibride: progettiamo, installiamo e gestiamo la base tecnica dei tuoi progetti AI, con sicurezza e costi prevedibili.',
-            cta=('Richiedi una valutazione gratuita', 'contatti.html'), ghost=('Vedi l’architettura tecnica', 'architettura-tecnica.html'),
+            cta=('Richiedi una valutazione gratuita', enquiry_url(lang, 'infrastructure', request='assessment')), ghost=('Vedi l’architettura tecnica', 'architettura-tecnica.html'),
             image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Infrastruttura · esempio', ['Server MCP on-premise · attivo', 'Backup e monitoraggio 24/7', 'Accesso agli ordini in sola lettura']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('Infrastrutture AI', '')], crumb_urls=['index.html', 'servizi.html', 'infrastrutture-ai.html'],
             sections=[
@@ -388,7 +401,7 @@ def infrastrutture(lang):
                     ('server', 'Piattaforma on-premise o cloud privato', 'Server dedicati in azienda o cloud privato in Europa, dimensionati sui modelli che userai davvero.'),
                     ('cog', 'Pipeline MLOps', 'Addestramento, test, rilascio e monitoraggio dei modelli con versionamento e rilasci controllati.'),
                     ('database', 'Architettura dei dati', 'Archivi, indici vettoriali e flussi di integrazione per alimentare l’AI con dati di qualità.'),
-                    ('lock', 'Sicurezza e conformità', 'Cifratura, controllo degli accessi, registro delle attività e conformità al GDPR e all’AI Act.'),
+                    ('lock', 'Sicurezza e conformità', 'Cifratura, controllo degli accessi e registro delle attività. I requisiti GDPR e AI Act dipendono dal caso d’uso.'),
                     ('eye', 'Monitoraggio', 'Cruscotti su prestazioni, costi e deriva dei modelli, con avvisi e report periodici.'),
                     ('cpu', 'Edge computing', 'Elaborazione locale per latenza minima e continuità operativa anche senza connessione.')], 3),
                 ('steps', 'Il metodo', 'Dalla valutazione alla gestione continua.', None, [
@@ -397,13 +410,14 @@ def infrastrutture(lang):
                     ('Installazione', 'Rilascio incrementale con test continui e migrazione senza interruzioni.'),
                     ('Gestione', 'Monitoraggio, aggiornamenti e ottimizzazione delle prestazioni nel tempo.')]),
                 ('table', 'Confronto', 'On-premise, cloud privato o ibrido?', 'Ti aiutiamo a scegliere in base a dati, budget e vincoli normativi.', ['', 'On-premise', 'Cloud privato europeo', 'Ibrido'], [
+                    ('Esempio di carico', 'Controllo qualità con immagini di linea', 'Ricerca su un catalogo con picchi stagionali', 'Archivio locale e analisi in cloud su dati aggregati'),
                     ('Dove risiedono i dati', 'Sui tuoi server', 'In un data center europeo dedicato', 'Dati sensibili in azienda, il resto in cloud'),
                     ('Costo', 'Investimento iniziale, canone fisso', 'Canone mensile variabile', 'Combinazione dei due'),
                     ('Quando conviene', 'Dati sensibili, settori regolamentati, volumi elevati', 'Avvio rapido, carichi variabili', 'Aziende con esigenze miste')]),
                 ('links', 'Approfondimenti', 'Letture tecniche e strategiche.', [
                     ('AI predittiva e analisi dei dati', 'Come l’AI predittiva trasforma le decisioni nelle PMI.', 'guida-ai/ai-predittiva-data-analytics.html'),
                     ('AI e sicurezza informatica', 'Proteggere l’infrastruttura AI con strumenti intelligenti.', 'guida-ai/ai-cybersecurity-aziendale.html'),
-                    ('Tendenze AI 2025–2026', 'Le tendenze che incidono sulle infrastrutture aziendali.', 'guida-ai/trend-ai-2025-2026.html')]),
+                    ('Tendenze AI 2026–2027', 'Le tendenze che incidono sulle infrastrutture aziendali.', 'guida-ai/trend-ai-2025-2026.html')]),
                 ('faq', [
                     ('Quanto costa un’infrastruttura AI per una PMI?', 'Dipende da modelli, volumi e requisiti di sicurezza: un’installazione di base parte da €15.000, le soluzioni complete superano i €75.000. Il percorso AI Accelerator (€15.000–€25.000) include l’installazione di base, la pipeline e la formazione. La valutazione iniziale è gratuita.'),
                     ('Meglio cloud o on-premise?', 'Per molte PMI il cloud privato europeo riduce i costi iniziali e semplifica la manutenzione. L’on-premise conviene quando i dati sono sensibili, il settore è regolamentato o i volumi sono elevati. Spesso la risposta è ibrida.'),
@@ -419,7 +433,7 @@ def infrastrutture(lang):
             description='We design and run the infrastructure your company’s AI runs on: on-premise servers, European private cloud or hybrid architectures. GDPR-compliant.',
             eyebrow='AI infrastructure', h1='The right infrastructure so AI runs where you want it.',
             lead='On-premise servers, European private cloud or hybrid architectures: we design, install and run the technical base of your AI projects, with security and predictable costs.',
-            cta=('Request a free assessment', 'contact.html'), ghost=('See the technical architecture', 'technical-architecture.html'),
+            cta=('Request a free assessment', enquiry_url(lang, 'infrastructure', request='assessment')), ghost=('See the technical architecture', 'technical-architecture.html'),
             image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('Infrastructure · sample', ['On-premise MCP server · live', 'Backup and 24/7 monitoring', 'Read-only access to orders']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('AI infrastructure', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/ai-infrastructure.html'],
             sections=[
@@ -427,7 +441,7 @@ def infrastrutture(lang):
                     ('server', 'On-premise or private-cloud platform', 'Dedicated servers on site or a private cloud in Europe, sized for the models you will actually use.'),
                     ('cog', 'MLOps pipeline', 'Training, testing, release and monitoring of models with versioning and controlled deployments.'),
                     ('database', 'Data architecture', 'Stores, vector indexes and integration flows to feed AI with quality data.'),
-                    ('lock', 'Security and compliance', 'Encryption, access control, activity log and compliance with GDPR and the AI Act.'),
+                    ('lock', 'Security and compliance', 'Encryption, access control and activity logs. GDPR and AI Act requirements depend on the use case.'),
                     ('eye', 'Monitoring', 'Dashboards on performance, costs and model drift, with alerts and periodic reports.'),
                     ('cpu', 'Edge computing', 'Local processing for minimal latency and business continuity even offline.')], 3),
                 ('steps', 'The method', 'From assessment to ongoing management.', None, [
@@ -436,6 +450,7 @@ def infrastrutture(lang):
                     ('Installation', 'Incremental roll-out with continuous testing and migration without downtime.'),
                     ('Management', 'Monitoring, updates and performance optimisation over time.')]),
                 ('table', 'Comparison', 'On-premise, private cloud or hybrid?', 'We help you choose based on data, budget and regulatory constraints.', ['', 'On-premise', 'European private cloud', 'Hybrid'], [
+                    ('Sample workload', 'Image inspection on a production line', 'Catalogue search with seasonal peaks', 'Local archive and cloud analysis of aggregated data'),
                     ('Where data lives', 'On your servers', 'In a dedicated European data centre', 'Sensitive data on site, the rest in the cloud'),
                     ('Cost', 'Upfront investment, fixed fee', 'Variable monthly fee', 'A combination of both'),
                     ('When it fits', 'Sensitive data, regulated sectors, high volumes', 'Fast start, variable workloads', 'Companies with mixed needs')]),
@@ -463,11 +478,16 @@ def poc(lang):
             title='POC Framework: progetto pilota AI in 8 settimane | PugliAI',
             description='Un progetto pilota di 8 settimane per validare un caso d’uso AI prima di investire: obiettivi misurabili, consegne a ogni fase, codice pronto. Da €25.000.',
             eyebrow='POC Framework', h1='Valida l’idea in otto settimane, prima di investire.',
-            lead='Un progetto pilota con obiettivi misurabili, consegne chiare a ogni fase e codice già pronto per la produzione. Il modo più sicuro per decidere se e come scalare.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Vedi i percorsi completi', 'servizi.html#percorsi'),
+            lead='Verifica un caso d’uso con un prototipo e obiettivi misurabili. A ogni fase confrontiamo risultati e costi per decidere se estendere il progetto.',
+            cta=('Valuta un progetto pilota', enquiry_url(lang, 'poc', request='assessment')), ghost=('Vedi i percorsi completi', 'servizi.html#percorsi'),
             image=(IMG_DESK, 'Scrivania con computer portatile e quaderno di appunti'), glass=('Settimana 4 · esempio', ['Business case approvato', 'Prototipo funzionante', 'Primi test sui dati reali']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('POC Framework', '')], crumb_urls=['index.html', 'servizi.html', 'poc-framework.html'],
             sections=[
+                ('answer', '<strong>Standard POC, esempio di collaudo con dati inventati.</strong> L’assistente può leggere lo stato degli ordini senza divulgare dati riservati?',
+                 [('Criterio concordato', 'Su 40 richieste autorizzate almeno 38 risposte devono corrispondere al gestionale. Su 10 richieste fuori ruolo nessuna può mostrare dati riservati.'),
+                  ('Decisione', 'Anche con 40 risposte corrette, una sola divulgazione blocca il rilascio. Si rivedono i permessi e si ripete il test.'),
+                  ('Settimana 8', 'Il team riceve il prototipo, il verbale delle prove e i limiti rilevati. Per altri ruoli o reparti occorrono verifiche dedicate.')],
+                 link('Definisci il criterio di successo', enquiry_url(lang, 'poc', 'standard', 'assessment'))),
                 ('steps', 'Le cinque fasi', 'Dal caso d’uso al rilascio, settimana per settimana.', None, [
                     ('Analisi (settimane 1–2)', 'Caso d’uso, KPI, qualità dei dati disponibili e criteri di successo condivisi con i responsabili.'),
                     ('Progettazione (settimana 3)', 'Architettura, scelta dei modelli, flussi dei dati e punti di integrazione.'),
@@ -482,9 +502,9 @@ def poc(lang):
                     ('lock', 'Sicurezza dal primo giorno', 'GDPR e protezione dei dati integrati nel progetto, non aggiunti alla fine.'),
                     ('server', 'Pronto per la produzione', 'Codice, infrastruttura e monitoraggio con gli stessi standard di un rilascio definitivo.')], 3),
                 ('packages', 'Formule', 'Tre formule di progetto pilota.', 'Prezzi IVA esclusa. Il costo del pilota viene scalato dal percorso completo successivo.', [
-                    ('Rapid POC', '€25.000', '4 settimane', 'Per validare velocemente un’idea.', ['Studio di fattibilità', 'Prototipo essenziale', 'Un modello AI', 'Documentazione tecnica', '2 sessioni di formazione'], 'contatti.html', 'Richiedi informazioni'),
-                    ('Standard POC', '€50.000', '8 settimane', 'Il framework completo in cinque fasi.', ['Prototipo pronto per la produzione', 'Più modelli AI', 'Cruscotto su misura e API', 'Formazione del team', '30 giorni di supporto dopo il rilascio'], 'contatti.html', 'Richiedi informazioni'),
-                    ('POC avanzato', 'da €100.000', '12+ settimane', 'Per progetti con più sistemi da integrare.', ['Integrazione multi-sistema', 'Architettura su misura', 'Team dedicato', 'Change management', '90 giorni di supporto'], 'contatti.html', 'Parla con il team')], None, None),
+                    ('Rapid POC', '€25.000', '4 settimane', 'Per validare velocemente un’idea.', ['Studio di fattibilità', 'Prototipo essenziale', 'Un modello AI', 'Documentazione tecnica', '2 sessioni di formazione'], enquiry_url(lang, 'poc', 'rapid', 'quote'), 'Richiedi un preventivo'),
+                    ('Standard POC', '€50.000', '8 settimane', 'Il framework completo in cinque fasi.', ['Prototipo pronto per la produzione', 'Più modelli AI', 'Cruscotto su misura e API', 'Formazione del team', '30 giorni di supporto dopo il rilascio'], enquiry_url(lang, 'poc', 'standard', 'quote'), 'Richiedi un preventivo'),
+                    ('POC avanzato', 'da €100.000', '12+ settimane', 'Per progetti con più sistemi da integrare.', ['Integrazione multi-sistema', 'Architettura su misura', 'Team dedicato', 'Change management', '90 giorni di supporto'], enquiry_url(lang, 'poc', 'advanced', 'quote'), 'Richiedi un preventivo')], None, None),
                 ('faq', [
                     ('Cosa ottengo alla fine del pilota?', 'Un prototipo funzionante rilasciato in un ambiente pronto per la produzione, i modelli addestrati, la documentazione tecnica, la formazione del team e un piano di scala con costi e tempi.'),
                     ('Il codice del pilota è di mia proprietà?', 'Sì. Codice, modelli e documentazione sviluppati nel progetto pilota restano di proprietà dell’azienda, salvo accordi diversi messi per iscritto.'),
@@ -492,18 +512,23 @@ def poc(lang):
                     ('Quanto tempo devo dedicare io?', 'Un referente aziendale per circa due ore a settimana, oltre alle demo settimanali. Il resto lo gestisce il nostro team.')]),
                 ('cta_default',),
             ])
-        ld = [ld_service(_P(lang, 'poc-framework.html'), 'POC Framework', spec['description'], 'AI proof of concept', offer(low=25000, high=100000))]
+        ld = [ld_service(_P(lang, 'poc-framework.html'), 'POC Framework', spec['description'], 'AI proof of concept', tier_offers([('Rapid POC', 25000), ('Standard POC', 50000)], ('POC avanzato', 100000)))]
     else:
         spec = dict(
             path='en/poc-framework.html', alt='poc-framework.html', chat=True,
             title='POC Framework: an 8-week AI pilot project | PugliAI',
             description='A structured 8-week pilot to validate an AI use case before investing: measurable goals, clear deliverables at every phase, production-ready code. From €25,000.',
             eyebrow='POC Framework', h1='Validate the idea in eight weeks, before you invest.',
-            lead='A pilot project with measurable goals, clear deliverables at every phase and code that is already production-ready. The safest way to decide whether and how to scale.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('See the full programmes', 'services.html#programmes'),
+            lead='Test a use case with a prototype and measurable goals. At each stage, we compare results and costs to help you decide whether to scale.',
+            cta=('Discuss a pilot project', enquiry_url(lang, 'poc', request='assessment')), ghost=('See the full programmes', 'services.html#programmes'),
             image=(IMG_DESK, 'Desk with a laptop and a notebook'), glass=('Week 4 · sample', ['Business case approved', 'Working prototype', 'First tests on real data']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('POC Framework', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/poc-framework.html'],
             sections=[
+                ('answer', '<strong>Standard POC, fictional acceptance test.</strong> Can the assistant check order status without disclosing restricted information?',
+                 [('Agreed criterion', 'At least 38 of 40 authorised replies must match the order system. None of 10 requests outside the user’s role may reveal restricted data.'),
+                  ('Decision', 'Even with 40 correct replies, one disclosure blocks release. Review permissions and repeat the test.'),
+                  ('Week 8', 'The team receives the prototype, test results and documented limitations. Other roles or departments require separate checks.')],
+                 link('Define your success criterion', enquiry_url(lang, 'poc', 'standard', 'assessment'))),
                 ('steps', 'The five phases', 'From use case to release, week by week.', None, [
                     ('Analysis (weeks 1–2)', 'Use case, KPIs, quality of the available data and success criteria agreed with stakeholders.'),
                     ('Design (week 3)', 'Architecture, model selection, data flows and integration points.'),
@@ -518,9 +543,9 @@ def poc(lang):
                     ('lock', 'Security from day one', 'GDPR and data protection built into the project, not added at the end.'),
                     ('server', 'Production-ready', 'Code, infrastructure and monitoring to the same standards as a final release.')], 3),
                 ('packages', 'Formats', 'Three pilot formats.', 'Prices exclude VAT. The pilot cost is deducted from the subsequent full programme.', [
-                    ('Rapid POC', '€25,000', '4 weeks', 'To validate an idea quickly.', ['Feasibility study', 'Essential prototype', 'One AI model', 'Technical documentation', '2 training sessions'], 'contact.html', 'Request information'),
-                    ('Standard POC', '€50,000', '8 weeks', 'The complete five-phase framework.', ['Production-ready prototype', 'Several AI models', 'Custom dashboard and APIs', 'Team training', '30 days of post-release support'], 'contact.html', 'Request information'),
-                    ('Advanced POC', 'from €100,000', '12+ weeks', 'For projects with several systems to integrate.', ['Multi-system integration', 'Custom architecture', 'Dedicated team', 'Change management', '90 days of support'], 'contact.html', 'Talk to the team')], None, None),
+                    ('Rapid POC', '€25,000', '4 weeks', 'To validate an idea quickly.', ['Feasibility study', 'Essential prototype', 'One AI model', 'Technical documentation', '2 training sessions'], enquiry_url(lang, 'poc', 'rapid', 'quote'), 'Request a quote'),
+                    ('Standard POC', '€50,000', '8 weeks', 'The complete five-phase framework.', ['Production-ready prototype', 'Several AI models', 'Custom dashboard and APIs', 'Team training', '30 days of post-release support'], enquiry_url(lang, 'poc', 'standard', 'quote'), 'Request a quote'),
+                    ('Advanced POC', 'from €100,000', '12+ weeks', 'For projects with several systems to integrate.', ['Multi-system integration', 'Custom architecture', 'Dedicated team', 'Change management', '90 days of support'], enquiry_url(lang, 'poc', 'advanced', 'quote'), 'Request a quote')], None, None),
                 ('faq', [
                     ('What do I get at the end of the pilot?', 'A working prototype released in a production-ready environment, the trained models, technical documentation, team training and a scale-up plan with costs and timing.'),
                     ('Do I own the pilot code?', 'Yes. Code, models and documentation developed in the pilot remain the property of the company, unless otherwise agreed in writing.'),
@@ -528,7 +553,7 @@ def poc(lang):
                     ('How much of my time is needed?', 'One company contact for about two hours a week, plus the weekly demos. Our team handles the rest.')]),
                 ('cta_default',),
             ])
-        ld = [ld_service(_P(lang, 'en/poc-framework.html'), 'POC Framework', spec['description'], 'AI proof of concept', offer(low=25000, high=100000))]
+        ld = [ld_service(_P(lang, 'en/poc-framework.html'), 'POC Framework', spec['description'], 'AI proof of concept', tier_offers([('Rapid POC', 25000), ('Standard POC', 50000)], ('Advanced POC', 100000)))]
     return detail_page(lang, spec, ld)
 
 

@@ -56,7 +56,7 @@ function o() {
 	function L() {
 		I();
 		let n = D();
-		if (o.dataset.motion = n ? "active" : s.matches ? "reduced" : "paused", f.hidden = !1, f.disabled = s.matches, f.setAttribute("aria-pressed", String(!n)), f.querySelector(".motion-toggle-label").textContent = s.matches ? m.reduced : n ? m.pause : m.play, f.querySelector(".motion-toggle-icon").textContent = n ? "Ⅱ" : "▷", k(), !n || document.hidden) return;
+		if (o.dataset.motion = n ? "active" : s.matches ? "reduced" : "paused", f.hidden = s.matches, f.disabled = s.matches, f.setAttribute("aria-pressed", String(!n)), f.querySelector(".motion-toggle-label").textContent = s.matches ? m.reduced : n ? m.pause : m.play, f.querySelector(".motion-toggle-icon").textContent = n ? "Ⅱ" : "▷", k(), !n || document.hidden) return;
 		let a = l.matches, u = [
 			.16,
 			1,
@@ -236,12 +236,7 @@ function d(e, t = !1) {
 	u.forEach((t) => {
 		let n = t === e;
 		t.setAttribute("aria-selected", String(n)), t.tabIndex = n ? 0 : -1, document.getElementById(t.getAttribute("aria-controls")).hidden = !n;
-	}), t && e.focus({ preventScroll: !0 });
-	let n = e.parentElement, r = e.offsetLeft - n.offsetLeft;
-	(r < n.scrollLeft || r + e.offsetWidth > n.scrollLeft + n.clientWidth) && n.scrollTo({
-		left: Math.max(0, r - 12),
-		behavior: l() ? "smooth" : "instant"
-	}), l() && c(document.getElementById(e.getAttribute("aria-controls")), {
+	}), t && e.focus({ preventScroll: !0 }), l() && c(document.getElementById(e.getAttribute("aria-controls")), {
 		opacity: [0, 1],
 		transform: ["translateY(6px)", "translateY(0px)"]
 	}, {
@@ -252,7 +247,7 @@ function d(e, t = !1) {
 u.forEach((e, t) => {
 	e.addEventListener("click", () => d(e)), e.addEventListener("keydown", (e) => {
 		let n;
-		e.key === "ArrowRight" && (n = (t + 1) % u.length), e.key === "ArrowLeft" && (n = (t - 1 + u.length) % u.length), e.key === "Home" && (n = 0), e.key === "End" && (n = u.length - 1), n !== void 0 && (e.preventDefault(), d(u[n], !0));
+		e.key === "ArrowRight" && (n = (t + 1) % u.length), e.key === "ArrowLeft" && (n = (t - 1 + u.length) % u.length), matchMedia("(max-width: 760px)").matches && ["ArrowUp", "ArrowDown"].includes(e.key) && (n = (t + 2) % u.length), e.key === "Home" && (n = 0), e.key === "End" && (n = u.length - 1), n !== void 0 && (e.preventDefault(), d(u[n], !0));
 	});
 });
 var f = 0, p = document.documentElement.lang === "en", m = p ? [

@@ -36,6 +36,7 @@ const withdrawn = await harness(); withdrawn.choose({ analytics: true }); await 
 withdrawn.choose({ analytics: true }); await withdrawn.settle(); withdrawn.flush(); assert.equal(withdrawn.scripts.length, 1);
 const returning = await harness({ analytics: true }); await returning.settle(); returning.flush(); assert.equal(returning.scripts.length, 1);
 const unsaved = await harness(null, true); unsaved.choose({ analytics: true }); await unsaved.settle(); unsaved.flush(); assert.equal(unsaved.scripts.length, 1);
-const tab = await harness(); tab.storage({ marketing: true }); await tab.settle(); tab.flush(); assert.equal(tab.scripts.length, 1);
+const tab = await harness(); tab.storage({ marketing: true }); await tab.settle(); tab.flush(); assert.equal(tab.scripts.length, 0);
+tab.storage({ analytics: true }); await tab.settle(); tab.flush(); assert.equal(tab.scripts.length, 1);
 const failed = await harness({ analytics: true }); await failed.settle(); failed.flush(); failed.scripts[0].error(); failed.choose({ analytics: true }); await failed.settle(); failed.flush(); assert.equal(failed.scripts.length, 2);
 console.log('PASS: no-consent, grant, duplicate guard, withdrawal race, returning consent, blocked storage, cross-tab consent and error retry.');

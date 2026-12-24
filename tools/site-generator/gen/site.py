@@ -18,6 +18,8 @@ FORMCARRY_ACCELERATOR = FORMCARRY
 CHAT_WIDGET = '<script src="https://chatniuexa.onrender.com/widget.js" data-chatbot-id="cmm7mojtm0001fzrkekjpfh84" defer></script>'
 OG_IMAGE = SITE + '/src/assets/img/2026/og-pugliai-2026.jpg'
 OG_IMAGE_SIZE = ('1200', '630')
+# Rendered from the same text with node tools/cinematic/build-social.mjs.
+SOCIAL = json.loads(Path(__file__).with_name('social.json').read_text(encoding='utf-8'))
 OG_IMAGE_ALT = {'it': 'PugliAI — consulenza AI e prodotti on-premise per le PMI italiane',
                 'en': 'PugliAI — AI consulting and on-premise products for Italian SMEs'}
 LOGO_URL = SITE + '/src/assets/img/pugliai_pittogramma.png'
@@ -92,7 +94,6 @@ class Page:
     theme_color: str = '#080d13'
     early_head: str = ''
     inline_styles: bool = False
-    consent_analytics: bool = False
     standalone_body: bool = False  # custom home layout supplies its own header/main/footer
 
     @property
@@ -246,7 +247,7 @@ FOOTER = {
             ('Servizi', [('Sviluppo server MCP', 'sviluppo-mcp.html'), ('Plugin AI e connettori', 'plugin-ai.html'), ('Consulenza strategica', 'consulenza-strategica.html'), ('Agenti AI', 'agenti-ai.html'), ('Infrastrutture AI', 'infrastrutture-ai.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'acceleratore.html'), ('Tutti i servizi', 'servizi.html')]),
             ('Prodotti', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('Hosting MCP', 'hosting-mcp.html'), ('Architettura tecnica', 'architettura-tecnica.html'), ('Tutti i prodotti', 'prodotti.html')]),
             ('Settori', [('Manifatturiero', 'manifatturiero.html'), ('Moda e lusso', 'moda-lusso.html'), ('Servizi finanziari', 'servizi-finanziari.html'), ('Tutti i settori', 'settori.html')]),
-            ('Risorse', [('Cos’è MCP?', 'cos-e-mcp.html'), ('Guida AI per CEO', 'guida-ai-ceo-2025.html'), ('Casi studio', 'casi-studio.html'), ('Calcolatore ROI', 'roi-calculator.html'), ('Risorse formative', 'risorse-formative.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html'), ('Tutte le risorse', 'risorse.html')]),
+            ('Risorse', [('Cos’è MCP?', 'cos-e-mcp.html'), ('Guida AI per CEO', 'guida-ai-ceo-2025.html'), ('Scenari per settore', 'casi-studio.html'), ('Calcolatore ROI', 'roi-calculator.html'), ('Risorse formative', 'risorse-formative.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html'), ('Tutte le risorse', 'risorse.html')]),
         ],
         'tagline': 'Sviluppo e hosting di server MCP per le PMI italiane. Colleghiamo l’AI agli strumenti che usi ogni giorno.',
         'legal': [('Privacy', 'privacy.html'), ('Cookie', 'cookie.html'), ('Termini', 'termini.html')],
@@ -261,7 +262,7 @@ FOOTER = {
             ('Services', [('MCP server development', 'mcp-development.html'), ('AI plugins and connectors', 'ai-plugins.html'), ('Strategic consulting', 'strategic-consulting.html'), ('AI agents', 'ai-agents.html'), ('AI infrastructure', 'ai-infrastructure.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'accelerator.html'), ('All services', 'services.html')]),
             ('Products', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('MCP Hosting', 'mcp-hosting.html'), ('Technical architecture', 'technical-architecture.html'), ('All products', 'products.html')]),
             ('Sectors', [('Manufacturing', 'manufacturing.html'), ('Fashion & luxury', 'fashion-luxury.html'), ('Financial services', 'financial-services.html'), ('All sectors', 'sectors.html')]),
-            ('Resources', [('What is MCP?', 'what-is-mcp.html'), ('CEO AI guide', 'ceo-ai-guide-2025.html'), ('Case studies', 'case-studies.html'), ('ROI calculator', 'roi-calculator.html'), ('Training resources', 'training-resources.html'), ('About us', 'about-us.html'), ('Contact', 'contact.html'), ('All resources', 'resources.html')]),
+            ('Resources', [('What is MCP?', 'what-is-mcp.html'), ('CEO AI guide', 'ceo-ai-guide-2025.html'), ('Sector examples', 'case-studies.html'), ('ROI calculator', 'roi-calculator.html'), ('Training resources', 'training-resources.html'), ('About us', 'about-us.html'), ('Contact', 'contact.html'), ('All resources', 'resources.html')]),
         ],
         'tagline': 'MCP server development and hosting for Italian SMEs. We connect AI to the tools you use every day.',
         'legal': [('Privacy', 'privacy.html'), ('Cookies', 'cookie.html'), ('Terms', 'terms.html')],
@@ -279,7 +280,7 @@ def footer(page):
     p = page.prefix                                   # assets: relative to the site root
     lp = page.prefix if page.lang == 'it' else ''     # page links: IT pages live at the root, EN pages in en/
     cols = ''.join(
-        f'<div class="footer__col"><h2>{esc(title)}</h2>' + ''.join(f'<a href="{lp + href}">{esc(label)}</a>' for label, href in links) + '</div>'
+        f'<div class="footer__col"><h2>{esc(title)}</h2>' + ''.join(f'<a href="{esc(page_link(page, href))}">{esc(label)}</a>' for label, href in links) + '</div>'
         for title, links in f['cols'])
     legal = ''.join(f'<a href="{lp + href}">{esc(label)}</a>' for label, href in f['legal'])
     legal += f'<a href="{lp}cookie.html" data-cookie-prefs>{esc(f["prefs"])}</a>'
@@ -287,7 +288,7 @@ def footer(page):
     tagline = 'Intelligenza applicata.<br>Al tuo lavoro.' if page.lang == 'it' else 'Applied intelligence.<br>For your work.'
     top_label = 'Torna all’inizio' if page.lang == 'it' else 'Back to top'
     return (f'<footer class="footer" role="contentinfo"><div class="container"><div class="footer__top">'
-            f'<div class="footer__brand"><a class="footer__wordmark" href="{lp}index.html"><img class="brand-logo-full" src="/src/assets/img/brand/pugliai-logo.svg" alt="PugliAI" width="306" height="258"></a>'
+            f'<div class="footer__brand"><a class="footer__wordmark" href="{url_of("index.html" if page.lang == "it" else "en/index.html")}"><img class="brand-logo-full" src="/src/assets/img/brand/pugliai-logo.svg" alt="PugliAI" width="306" height="258"></a>'
             f'<p class="footer__tagline">{tagline}</p><a class="footer__back" href="#main-content">{top_label} {icon("arrow", 20)}</a></div>'
             f'<nav class="footer__cols" aria-label="{esc(f["nav_label"])}">{cols}</nav></div>'
             f'<div class="footer__bottom"><div class="footer__legal">'
@@ -300,20 +301,49 @@ def footer(page):
 
 # ---------- Head & shell ----------
 
+def page_link(page, href):
+    if href in ('contatti.html', 'contact.html') and not page.standalone_body:
+        return contact_href(page)
+    return page.href(href)
+
+
+def contact_href(page):
+    """Use the same destination with and without the enhanced menu."""
+    from .offer_links import enquiry_url
+
+    if page.standalone_body:
+        return '#contatti'
+    source = page.path if page.lang == 'it' else page.alt
+    if source == 'contatti.html':
+        return '#richiesta'
+    topics = {
+        'sviluppo-mcp.html': 'mcp', 'hosting-mcp.html': 'mcp',
+        'plugin-ai.html': 'mcp', 'cos-e-mcp.html': 'mcp',
+        'voiceai-on-premise.html': 'voiceai', 'knowledgeai-enterprise.html': 'knowledgeai',
+        'agenti-ai.html': 'agents', 'infrastrutture-ai.html': 'infrastructure',
+        'architettura-tecnica.html': 'technical', 'consulenza-strategica.html': 'consulting',
+        'poc-framework.html': 'poc', 'investimenti-ai.html': 'quote',
+        'risorse-formative.html': 'training', 'roi-calculator.html': 'roi',
+    }
+    topic = topics.get(source)
+    if topic:
+        return page.href(enquiry_url(page.lang, topic))
+    return page.href('contatti.html' if page.lang == 'it' else 'contact.html') + '#richiesta'
+
+
 def navigation_fallback(page, main_id='main-content'):
     """Native disclosure navigation remains usable before JS loads or without it."""
     it = page.lang == 'it'
-    lp = page.prefix if it else ''
     links = ([('Sviluppo MCP', 'sviluppo-mcp.html'), ('Servizi', 'servizi.html'), ('Prodotti', 'prodotti.html'), ('Settori', 'settori.html'),
               ('Risorse', 'risorse.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html')]
              if it else
              [('MCP development', 'mcp-development.html'), ('Services', 'services.html'), ('Products', 'products.html'), ('Sectors', 'sectors.html'),
               ('Resources', 'resources.html'), ('About', 'about-us.html'), ('Contact', 'contact.html')])
-    menu_links = ''.join(f'<a href="{lp + href}">{esc(label)} <span aria-hidden="true">↗</span></a>' for label, href in links)
+    contact = contact_href(page)
+    menu_links = ''.join(f'<a href="{esc(page_link(page, href))}">{esc(label)} <span aria-hidden="true">↗</span></a>' for label, href in links)
     other_lang = 'en' if it else 'it'
-    alternate = '/' + (page.alt or ('en/index.html' if it else 'index.html'))
+    alternate = url_of(page.alt or ('en/index.html' if it else 'index.html'))
     language = 'English' if it else 'Italiano'
-    contact = '#contatti' if page.standalone_body else lp + ('contatti.html' if it else 'contact.html') + '#valuta-processo'
     skip = 'Vai al contenuto principale' if it else 'Skip to main content'
     label = 'Menu principale' if it else 'Main menu'
     home_label = 'PugliAI — torna alla home' if it else 'PugliAI — back to the homepage'
@@ -323,8 +353,8 @@ def navigation_fallback(page, main_id='main-content'):
             f'<details class="c-nav__fallback"><summary class="c-nav__toggle"><span>Menu</span><span class="c-nav__toggle-icon" aria-hidden="true"></span></summary>'
             f'<nav class="c-nav__panel" aria-label="{label}"><div class="c-nav__fallback-links">{menu_links}'
             f'<a href="{alternate}" hreflang="{other_lang}" lang="{other_lang}">{language} <span aria-hidden="true">↗</span></a>'
-            f'</div></nav></details><a class="c-nav__wordmark" href="{lp}index.html" aria-label="{home_label}"><img class="brand-logo-nav" src="/src/assets/img/brand/pugliai-logo-white-horizontal.svg" alt="" width="126" height="41"></a>'
-            f'<a class="c-nav__contact" href="{contact}">{cta}<span aria-hidden="true">↗</span></a>'
+            f'</div></nav></details><a class="c-nav__wordmark" href="{url_of("index.html" if page.lang == "it" else "en/index.html")}" aria-label="{home_label}"><img class="brand-logo-nav" src="/src/assets/img/brand/pugliai-logo-white-horizontal.svg" alt="" width="126" height="41"></a>'
+            f'<a class="c-nav__contact" href="{esc(contact)}">{cta}<span aria-hidden="true">↗</span></a>'
             '</div></header></div>')
 
 def stylesheet_markup(path, inline=False):
@@ -337,17 +367,16 @@ def stylesheet_markup(path, inline=False):
     return f'<style data-asset="{esc(path)}">{css}</style>'
 
 
-def ga_snippet(consent_only=False):
-    loader = (f'<script src="{versioned_asset("/src/assets/js/consent-analytics.js")}" defer data-analytics-id="{GA_ID}"></script>'
-              if consent_only else f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>')
+def ga_snippet():
+    loader = f'<script src="{versioned_asset("/src/assets/js/consent-analytics.js")}" defer data-analytics-id="{GA_ID}"></script>'
     return f'''<script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){{dataLayer.push(arguments);}}
       (function(){{var c=null;try{{c=JSON.parse(localStorage.getItem('cookieConsent')||'null');}}catch(e){{}}
-      var a=(c&&c.analytics)?'granted':'denied', m=(c&&c.marketing)?'granted':'denied';
-      gtag('consent','default',{{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m,wait_for_update:500}});}})();
+      var a=(c&&c.analytics===true)?'granted':'denied';
+      gtag('consent','default',{{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500}});}})();
       gtag('js', new Date());
-      gtag('config', '{GA_ID}', {{ anonymize_ip: true }});
+      gtag('config', '{GA_ID}', {{ anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false }});
     </script>
     {loader}'''
 
@@ -362,16 +391,23 @@ def head(page, optical_background=False):
         hreflang += f'\n    <link rel="alternate" hreflang="en" href="{url_of(en_path)}">'
     x_default = url_of(it_path) if it_path else page.url
     hreflang += f'\n    <link rel="alternate" hreflang="x-default" href="{x_default}">'
+    if page.canonical_url != page.url:
+        hreflang = ''
     locale = 'it_IT' if page.lang == 'it' else 'en_US'
-    og_alt = OG_IMAGE_ALT[page.lang] if page.og_image == OG_IMAGE else page.title
+    og_image = page.og_image
+    og_alt = OG_IMAGE_ALT[page.lang] if og_image == OG_IMAGE else page.title
+    slug = page.path.removesuffix('.html')
+    if slug in SOCIAL:
+        topic, title, caption, heading, *rows = SOCIAL[slug]
+        og_image = f'{SITE}/src/assets/img/social/{slug.replace("/", "-")}.png'
+        og_alt = ' · '.join([topic, title.replace('|', ' '), caption, heading, *(' '.join(row) for row in rows)])
     alt_locale = 'en_US' if page.lang == 'it' else 'it_IT'
-    preconnect = '' if page.consent_analytics else '    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>'
     robots = '\n    <meta name="robots" content="noindex, follow">' if page.noindex else ''
     ld = ''.join(f'\n    <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in page.jsonld)
     p = page.prefix
     optical_preload = ('\n    <link rel="preload" href="/src/assets/img/cinematic/hero-light-960.webp" as="image" fetchpriority="high">' if optical_background else '')
     interior_styles = '' if page.standalone_body else (f'\n    <link rel="stylesheet" href="{p}{versioned_asset("src/assets/css/cinematic-interior.css")}">'
-                                                      f'\n    <link rel="stylesheet" href="{p}src/assets/css/cinematic-navigation.css">')
+                                                      f'\n    <link rel="stylesheet" href="{p}{versioned_asset("src/assets/css/cinematic-navigation.css")}">')
     return f'''<!DOCTYPE html>
 <html lang="{page.lang}">
 <head>
@@ -384,7 +420,7 @@ def head(page, optical_background=False):
     <meta property="og:description" content="{esc(page.description)}">
     <meta property="og:type" content="{page.og_type}">
     <meta property="og:url" content="{page.url}">
-    <meta property="og:image" content="{page.og_image}">
+    <meta property="og:image" content="{og_image}">
     <meta property="og:image:width" content="{OG_IMAGE_SIZE[0]}">
     <meta property="og:image:height" content="{OG_IMAGE_SIZE[1]}">
     <meta property="og:image:alt" content="{esc(og_alt)}">
@@ -394,21 +430,23 @@ def head(page, optical_background=False):
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(page.title)}">
     <meta name="twitter:description" content="{esc(page.description)}">
-    <meta name="twitter:image" content="{page.og_image}">
+    <meta name="twitter:image" content="{og_image}">
     <meta name="twitter:image:alt" content="{esc(og_alt)}">
     <meta name="twitter:site" content="@PugliAI">
     <meta name="theme-color" content="{page.theme_color}">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="/src/assets/img/brand/pugliai-symbol.svg" type="image/svg+xml">
-{preconnect}
     <link rel="preload" href="{p}src/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>{page.early_head}
-    {stylesheet_markup('/' + page.stylesheet.lstrip('/') if page.inline_styles else p + page.stylesheet, page.inline_styles)}{interior_styles}{optical_preload}
-    {ga_snippet(page.consent_analytics)}{ld}{page.extra_head}
+    {stylesheet_markup('/' + page.stylesheet.lstrip('/') if page.inline_styles else p + versioned_asset(page.stylesheet), page.inline_styles)}{interior_styles}{optical_preload}
+    {ga_snippet()}{ld}{page.extra_head}
     {stylesheet_markup(versioned_asset('/src/assets/css/brand.css'), page.inline_styles)}
 </head>'''
 
 
 def shell(page, body_html):
+    # Use canonical home links in breadcrumbs, article bodies and landing pages.
+    home = '/en/' if page.lang == 'en' else '/'
+    body_html = body_html.replace('href="index.html"', f'href="{home}"').replace('href="../index.html"', 'href="/"')
     body_html = responsive_images(body_html)
     if not page.standalone_body:
         body_html = optical_header(body_html, 'has-sticky-cta' in page.body_class)
@@ -417,8 +455,8 @@ def shell(page, body_html):
     scripts = ''
     if not page.own_header:
         scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/navigation.js")}" defer></script>'
-    scripts += f'\n    <script src="{p}src/assets/js/consent.js" defer></script>'
-    scripts += f'\n    <script src="{p}src/assets/js/lead-attribution.js" defer></script>'
+    scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/consent.js")}" defer></script>'
+    scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/lead-attribution.js")}" defer></script>'
     if page.form_source == 'contatti':
         scripts += f'\n    <script src="{p}{versioned_asset("src/assets/js/process-intake.js")}" defer></script>'
     if page.form_source:

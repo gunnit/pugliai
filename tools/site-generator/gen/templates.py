@@ -4,9 +4,9 @@ from .site import Page, ld_webpage, ld_faq, ld_breadcrumb, url_of, SITE
 
 CTA_DEFAULT = {
     'it': dict(h2='Parliamo della tua impresa.', lead='45 minuti con un consulente PugliAI: analisi dei processi, opportunità prioritarie e un report scritto con la stima del ROI. Gratuita e senza impegno.',
-               btn='Prenota la sessione strategica', href='sessione-strategica.html', ghost='Scrivi a sales@pugliai.com'),
+               btn='Richiedi la sessione strategica', href='sessione-strategica.html', ghost='Scrivi a sales@pugliai.com'),
     'en': dict(h2='Let’s talk about your business.', lead='45 minutes with a PugliAI consultant: process review, priority opportunities and a written report with an ROI estimate. Free and without obligation.',
-               btn='Book the strategy session', href='strategy-session.html', ghost='Email sales@pugliai.com'),
+               btn='Request a strategy session', href='strategy-session.html', ghost='Email sales@pugliai.com'),
 }
 FAQ_TITLE = {'it': 'Domande frequenti', 'en': 'Frequently asked questions'}
 HOME_LABEL = {'it': 'Home', 'en': 'Home'}
@@ -38,7 +38,7 @@ def render_sections(page, sections):
             out += section(section_head(eb, h2, lead) + grid(cards, 3) + note_html, id_=s[7] if len(s) > 7 else '')
         elif kind == 'table':
             _, eb, h2, lead, head, rows = s[:6]
-            out += section(section_head(eb, h2, lead) + table(head, rows), container='container--narrow', id_=(s[6] if len(s) > 6 else ''))
+            out += section(section_head(eb, h2, lead) + table(head, rows, label=h2), container='container--narrow', id_=(s[6] if len(s) > 6 else ''))
         elif kind == 'specs':
             _, eb, h2, lead, groups = s
             cards = [card(f'<h3 class="h5" style="margin-bottom:16px;">{esc(t)}</h3>{checks(items, "checks--sm")}') for t, items in groups]

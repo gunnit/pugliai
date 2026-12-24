@@ -6,7 +6,7 @@
   function granted() {
     try {
       const choice = window.PugliAIConsent?.read() ?? JSON.parse(localStorage.getItem('cookieConsent') || 'null');
-      return Boolean(choice?.analytics || choice?.marketing);
+      return choice?.analytics === true;
     } catch { return false; }
   }
   function load() {

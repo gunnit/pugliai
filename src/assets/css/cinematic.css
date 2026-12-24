@@ -152,3 +152,18 @@ html:not([data-motion="active"]) :is(.hero-media,.hero-content,.hero-content-dep
   .demo-bottom p{flex:1 0 115px;font-size:12px}
   .demo-next{font-size:12px;margin-left:auto}
 }
+
+.workflow-demo .demo-contact {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  min-height: 48px; margin-top: 18px; padding-block: 14px 0;
+  border-top: 1px solid #bdbdbd; white-space: normal; font-size: 15px; line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .solution-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .solution-tabs .solution-tab { min-width: 0; min-height: 52px; font-size: clamp(14px, 4vw, 17px); padding: 13px 10px; gap: 5px; }
+  .solution-tab:nth-child(even) { border-right: 0; }
+  .solution-tab:nth-child(-n+2) { border-bottom: 1px solid #c5c5c5; }
+  .solution-tabs .tab-number { display: none; }
+  .solution-tabs .tab-arrow { font-size: 15px; }
+  .solution-tab[aria-selected=true] { background: #e4e4e4; }
+}

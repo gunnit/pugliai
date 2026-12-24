@@ -94,7 +94,7 @@ export function setupScene() {
     clear();
     const active = allowed();
     root.dataset.motion = active ? 'active' : preference.matches ? 'reduced' : 'paused';
-    toggle.hidden = false;
+    toggle.hidden = preference.matches;
     toggle.disabled = preference.matches;
     toggle.setAttribute('aria-pressed', String(!active));
     toggle.querySelector('.motion-toggle-label').textContent = preference.matches ? labels.reduced : active ? labels.pause : labels.play;

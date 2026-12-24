@@ -140,7 +140,7 @@ def cookie_table(lang):
                 ['_ga', 'Google Analytics 4', 'Distinguishes visitors in aggregated form', '2 years', 'Analytics (with consent)'],
                 ['_ga_*', 'Google Analytics 4', 'Keeps the measurement session state', '2 years', 'Analytics (with consent)'],
                 ['Chat widget storage', 'Chat provider', 'Keeps the conversation while you use the assistant', 'Session', 'Functional (only if you use the chat)']]
-    return table(head, rows, brand_col=None)
+    return table(head, rows, brand_col=None, label='Cookie e archiviazione' if lang == 'it' else 'Cookies and storage')
 
 
 def cookie(lang):

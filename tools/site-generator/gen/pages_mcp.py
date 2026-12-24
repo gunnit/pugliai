@@ -1,7 +1,8 @@
 """MCP services and introductory guide, including their English mirrors."""
-from .html import esc, faq, section, section_head
+from .html import btn, esc, faq, link, section, section_head
 from .site import ld_service, modified_date_text, versioned_asset
 from .templates import detail_page
+from .offer_links import enquiry_url
 
 
 ROUTES = {
@@ -9,7 +10,7 @@ ROUTES = {
     'development': ('sviluppo-mcp.html', 'en/mcp-development.html'),
     'plugins': ('plugin-ai.html', 'en/ai-plugins.html'),
 }
-CONTACT = {'it': 'contatti.html?interesse=mcp#richiesta', 'en': 'contact.html?interesse=mcp#richiesta'}
+CONTACT = {lang: enquiry_url(lang, 'mcp', request='assessment') for lang in ('it', 'en')}
 
 
 def render(lang, kind, label, spec, service=None):
@@ -60,7 +61,14 @@ def order_example(lang):
             ('“Has order 482 shipped?”', '<p><strong>“It’s still in the warehouse. Pickup is scheduled for 4 pm today.”</strong></p><p>The MCP server checks permissions and requests the status and pickup time from the order system. The assistant uses those two fields to answer. You can check the order record before contacting the customer.</p>'),
             ('“How much did it cost us to make?”', '<p><strong>“I don’t have access to production costs.”</strong></p><p>Here the order system restricts costs to management. The connection excludes that field even when the sales rep explicitly requests it.</p>'),
             ('“Move pickup to tomorrow.”', '<p><strong>“I can check shipping details. Contact logistics to reschedule.”</strong></p><p>This connection only allows lookups. Updating a date would require a separate operation and a decision about who can approve it.</p>')]
-    return ('html', section(section_head(*heading) + faq(items), container='container--narrow',
+    paths = ([('Crea un collegamento', 'sviluppo-mcp.html'),
+              ('Confronta i connettori', 'plugin-ai.html#scelta'),
+              ('Gestisci un server esistente', 'hosting-mcp.html#prezzi')] if lang == 'it' else
+             [('Build a connection', 'mcp-development.html'),
+              ('Compare connectors', 'ai-plugins.html#options'),
+              ('Manage an existing server', 'mcp-hosting.html#pricing')])
+    actions = '<div class="cluster mt-6">' + ''.join(link(*path) for path in paths) + '</div>'
+    return ('html', section(section_head(*heading) + faq(items) + actions, container='container--narrow',
                             id_='esempio' if lang == 'it' else 'example'))
 
 
@@ -149,6 +157,8 @@ def stock_example(lang):
         watch = 'Guarda la simulazione in 20 secondi'
         transcript = 'Nel video senza audio, su 80 pezzi ne restano 35 disponibili. Per un ordine da 50 ne mancano 15, per uno da 30 bastano. Il prezzo di acquisto resta nascosto e il magazzino non cambia.'
         next_step = 'Ora passa all’ordine 482.'
+        prompt = 'Quale gestionale usi? Indica il nome, la versione se la conosci e una domanda sulle scorte. Bastano dati inventati.'
+        action = 'Verifica il mio gestionale'
         guide, link_text = 'cos-e-mcp.html#esempio', 'Prova cosa può chiedere l’ufficio vendite'
     else:
         heading = ('Warehouse example', '“Can I promise the customer 50 units?”',
@@ -169,6 +179,8 @@ def stock_example(lang):
         watch = 'Watch the 20-second simulation'
         transcript = 'In this silent video, 35 of 80 units are available. An order for 50 falls 15 short. There is enough for 30. The purchase price stays hidden and stock levels do not change.'
         next_step = 'Now try order 482.'
+        prompt = 'Which system do you use? Tell us the software name, version if known and a stock question. Fictional data is enough.'
+        action = 'Check my software'
         guide, link_text = 'what-is-mcp.html#example', 'See what the sales team can ask'
 
     facts = ''.join(f'<div><dt>{esc(field)}</dt><dd data-stock-{key}>{n}</dd></div>'
@@ -198,6 +210,10 @@ def stock_example(lang):
               <div class="stock-demo__answers" aria-live="polite" aria-atomic="true">{answers}</div>
             </div>
           </div>
+        </div>
+        <div class="cluster mt-6">
+          <p class="body-sm">{esc(prompt)}</p>
+          {btn(action, CONTACT[lang])}
         </div>
         <details class="stock-video">
           <summary>{watch}</summary>
@@ -312,7 +328,7 @@ def plugins(lang):
                   ('Dove entra MCP', 'MCP è uno standard che l’app o il connettore può usare per comunicare con il software aziendale. Il server MCP è il programma che riceve le richieste.')],
                  'Consulta le guide ufficiali di <a href="https://help.openai.com/it-it/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> e <a href="https://support.claude.com/it/articles/11175166-iniziare-con-i-connettori-personalizzati-utilizzando-mcp-remoto">Claude</a> per piani e autorizzazioni.'),
                 ('table', 'Come scegliere', 'App pronta o connettore su misura?',
-                 'Prima di investire nello sviluppo, prova una richiesta tipica con dati di esempio.',
+                 'Annota la versione del software, il piano e il ruolo di chi fa la prova. Usa dati inventati e confronta la risposta con il risultato atteso nel gestionale.',
                  ['Cosa vuoi fare', 'Cosa verificare'], [
                      ('Cercare un listino in una cartella condivisa', 'Prova l’app dell’archivio. Controlla che trovi la versione aggiornata e rispetti i permessi di ogni collega.'),
                      ('Elencare i preventivi in scadenza del tuo reparto', 'Verifica se il connettore del CRM può leggere la data di scadenza e limitare i risultati al tuo reparto.'),
@@ -345,7 +361,7 @@ def plugins(lang):
               ('Where MCP fits', 'MCP is a standard that an app or connector can use to communicate with company software. The MCP server is the program that receives requests.')],
              'See the official <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> and <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Claude</a> guides for plans and permissions.'),
             ('table', 'Choosing a connection', 'An existing app or a custom connector?',
-             'Try a typical request with sample data before investing in development.',
+             'Note the software version, plan and user role. Use fictional data and compare the answer with the expected result in the source system.',
              ['Your task', 'What to check'], [
                  ('Find a price list in a shared folder', 'Try the document storage app. Check that it finds the latest version and respects each colleague’s permissions.'),
                  ('List quotes about to expire for your department', 'See if the CRM connector can read expiry dates and limit results to your department.'),

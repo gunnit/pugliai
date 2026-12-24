@@ -189,6 +189,22 @@ def build_one(filename):
     for d in lds:
         _fix_images(d)
     article = _first(lds, 'Article') or {}
+    body = _body(src)
+    heading = re.search(r'<h1\b[^>]*>(.*?)</h1>', body, re.S)
+    if article and heading and filename not in SUPERSEDED:
+        title = html.unescape(re.sub(r'<[^>]*>', '', heading.group(1)))
+        article['headline'] = ' '.join(title.split())
+    # Some guides open with a summary only. Keep the optional facts selector
+    # in sync with the rendered article, including after a subsequent rebuild.
+    if 'speakable' in article:
+        classes = {token for value in re.findall(r'\bclass="([^"]+)"', body)
+                   for token in value.split()}
+        selectors = ['.' + name for name in ('answer-block__lead', 'answer-block__facts')
+                     if name in classes]
+        if selectors:
+            article['speakable']['cssSelector'] = selectors
+        else:
+            del article['speakable']
 
     published = _meta(metas, 'property', 'article:published_time') or article.get('datePublished', '')
     modified = (_meta(metas, 'property', 'article:modified_time') or article.get('dateModified') or published)
@@ -214,7 +230,7 @@ def build_one(filename):
         extra_head=extra_head,
         canonical=(SITE + '/guida-ai/' + SUPERSEDED[filename]) if filename in SUPERSEDED else None,
     )
-    return page, _body(src)
+    return page, body
 
 
 def build_all():

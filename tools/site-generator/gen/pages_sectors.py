@@ -1,7 +1,8 @@
 """Sectors hub + sector pages (IT/EN)."""
 from .html import *
-from .site import ld_service, UPDATED_IT, UPDATED_EN, url_of
+from .site import ld_service, modified_date_text, url_of
 from .templates import detail_page
+from .offer_links import enquiry_url
 
 IMG_WORK = 'src/assets/img/2026/officina.jpg'
 IMG_DESK = 'src/assets/img/2026/scrivania.jpg'
@@ -21,20 +22,20 @@ def settori(lang):
             title='Settori: AI per manifatturiero, moda, finanza | PugliAI',
             description='Soluzioni di intelligenza artificiale per le PMI italiane: manifatturiero, moda e lusso, servizi finanziari, sanità, turismo, agroalimentare e retail.',
             eyebrow='Settori', h1='Ogni settore ha i suoi processi. L’AI si adatta a loro.',
-            lead='Partiamo dai processi che contano nel tuo comparto, non da una tecnologia da piazzare. Tre settori in cui abbiamo la maggiore esperienza, e soluzioni trasversali per tutti gli altri.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Vedi i casi studio', 'casi-studio.html'),
+            lead='Scopri come verificare un allarme in fabbrica, cercare una scheda di collezione o controllare una pratica finanziaria. Per altri settori, parti dal processo da migliorare.',
+            cta=('Descrivi il tuo processo', 'contatti.html#valuta-processo'), ghost=('Scenari per settore', 'casi-studio.html'),
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Manifatturiero · esempio', ['Manutenzione predittiva su 12 macchine', 'Controllo qualità con visione artificiale', 'Dati dal MES, elaborati in azienda']),
             sections=[
                 ('answer', '<strong>PugliAI lavora con PMI di tutti i settori</strong>, con esperienza diretta in manifatturiero, moda e lusso e servizi finanziari. Le soluzioni trasversali (automazione dei processi, previsioni, assistenti conversazionali, ricerca sui documenti) si adattano a sanità, turismo, agroalimentare, retail e studi professionali.',
                  [('Settori principali', 'Manifatturiero, moda e lusso, servizi finanziari.'),
                   ('Altri settori serviti', 'Sanità privata, turismo e ospitalità, agroalimentare, retail ed e-commerce, logistica, studi professionali.'),
                   ('Metodo', 'Sessione strategica gratuita, progetto pilota su un singolo processo, poi estensione. KPI concordati per iscritto.'),
-                  ('Garanzia', 'ROI del 150% entro 12 mesi, misurato sui KPI concordati: se non lo raggiungiamo, continuiamo senza costi aggiuntivi.')],
-                 f'A cura del team PugliAI · Ultimo aggiornamento: {UPDATED_IT}'),
+                  ('Garanzia', 'Se il ROI del 150% non viene raggiunto in 12 mesi, continuiamo a lavorare senza costi aggiuntivi secondo le condizioni del contratto sottoscritto.')],
+                 f'A cura del team PugliAI · Aggiornato il {modified_date_text("settori.html", lang)}'),
                 ('features', 'Settori principali', 'Dove abbiamo la maggiore esperienza.', None, [
-                    ('factory', 'Manifatturiero', 'Manutenzione predittiva, controllo qualità con visione artificiale, ottimizzazione di scorte e filiera, integrazione con MES ed ERP.', 'manifatturiero.html', 'Scopri'),
-                    ('scissors', 'Moda e lusso', 'Previsione delle tendenze, personalizzazione dell’esperienza cliente, gestione delle scorte e tracciabilità della filiera.', 'moda-lusso.html', 'Scopri'),
-                    ('bank', 'Servizi finanziari', 'Rilevamento delle frodi, analisi del rischio, conformità (KYC, antiriciclaggio) e consulenza assistita dall’AI.', 'servizi-finanziari.html', 'Scopri')], 3),
+                    ('factory', 'Manifatturiero', 'Manutenzione predittiva, controllo qualità con visione artificiale, ottimizzazione di scorte e filiera, integrazione con MES ed ERP.', 'manifatturiero.html', 'Segui un allarme in fabbrica'),
+                    ('scissors', 'Moda e lusso', 'Previsione delle tendenze, personalizzazione dell’esperienza cliente, gestione delle scorte e tracciabilità della filiera.', 'moda-lusso.html', 'Cerca una scheda di collezione'),
+                    ('bank', 'Servizi finanziari', 'Rilevamento delle frodi, analisi del rischio, conformità (KYC, antiriciclaggio) e consulenza assistita dall’AI.', 'servizi-finanziari.html', 'Verifica una pratica')], 3),
                 ('features_white', 'Soluzioni trasversali', 'Funzionano in ogni comparto.', 'Configurate sui processi e sui sistemi specifici di ogni azienda.', [
                     ('bolt', 'Automazione dei processi', 'Preventivi, ordini, fatture e pratiche ripetitive gestiti da agenti AI collegati ai tuoi sistemi.'),
                     ('trend', 'Previsioni', 'Domanda, scorte, manutenzione e rischio: modelli che anticipano i problemi.'),
@@ -62,20 +63,20 @@ def settori(lang):
             title='Sectors: AI for manufacturing, fashion, finance | PugliAI',
             description='Artificial-intelligence solutions for Italian SMEs: manufacturing, fashion and luxury, financial services, healthcare, tourism, agrifood and retail.',
             eyebrow='Sectors', h1='Every sector has its own processes. AI adapts to them.',
-            lead='We start from the processes that matter in your industry, not from a technology to place. Three sectors where we have the deepest experience, and cross-sector solutions for all the others.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('See the case studies', 'case-studies.html'),
+            lead='Explore how a factory checks a machine alert, a fashion team searches an archive or a finance team reviews a file. For other sectors, start with the process you want to improve.',
+            cta=('Describe your process', 'contact.html#valuta-processo'), ghost=('Sector examples', 'case-studies.html'),
             image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Manufacturing · sample', ['Predictive maintenance on 12 machines', 'Quality control with computer vision', 'MES data, processed on site']),
             sections=[
                 ('answer', '<strong>PugliAI works with SMEs across all sectors</strong>, with direct experience in manufacturing, fashion and luxury and financial services. Cross-sector solutions (process automation, forecasting, conversational assistants, document search) adapt to healthcare, tourism, agrifood, retail and professional firms.',
                  [('Main sectors', 'Manufacturing, fashion and luxury, financial services.'),
                   ('Other sectors served', 'Private healthcare, tourism and hospitality, agrifood, retail and e-commerce, logistics, professional firms.'),
                   ('Method', 'Free strategy session, pilot on a single process, then roll-out. KPIs agreed in writing.'),
-                  ('Guarantee', '150% ROI within 12 months, measured on agreed KPIs: if we miss it, we keep working at no extra cost.')],
-                 f'By the PugliAI team · Last updated: {UPDATED_EN}'),
+                  ('Guarantee', 'If 150% ROI is not reached within 12 months, we keep working at no extra cost under the terms of the signed agreement.')],
+                 f'By the PugliAI team · Updated on {modified_date_text("en/sectors.html", lang)}'),
                 ('features', 'Main sectors', 'Where we have the deepest experience.', None, [
-                    ('factory', 'Manufacturing', 'Predictive maintenance, quality control with computer vision, stock and supply-chain optimisation, MES and ERP integration.', 'manufacturing.html', 'Learn more'),
-                    ('scissors', 'Fashion and luxury', 'Trend forecasting, personalised customer experience, stock management and supply-chain traceability.', 'fashion-luxury.html', 'Learn more'),
-                    ('bank', 'Financial services', 'Fraud detection, risk analysis, compliance (KYC, anti-money laundering) and AI-assisted advice.', 'financial-services.html', 'Learn more')], 3),
+                    ('factory', 'Manufacturing', 'Predictive maintenance, quality control with computer vision, stock and supply-chain optimisation, MES and ERP integration.', 'manufacturing.html', 'Follow a machine alert'),
+                    ('scissors', 'Fashion and luxury', 'Trend forecasting, personalised customer experience, stock management and supply-chain traceability.', 'fashion-luxury.html', 'Find a collection record'),
+                    ('bank', 'Financial services', 'Fraud detection, risk analysis, compliance (KYC, anti-money laundering) and AI-assisted advice.', 'financial-services.html', 'Review a file')], 3),
                 ('features_white', 'Cross-sector solutions', 'They work in every industry.', 'Configured on each company’s specific processes and systems.', [
                     ('bolt', 'Process automation', 'Quotes, orders, invoices and repetitive files handled by AI agents connected to your systems.'),
                     ('trend', 'Forecasting', 'Demand, stock, maintenance and risk: models that anticipate problems.'),
@@ -84,12 +85,12 @@ def settori(lang):
                     ('search', 'Anomalies and fraud', 'Real-time flagging of anomalous transactions and behaviour.'),
                     ('truck', 'Supply chain and logistics', 'Optimisation of stock, routes and suppliers.')], 3),
                 ('features', 'Other sectors', 'Experience applied also in:', None, [
-                    ('heart', 'Private healthcare', 'Bookings, request triage and documentation.', 'case-studies.html', 'See the scenarios'),
-                    ('plane', 'Tourism and hospitality', 'Bookings, guest replies and review management.', 'case-studies.html', 'See the scenarios'),
-                    ('leaf', 'Agrifood', 'Quality, traceability and demand forecasting.', 'case-studies.html', 'See the scenarios'),
-                    ('bag', 'Retail and e-commerce', 'Recommendations, stock and customer service.', 'case-studies.html', 'See the scenarios'),
-                    ('building', 'Professional firms', 'Research on files, drafts and deadlines.', 'case-studies.html', 'See the scenarios'),
-                    ('users', 'Human resources', 'Recruiting, onboarding and training.', 'case-studies.html', 'See the scenarios')], 3),
+                    ('heart', 'Private healthcare', 'Bookings, request triage and documentation.', 'case-studies.html', 'Sector examples'),
+                    ('plane', 'Tourism and hospitality', 'Bookings, guest replies and review management.', 'case-studies.html', 'Sector examples'),
+                    ('leaf', 'Agrifood', 'Quality, traceability and demand forecasting.', 'case-studies.html', 'Sector examples'),
+                    ('bag', 'Retail and e-commerce', 'Recommendations, stock and customer service.', 'case-studies.html', 'Sector examples'),
+                    ('building', 'Professional firms', 'Research on files, drafts and deadlines.', 'case-studies.html', 'Sector examples'),
+                    ('users', 'Human resources', 'Recruiting, onboarding and training.', 'case-studies.html', 'Sector examples')], 3),
                 ('faq', [
                     ('Which sectors benefit most from artificial intelligence?', 'Those with repetitive processes and plenty of data: manufacturing (predictive maintenance, quality control), financial services (fraud, risk), fashion and retail (forecasting, personalisation), healthcare (bookings, documentation) and logistics (routes, stock).'),
                     ('Can AI work in my sector too?', 'Yes: cross-sector solutions are configured on each company’s processes. We always start with a free strategy session to identify the use cases with the highest impact for your business.'),
@@ -108,10 +109,15 @@ def manifatturiero(lang):
             description='Soluzioni AI per le PMI manifatturiere: manutenzione predittiva, controllo qualità con visione artificiale, scorte e filiera, integrazione con MES ed ERP.',
             eyebrow='Settori · Manifatturiero', h1='Intelligenza artificiale per la fabbrica, con elaborazione on-premise.',
             lead='Manutenzione predittiva, controllo qualità con visione artificiale e ottimizzazione della filiera, integrati con MES, SCADA ed ERP ed elaborati on-premise.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Calcola il ROI', 'roi-calculator.html'),
-            image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Linea 2 · esempio', ['Vibrazioni anomale sul mandrino 4', 'Intervento suggerito: venerdì', 'Fermo evitato: 6 ore stimate']),
+            cta=('Valuta un pilota su una linea', enquiry_url(lang, 'poc', request='assessment')), ghost=('Calcola il ROI', 'roi-calculator.html'),
+            image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Linea 2 · esempio', ['Vibrazioni anomale sul mandrino 4', 'Storico manutenzione da verificare', 'Decisione al responsabile di linea']),
             breadcrumb=[('Home', 'index.html'), ('Settori', 'settori.html'), ('Manifatturiero', '')], crumb_urls=['index.html', 'settori.html', 'manifatturiero.html'],
             sections=[
+                ('answer', '<strong>Esempio con dati inventati.</strong> Sulla linea 2 aumenta la vibrazione del mandrino 4. Come si verifica la segnalazione?',
+                 [('Segnale', 'Confronta le letture del sensore con i cicli precedenti alla stessa velocità e con lo storico degli interventi.'),
+                  ('Verifica', 'Il responsabile di linea esamina il contesto e registra se il controllo ha confermato l’anomalia.'),
+                  ('Criterio del pilota', 'Concorda una soglia per i falsi allarmi sul totale delle segnalazioni verificate. Conta anche le anomalie sfuggite al sistema.')],
+                 link('Come si organizza un progetto pilota', 'poc-framework.html')),
                 ('features', 'Soluzioni', 'Tre applicazioni con impatto misurabile.', None, [
                     ('cog', 'Manutenzione predittiva', 'Analizza i dati dei sensori per anticipare i guasti, ridurre i fermi non pianificati e ottimizzare i cicli di manutenzione.'),
                     ('eye', 'Controllo qualità con visione artificiale', 'Supporta l’ispezione dei difetti in linea. Precisione, falsi allarmi e difetti non rilevati vanno misurati su campioni rappresentativi e nelle condizioni dell’impianto.'),
@@ -145,10 +151,15 @@ def manifatturiero(lang):
             description='AI for manufacturing SMEs: predictive maintenance, quality control with computer vision, stock and supply-chain optimisation, MES and ERP integration.',
             eyebrow='Sectors · Manufacturing', h1='Artificial intelligence for the factory, with on-premise processing.',
             lead='Predictive maintenance, quality control with computer vision and supply-chain optimisation, integrated with MES, SCADA and ERP and processed on-premise.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('Calculate the ROI', 'roi-calculator.html'),
-            image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Line 2 · sample', ['Abnormal vibration on spindle 4', 'Suggested intervention: Friday', 'Downtime avoided: 6 hours estimated']),
+            cta=('Discuss a pilot on one line', enquiry_url(lang, 'poc', request='assessment')), ghost=('Calculate the ROI', 'roi-calculator.html'),
+            image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Line 2 · sample', ['Abnormal vibration on spindle 4', 'Check the maintenance history', 'Line supervisor decides what to do']),
             breadcrumb=[('Home', 'index.html'), ('Sectors', 'sectors.html'), ('Manufacturing', '')], crumb_urls=['en/index.html', 'en/sectors.html', 'en/manufacturing.html'],
             sections=[
+                ('answer', '<strong>Fictional example.</strong> Vibration rises on spindle 4 of line 2. How does the team check the alert?',
+                 [('Signal', 'Compare sensor readings with previous cycles at the same speed and with maintenance records.'),
+                  ('Review', 'The line supervisor checks the context and records whether inspection confirmed the anomaly.'),
+                  ('Pilot criterion', 'Agree a threshold for false alarms as a share of reviewed alerts. Also count the faults the system missed.')],
+                 link('How to plan a pilot', 'poc-framework.html')),
                 ('features', 'Solutions', 'Three applications with measurable impact.', None, [
                     ('cog', 'Predictive maintenance', 'Analyses sensor data to anticipate failures, reduce unplanned downtime and optimise maintenance cycles.'),
                     ('eye', 'Quality control with computer vision', 'Supports in-line defect inspection. Measure precision, false alarms and missed defects using representative samples under actual plant conditions.'),
@@ -164,7 +175,7 @@ def manifatturiero(lang):
                     ('chart', 'Measurable goals', 'Every project is driven by agreed KPIs: costs, productivity, quality.'),
                     ('shield', 'Robust solutions', 'Designed to run around the clock in demanding industrial settings, with data staying in the factory.')], 4),
                 ('links', 'Further reading', 'Reading for manufacturers.', [
-                    ('Case studies', 'Six representative AI scenarios by sector.', 'case-studies.html'),
+                    ('Sector examples', 'Six representative AI scenarios by sector.', 'case-studies.html'),
                     ('AI infrastructure', 'On-premise, private-cloud and hybrid architectures.', 'ai-infrastructure.html'),
                     ('ROI calculator', 'Estimate the potential return of AI for your company.', 'roi-calculator.html')]),
                 ('faq', [
@@ -186,10 +197,15 @@ def moda(lang):
             description='Soluzioni AI per i marchi di moda e lusso: previsione delle tendenze, esperienza cliente personalizzata, gestione delle scorte e tracciabilità della filiera.',
             eyebrow='Settori · Moda e lusso', h1='L’AI su misura per il tuo marchio, con la riservatezza che il lusso richiede.',
             lead='Previsione delle tendenze, esperienza cliente personalizzata e una filiera più efficiente e tracciabile. Integrata con PLM, ERP e sistemi di negozio.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Calcola il ROI', 'roi-calculator.html'),
-            image=(IMG_MEET, 'Due persone a colloquio di lavoro a un tavolo davanti a una finestra'), glass=('Collezione AI 2027 · esempio', ['Domanda prevista per 240 referenze', 'Riassortimento suggerito: 18 negozi', 'Scorte in eccesso ridotte']),
+            cta=('Richiedi una demo sull’archivio', enquiry_url(lang, 'knowledgeai', request='demo')), ghost=('Calcola il ROI', 'roi-calculator.html'),
+            image=(IMG_MEET, 'Due persone a colloquio di lavoro a un tavolo davanti a una finestra'), glass=('Collezione AI 2027 · esempio', ['Domanda prevista per 240 referenze', 'Riassortimento suggerito: 18 negozi', 'Verifica del responsabile acquisti']),
             breadcrumb=[('Home', 'index.html'), ('Settori', 'settori.html'), ('Moda e lusso', '')], crumb_urls=['index.html', 'settori.html', 'moda-lusso.html'],
             sections=[
+                ('answer', '<strong>Archivio di esempio con dati inventati.</strong> Quale fodera usa la giacca M14 della prossima collezione?',
+                 [('Scheda M14', 'La versione 3 indica una fodera in viscosa. Solo l’ufficio stile può consultarla prima del lancio.'),
+                  ('Ufficio stile', 'La risposta indica il materiale e rimanda alla versione 3 della scheda tecnica.'),
+                  ('Punto vendita', 'La scheda riservata resta esclusa dalla ricerca. Se manca una fonte accessibile, l’assistente si ferma e invita a chiedere all’ufficio stile.')],
+                 link('Come KnowledgeAI usa le fonti e i permessi', 'knowledgeai-enterprise.html')),
                 ('features', 'Applicazioni', 'Dal disegno alla vendita.', None, [
                     ('trend', 'Previsione delle tendenze', 'Analisi di social, sfilate e vendite storiche per anticipare le tendenze e assistere i designer nelle collezioni.'),
                     ('star', 'Esperienza cliente personalizzata', 'Raccomandazioni su misura, assistenza alla vendita e servizio clienti di livello, in negozio e online.'),
@@ -222,10 +238,15 @@ def moda(lang):
             description='AI for fashion and luxury brands: trend forecasting, personalised customer experience, stock management and supply-chain traceability, in confidence.',
             eyebrow='Sectors · Fashion and luxury', h1='AI tailored to your brand, with the confidentiality luxury demands.',
             lead='Trend forecasting, personalised customer experience and a more efficient, traceable supply chain. Integrated with PLM, ERP and store systems.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('Calculate the ROI', 'roi-calculator.html'),
-            image=(IMG_MEET, 'Two people in a business conversation at a table by a window'), glass=('AI collection 2027 · sample', ['Demand forecast for 240 references', 'Restock suggested: 18 stores', 'Excess stock reduced']),
+            cta=('Request an archive demo', enquiry_url(lang, 'knowledgeai', request='demo')), ghost=('Calculate the ROI', 'roi-calculator.html'),
+            image=(IMG_MEET, 'Two people in a business conversation at a table by a window'), glass=('AI collection 2027 · sample', ['Demand forecast for 240 references', 'Restock suggested: 18 stores', 'Buyer review required']),
             breadcrumb=[('Home', 'index.html'), ('Sectors', 'sectors.html'), ('Fashion and luxury', '')], crumb_urls=['en/index.html', 'en/sectors.html', 'en/fashion-luxury.html'],
             sections=[
+                ('answer', '<strong>Fictional archive example.</strong> What lining does jacket M14 use in the upcoming collection?',
+                 [('Record M14', 'Version 3 lists a viscose lining. Only the design team can read this record before launch.'),
+                  ('Design team', 'The answer names the material and links to version 3 of the technical sheet.'),
+                  ('Store team', 'Search excludes the restricted record. If there is no accessible source, the assistant stops and refers the question to the design team.')],
+                 link('How KnowledgeAI uses sources and permissions', 'knowledgeai-enterprise.html')),
                 ('features', 'Applications', 'From design to sale.', None, [
                     ('trend', 'Trend forecasting', 'Analysis of social media, runways and sales history to anticipate trends and assist designers with collections.'),
                     ('star', 'Personalised customer experience', 'Tailored recommendations, sales assistance and high-level customer service, in store and online.'),
@@ -241,7 +262,7 @@ def moda(lang):
                     ('lock', 'Confidentiality', 'Data, collections and creative strategies handled with maximum confidentiality, on-premise if needed.'),
                     ('users', 'Skills transfer', 'We work with your team and leave the know-how in the company.')], 4),
                 ('links', 'Further reading', 'Reading for the sector.', [
-                    ('Case studies', 'Six representative AI scenarios by sector.', 'case-studies.html'),
+                    ('Sector examples', 'Six representative AI scenarios by sector.', 'case-studies.html'),
                     ('AI agents', 'Assistants and agents for customer service and operations.', 'ai-agents.html'),
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html')]),
                 ('faq', [
@@ -262,10 +283,15 @@ def finanza(lang):
             description='Soluzioni AI per banche, assicurazioni e fintech: rilevamento delle frodi, analisi del rischio, conformità (KYC, antiriciclaggio) e consulenza assistita.',
             eyebrow='Settori · Servizi finanziari', h1='AI per la finanza: analisi e controlli a supporto delle decisioni.',
             lead='Rilevamento delle frodi, analisi del rischio, conformità e consulenza assistita. Modelli spiegabili, integrati con i sistemi principali in sicurezza.',
-            cta=('Prenota la sessione strategica', 'sessione-strategica.html'), ghost=('Calcola il ROI', 'roi-calculator.html'),
+            cta=('Verifica i controlli di accesso', enquiry_url(lang, 'technical', request='assessment')), ghost=('Calcola il ROI', 'roi-calculator.html'),
             image=(IMG_DESK, 'Scrivania con computer portatile e quaderno di appunti'), glass=('Controllo transazioni · esempio', ['3 operazioni segnalate su 12.400', 'Motivazione disponibile per ogni segnalazione', 'Elaborazione in azienda']),
             breadcrumb=[('Home', 'index.html'), ('Settori', 'settori.html'), ('Servizi finanziari', '')], crumb_urls=['index.html', 'settori.html', 'servizi-finanziari.html'],
             sections=[
+                ('answer', '<strong>Pratica F17, esempio con dati inventati.</strong> Un allegato riporta una data diversa da quella indicata nel modulo.',
+                 [('Accesso', 'Il sistema confronta solo i campi autorizzati. Un collega non assegnato alla pratica non può aprire l’allegato.'),
+                  ('Decisione', 'L’assistente segnala le due date. Il responsabile verifica i documenti e decide se chiedere una correzione.'),
+                  ('Registro', 'Si annotano il riferimento della pratica, il responsabile della verifica e la motivazione della decisione. L’assistente non approva né respinge la pratica.')],
+                 link('Esamina il percorso dei dati', 'architettura-tecnica.html')),
                 ('features', 'Soluzioni', 'Per banche, assicurazioni e fintech.', None, [
                     ('search', 'Rilevamento delle frodi', 'Modelli che analizzano le transazioni in tempo reale e segnalano schemi anomali, con una motivazione per ogni segnalazione.'),
                     ('chart', 'Analisi del rischio e conformità', 'Rischio di credito, di mercato e operativo; procedure KYC e antiriciclaggio più rapide e documentate.'),
@@ -299,10 +325,15 @@ def finanza(lang):
             description='AI for banks, insurers and fintechs: real-time fraud detection, risk analysis, compliance (KYC, anti-money laundering) and assisted advice.',
             eyebrow='Sectors · Financial services', h1='AI for finance: analysis and controls to support decisions.',
             lead='Fraud detection, risk analysis, compliance and assisted advice. Explainable models, securely integrated with core systems.',
-            cta=('Book the strategy session', 'strategy-session.html'), ghost=('Calculate the ROI', 'roi-calculator.html'),
+            cta=('Review access controls', enquiry_url(lang, 'technical', request='assessment')), ghost=('Calculate the ROI', 'roi-calculator.html'),
             image=(IMG_DESK, 'Desk with a laptop and a notebook'), glass=('Transaction screening · sample', ['3 operations flagged out of 12,400', 'Explanation available for every flag', 'Processed on site']),
             breadcrumb=[('Home', 'index.html'), ('Sectors', 'sectors.html'), ('Financial services', '')], crumb_urls=['en/index.html', 'en/sectors.html', 'en/financial-services.html'],
             sections=[
+                ('answer', '<strong>Fictional file F17.</strong> The date on an attachment differs from the date on the form.',
+                 [('Access', 'The system compares authorised fields only. A colleague who is not assigned to the file cannot open the attachment.'),
+                  ('Decision', 'The assistant flags the two dates. The reviewer checks both documents and decides whether to request a correction.'),
+                  ('Record', 'The log records the file reference, reviewer and reason for the decision. The assistant cannot approve or reject the file.')],
+                 link('Review the data flow', 'technical-architecture.html')),
                 ('features', 'Solutions', 'For banks, insurers and fintechs.', None, [
                     ('search', 'Fraud detection', 'Models that analyse transactions in real time and flag anomalous patterns, with an explanation for every flag.'),
                     ('chart', 'Risk analysis and compliance', 'Credit, market and operational risk; faster, documented KYC and anti-money-laundering procedures.'),
@@ -318,7 +349,7 @@ def finanza(lang):
                     ('lock', 'Security by design', 'GDPR, PSD2 and MiFID II at the foundation of every solution.'),
                     ('server', 'Performance', 'Infrastructure for large data volumes and real-time transactions.')], 4),
                 ('links', 'Further reading', 'Reading for the sector.', [
-                    ('Case studies', 'Six representative AI scenarios by sector.', 'case-studies.html'),
+                    ('Sector examples', 'Six representative AI scenarios by sector.', 'case-studies.html'),
                     ('Technical architecture', 'How our solutions are built.', 'technical-architecture.html'),
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html')]),
                 ('faq', [

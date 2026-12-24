@@ -1,6 +1,6 @@
 """Chi siamo / About us and founder profile (IT/EN)."""
 from .html import *
-from .site import Page, ld_org, ld_webpage, ld_faq, ld_person, ld_breadcrumb, url_of, UPDATED_IT, UPDATED_EN, SITE, ORG
+from .site import Page, ld_org, ld_webpage, ld_faq, ld_person, ld_breadcrumb, url_of, modified_date_text, SITE, ORG
 from .templates import CTA_DEFAULT, FAQ_TITLE
 
 IT = dict(
@@ -16,8 +16,9 @@ IT = dict(
                   ('Area servita', 'Tutta Italia, con presenza diretta in Puglia e Lombardia. Assistenza in italiano e inglese.'),
                   ('Focus', 'Consulenza e implementazione AI per le PMI italiane, a partire dai processi e dai dati disponibili.'),
                   ('Riconoscimenti', 'PugliAI è tra le startup vincitrici di ComNext, iniziativa di Comtel e WDA. Microsoft for Startups e Plug and Play Summit nel 2026.'),
+                  ('Esempio di report', 'Scenario inventato. Verificare lo stato di 60 ordini a settimana richiede 5 ore se ogni verifica dura 5 minuti. Prima prova proposta su 20 ordini, con tempi ed errori da confrontare.'),
                   ('Contatto', 'sales@pugliai.com — risposta entro 2 ore lavorative, lun–ven 9:00–18:00.')],
-    answer_meta=f'A cura della redazione PugliAI · Ultimo aggiornamento: {UPDATED_IT}',
+    answer_meta=f'A cura della redazione PugliAI · Aggiornato il {modified_date_text("chi-siamo.html", "it")}',
     mv=[('La nostra missione', 'Rendere l’intelligenza artificiale accessibile alle PMI italiane, trasformando la complessità tecnologica in risultati concreti e misurabili.'),
         ('La nostra visione', 'Un’Italia in cui imprese, talenti e ricerca collaborano per un’innovazione responsabile e sostenibile.')],
     tl_eyebrow='La nostra storia', tl_h2='Dal 2023, un passo alla volta.',
@@ -60,8 +61,9 @@ EN = dict(
                   ('Area served', 'All of Italy, with a direct presence in Puglia and Lombardy. Support in Italian and English.'),
                   ('Focus', 'AI consulting and implementation for Italian SMEs, starting from their processes and available data.'),
                   ('Recognition', 'PugliAI is among the winners of ComNext, an initiative by Comtel and WDA. Microsoft for Startups and Plug and Play Summit in 2026.'),
+                  ('Sample report', 'Fictional scenario. Checking 60 orders per week at 5 minutes each takes 5 hours. A first test would compare time and errors on 20 orders.'),
                   ('Contact', 'sales@pugliai.com — reply within 2 business hours, Mon–Fri 9:00–18:00 CET.')],
-    answer_meta=f'By the PugliAI editorial team · Last updated: {UPDATED_EN}',
+    answer_meta=f'By the PugliAI editorial team · Updated on {modified_date_text("en/about-us.html", "en")}',
     mv=[('Our mission', 'To make artificial intelligence accessible to Italian SMEs, turning technological complexity into concrete, measurable results.'),
         ('Our vision', 'An Italy where companies, talent and research work together for responsible, sustainable innovation.')],
     tl_eyebrow='Our story', tl_h2='Since 2023, one step at a time.',
@@ -96,7 +98,9 @@ def chi_siamo(lang):
     c = IT if lang == 'it' else EN
     page = Page(lang=lang, path=c['path'], title=c['title'], description=c['description'], alt=c['alt'], chat=True)
     a = page.asset
-    head = page_head(c['eyebrow'], c['h1'], c['lead'])
+    session = (('Richiedi un confronto di 45 minuti', 'sessione-strategica.html') if lang == 'it'
+               else ('Request a 45-minute consultation', 'strategy-session.html'))
+    head = page_head(c['eyebrow'], c['h1'], c['lead'], actions_html=btn(*session))
     photo = section(f'<figure class="photo-fig"><img class="photo photo--cover" src="{a("src/assets/img/2026/team-masseria.jpg")}" alt="{esc(c["photo_alt"])}" width="1600" height="700" fetchpriority="high"><figcaption>{esc(c["photo_caption"])}</figcaption></figure>', cls='section--flush-top')
     answer = section(answer_block(c['answer_lead'], c['answer_facts'], c['answer_meta']), cls='section--tight section--flush-bottom', container='container--narrow')
     mv = section(grid([card(f'<h2 class="h4">{esc(t)}</h2><p class="card__text" style="margin-top:12px;">{esc(d)}</p>', cls='card--pad-lg') for t, d in c['mv']], 2))
@@ -146,7 +150,7 @@ FD_IT = dict(
     eyebrow='Il fondatore', h1='Gregor Marić, fondatore e CEO di PugliAI.',
     lead='Imprenditore, autore e speaker. Da oltre quindici anni lavora su automazione e intelligenza artificiale applicate ai processi aziendali; dal 2023 guida PugliAI nell’adozione dell’AI da parte delle PMI italiane.',
     img_alt='Gregor Marić parla al microfono durante un evento',
-    facts=[('Ruolo', 'Co-Founder e CEO di PugliAI S.r.l.'), ('Esperienza', 'Oltre quindici anni in intelligenza artificiale e automazione dei processi aziendali.'),
+    facts=[('Ruolo', 'Fondatore e CEO di PugliAI S.r.l.'), ('Esperienza', 'Oltre quindici anni in intelligenza artificiale e automazione dei processi aziendali.'),
            ('Percorso', 'Ex Senior Manager in KPMG Italia e Managing Director di INVOKE. Ha fondato ProcessLenz, poi acquisita.'),
            ('Formazione', 'Bachelor in International Economics, American University of Paris.'),
            ('Autore', '«Oltre il divario digitale», libro sulla trasformazione digitale delle imprese italiane.'),
@@ -163,7 +167,7 @@ FD_IT = dict(
            ('server', 'Infrastrutture AI', 'Architetture on-premise e ibride per aziende con vincoli di sovranità del dato.', 'infrastrutture-ai.html', 'Infrastrutture AI'),
            ('chart', 'Strategia e adozione', 'Roadmap AI, business case e change management per PMI.', 'consulenza-strategica.html', 'Consulenza strategica')],
     links=[('LinkedIn', ORG['founder_linkedin']), ('Il libro', 'https://oltreildivariodigitale.it/')],
-    cta_h2='Parliamo del tuo processo.', cta_lead='Una sessione strategica gratuita per capire dove l’AI può produrre un risultato misurabile nella tua azienda.', cta_btn='Prenota la sessione', cta_href='sessione-strategica.html',
+    cta_h2='Parliamo del tuo processo.', cta_lead='Una sessione strategica gratuita per capire dove l’AI può produrre un risultato misurabile nella tua azienda.', cta_btn='Richiedi la sessione gratuita', cta_href='sessione-strategica.html',
 )
 
 FD_EN = dict(
@@ -173,7 +177,7 @@ FD_EN = dict(
     eyebrow='The founder', h1='Gregor Marić, founder and CEO of PugliAI.',
     lead='Entrepreneur, author and speaker. For over fifteen years he has worked on automation and artificial intelligence applied to business processes; since 2023 he has led PugliAI in helping Italian SMEs adopt AI.',
     img_alt='Gregor Marić speaking into a microphone at an event',
-    facts=[('Role', 'Co-Founder and CEO of PugliAI S.r.l.'), ('Experience', 'Over fifteen years in artificial intelligence and business process automation.'),
+    facts=[('Role', 'Founder and CEO of PugliAI S.r.l.'), ('Experience', 'Over fifteen years in artificial intelligence and business process automation.'),
            ('Career', 'Former Senior Manager at KPMG Italy and Managing Director at INVOKE. Founded ProcessLenz, later acquired.'),
            ('Education', 'Bachelor in International Economics, American University of Paris.'),
            ('Author', '«Oltre il divario digitale», a book on the digital transformation of Italian companies.'),
@@ -190,7 +194,7 @@ FD_EN = dict(
            ('server', 'AI infrastructure', 'On-premise and hybrid architectures for companies with data-sovereignty constraints.', 'ai-infrastructure.html', 'AI infrastructure'),
            ('chart', 'Strategy and adoption', 'AI roadmap, business case and change management for SMEs.', 'strategic-consulting.html', 'Strategic consulting')],
     links=[('LinkedIn', ORG['founder_linkedin']), ('The book', 'https://oltreildivariodigitale.it/')],
-    cta_h2='Let’s talk about your process.', cta_lead='A free strategy session to understand where AI can produce a measurable result in your company.', cta_btn='Book the session', cta_href='strategy-session.html',
+    cta_h2='Let’s talk about your process.', cta_lead='A free strategy session to understand where AI can produce a measurable result in your company.', cta_btn='Request a free session', cta_href='strategy-session.html',
 )
 
 
@@ -198,7 +202,8 @@ def founder(lang):
     c = FD_IT if lang == 'it' else FD_EN
     page = Page(lang=lang, path=c['path'], title=c['title'], description=c['description'], alt=c['alt'], chat=True)
     a = page.asset
-    links_html = ''.join(f'<a class="btn btn--secondary" href="{esc(h)}" rel="noopener" target="_blank">{esc(l)}</a>' for l, h in c['links'])
+    links_html = btn(c['cta_btn'], c['cta_href'])
+    links_html += ''.join(f'<a class="btn btn--secondary" href="{esc(h)}" rel="noopener" target="_blank">{esc(l)}</a>' for l, h in c['links'])
     hero = inner_hero(c['eyebrow'], c['h1'], c['lead'], links_html, a('src/assets/img/2026/founder-stage.jpg'), c['img_alt'], img_w=1200, img_h=800)
     facts = section(card(f'<dl class="answer-block__facts" style="margin:0;">' + ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in c['facts']) + '</dl>', cls='card--pad-lg'), cls='section--tight section--flush-bottom', container='container--narrow')
     story = section(section_head(c['story_eyebrow'], c['story_h2']) + '<div class="prose" style="max-width:760px;">' + ''.join(f'<p>{esc(p)}</p>' for p in c['story']) + '</div>', container='container--narrow')

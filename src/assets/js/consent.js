@@ -26,7 +26,6 @@
         modalTitle: 'Cookie preferences',
         nec: 'Necessary', necDesc: 'Required for the site to work. Always active.',
         ana: 'Analytics', anaDesc: 'Help us understand how the site is used (Google Analytics, IP anonymised).',
-        mkt: 'Marketing', mktDesc: 'Used to show relevant content on other platforms.',
         save: 'Save preferences', close: 'Close'
     } : {
         title: 'Cookie',
@@ -38,7 +37,6 @@
         modalTitle: 'Preferenze cookie',
         nec: 'Necessari', necDesc: 'Indispensabili per il funzionamento del sito. Sempre attivi.',
         ana: 'Analitici', anaDesc: 'Ci aiutano a capire come viene usato il sito (Google Analytics, IP anonimizzato).',
-        mkt: 'Marketing', mktDesc: 'Usati per mostrarti contenuti pertinenti su altre piattaforme.',
         save: 'Salva preferenze', close: 'Chiudi'
     };
 
@@ -47,8 +45,8 @@
         try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
     }
 
-    function save(analytics, marketing) {
-        var value = { necessary: true, analytics: !!analytics, marketing: !!marketing, timestamp: new Date().toISOString() };
+    function save(analytics) {
+        var value = { necessary: true, analytics: !!analytics, marketing: false, timestamp: new Date().toISOString() };
         try {
             localStorage.setItem(KEY, JSON.stringify(value));
             unsavedChoice = null;
@@ -58,14 +56,21 @@
             unsavedChoice = value;
             if (!analytics) { try { localStorage.removeItem(KEY); } catch (_) { /* storage unavailable */ } }
         }
+        applyChoice(value);
+    }
+
+    function applyChoice(value) {
+        var analytics = !!value && value.analytics === true;
+        var loader = document.querySelector('script[data-analytics-id]');
+        if (loader) window['ga-disable-' + loader.dataset.analyticsId] = !analytics;
         window.dispatchEvent(new CustomEvent('pugliai:consent-change', { detail: value }));
         if (typeof window.gtag === 'function') {
             try {
                 window.gtag('consent', 'update', {
                     analytics_storage: analytics ? 'granted' : 'denied',
-                    ad_storage: marketing ? 'granted' : 'denied',
-                    ad_user_data: marketing ? 'granted' : 'denied',
-                    ad_personalization: marketing ? 'granted' : 'denied'
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
                 });
             } catch (e) { /* consent UI must remain usable when analytics fails */ }
         }
@@ -111,7 +116,6 @@
             '<h2 id="cookie-modal-title">' + T.modalTitle + '</h2>' +
             '<div class="cookie-modal__row"><input type="checkbox" id="ck-nec" checked disabled><label for="ck-nec"><strong>' + T.nec + '</strong><span>' + T.necDesc + '</span></label></div>' +
             '<div class="cookie-modal__row"><input type="checkbox" id="ck-ana"' + (current.analytics ? ' checked' : '') + '><label for="ck-ana"><strong>' + T.ana + '</strong><span>' + T.anaDesc + '</span></label></div>' +
-            '<div class="cookie-modal__row"><input type="checkbox" id="ck-mkt"' + (current.marketing ? ' checked' : '') + '><label for="ck-mkt"><strong>' + T.mkt + '</strong><span>' + T.mktDesc + '</span></label></div>' +
             '<div class="cookie-modal__actions"><button type="button" class="btn btn--ghost" data-close>' + T.close + '</button>' +
             '<button type="button" class="btn btn--primary" data-save>' + T.save + '</button></div>' +
             '</div></div>');
@@ -122,7 +126,7 @@
         focusModal();
         modal.querySelector('[data-close]').addEventListener('click', closeModal);
         modal.querySelector('[data-save]').addEventListener('click', function () {
-            save(modal.querySelector('#ck-ana').checked, modal.querySelector('#ck-mkt').checked);
+            save(modal.querySelector('#ck-ana').checked);
             closeBanner();
             closeModal();
         });
@@ -179,8 +183,8 @@
             '<button type="button" class="btn btn--ghost" data-prefs>' + T.prefs + '</button>' +
             '</div></div>');
         document.body.appendChild(banner);
-        banner.querySelector('[data-accept]').addEventListener('click', function () { save(true, true); closeBanner(); });
-        banner.querySelector('[data-necessary]').addEventListener('click', function () { save(false, false); closeBanner(); });
+        banner.querySelector('[data-accept]').addEventListener('click', function () { save(true); closeBanner(); });
+        banner.querySelector('[data-necessary]').addEventListener('click', function () { save(false); closeBanner(); });
         banner.querySelector('[data-prefs]').addEventListener('click', openModal);
     }
 
@@ -193,7 +197,10 @@
 
     window.PugliAIConsent = { open: openModal, read: read };
     window.addEventListener('storage', function (event) {
-        if (event.key === KEY || event.key === null) unsavedChoice = null;
+        if (event.key === KEY || event.key === null) {
+            unsavedChoice = null;
+            applyChoice(read());
+        }
     });
 
     if (document.readyState === 'loading') {

@@ -100,7 +100,7 @@ def build(lang):
     stylesheet = versioned_asset('src/assets/css/cinematic.css')
     home_script = versioned_asset('/src/assets/js/cinematic/home.js')
     page = Page(lang=lang, path=path, title=title, description=description, alt=alt,
-                chat=True, own_header=True, standalone_body=True, inline_styles=True, consent_analytics=True,
+                chat=True, own_header=True, standalone_body=True, inline_styles=True,
                 body_class='cinematic-home', stylesheet=stylesheet, theme_color='#080d13',
                 early_head='\n    <link rel="preload" href="/src/assets/img/cinematic/hero-higgsfield-mobile-poster.webp" as="image" fetchpriority="high" media="(max-width: 700px)">\n    <link rel="preload" href="/src/assets/img/cinematic/hero-higgsfield-poster.webp" as="image" fetchpriority="high" media="(min-width: 701px)">' + f'\n    <link rel="modulepreload" href="{home_script}">' + motion_preloads(),
                 extra_head='\n    ' + stylesheet_markup(versioned_asset('/src/assets/css/cinematic-navigation.css'), True),

@@ -26,7 +26,6 @@
 
     var CONFIG = {
         it: {
-            home: 'index.html',
             logoAria: 'PugliAI — torna alla home',
             menuLabel: 'Menu principale',
             openMenu: 'Apri il menu',
@@ -61,7 +60,7 @@
                 { label: 'Risorse', href: 'risorse.html', all: 'Tutte le risorse', sub: [
                     { label: 'Cos’è MCP?', href: 'cos-e-mcp.html' },
                     { label: 'Guida AI per CEO', href: 'guida-ai-ceo-2025.html' },
-                    { label: 'Casi studio', href: 'casi-studio.html' },
+                    { label: 'Scenari per settore', href: 'casi-studio.html' },
                     { label: 'Calcolatore ROI', href: 'roi-calculator.html' },
                     { label: 'Risorse formative', href: 'risorse-formative.html' },
                     { label: 'Investimenti AI', href: 'investimenti-ai.html' }
@@ -69,11 +68,10 @@
                 { label: 'Chi siamo', href: 'chi-siamo.html' }
             ],
             contact: { label: 'Contatti', href: 'contatti.html' },
-            cta: { label: 'Sessione strategica', short: 'Prenota', href: 'sessione-strategica.html', aria: 'Prenota la sessione strategica gratuita' },
+            cta: { label: 'Sessione strategica', short: 'Richiedi', href: 'sessione-strategica.html', aria: 'Richiedi la sessione strategica gratuita' },
             lang: { current: 'IT', other: 'EN', aria: 'Read this page in English' }
         },
         en: {
-            home: 'index.html',
             logoAria: 'PugliAI — back to the homepage',
             menuLabel: 'Main menu',
             openMenu: 'Open menu',
@@ -108,7 +106,7 @@
                 { label: 'Resources', href: 'resources.html', all: 'All resources', sub: [
                     { label: 'What is MCP?', href: 'what-is-mcp.html' },
                     { label: 'CEO AI guide', href: 'ceo-ai-guide-2025.html' },
-                    { label: 'Case studies', href: 'case-studies.html' },
+                    { label: 'Sector examples', href: 'case-studies.html' },
                     { label: 'ROI calculator', href: 'roi-calculator.html' },
                     { label: 'Training resources', href: 'training-resources.html' },
                     { label: 'AI investment', href: 'ai-investment.html' }
@@ -116,7 +114,7 @@
                 { label: 'About', href: 'about-us.html' }
             ],
             contact: { label: 'Contact', href: 'contact.html' },
-            cta: { label: 'Strategy session', short: 'Book', href: 'strategy-session.html', aria: 'Book your free strategy session' },
+            cta: { label: 'Strategy session', short: 'Request', href: 'strategy-session.html', aria: 'Request your free strategy session' },
             lang: { current: 'EN', other: 'IT', aria: 'Leggi questa pagina in italiano' }
         }
     };
@@ -171,13 +169,14 @@
 
     function alternateHref() {
         var page = currentPage();
+        if (page === 'index.html') return isEnglish ? '/' : '/en/';
         if (isEnglish) {
             var it = EN_TO_IT[page];
-            return it ? '/' + it : '/index.html';
+            return it ? '/' + it : '/';
         }
-        if (subdirPrefix) return '/en/index.html';       // articles have no English mirror
+        if (subdirPrefix) return '/en/';       // articles have no English mirror
         var en = IT_TO_EN[page];
-        return en ? '/en/' + en : '/en/index.html';
+        return en ? '/en/' + en : '/en/';
     }
 
     function isActive(href) {
@@ -210,18 +209,19 @@
             return '<a href="' + withPrefix(item.href) + '"' + activeAttribute(item.href) + '>' + esc(item.label) + ' <span aria-hidden="true">↗</span></a>';
         }).join('');
         var announcement = a ? '<div class="c-nav__announcement"><p>' + esc(a.text) + '</p><a href="' + withPrefix(a.href) + '">' + esc(a.link) + ' <span aria-hidden="true">↗</span></a></div>' : '';
+        var fallback = document.querySelector('[data-navigation-fallback] .c-nav__contact');
+        var contactHref = fallback ? fallback.getAttribute('href') : withPrefix(config.contact.href) + '#richiesta';
+        var contactPage = contactHref === '#contatti' ? withPrefix(config.contact.href) : contactHref;
         var panel = '<nav class="c-nav__panel" id="cinematic-menu" aria-label="' + esc(config.menuLabel) + '" aria-hidden="true" hidden inert>' +
             '<div class="c-nav__panel-top"><span>' + (isEnglish ? 'Explore PugliAI' : 'Esplora PugliAI') + '</span>' + language + '</div>' +
             '<div class="c-nav__groups">' + config.items.filter(function (item) { return item.sub; }).map(panelGroup).join('') + '</div>' +
-            '<div class="c-nav__utilities">' + utilityLinks + '<a href="' + withPrefix(config.contact.href) + '"' + activeAttribute(config.contact.href) + '>' + esc(config.contact.label) + ' <span aria-hidden="true">↗</span></a>' +
+            '<div class="c-nav__utilities">' + utilityLinks + '<a href="' + esc(contactPage) + '"' + activeAttribute(config.contact.href) + '>' + esc(config.contact.label) + ' <span aria-hidden="true">↗</span></a>' +
             '<a class="c-nav__session" href="' + withPrefix(config.cta.href) + '">' + esc(config.cta.aria) + ' <span aria-hidden="true">↗</span></a></div>' + announcement + '</nav>';
-        var homePage = document.body.classList.contains('cinematic-home');
-        var contactHref = homePage ? '#contatti' : withPrefix(config.contact.href) + '#valuta-processo';
         return '<a href="#' + esc(mainId) + '" class="skip-link">' + esc(config.skip) + '</a>' +
             '<header class="cinematic-nav"><div class="c-nav__capsule">' +
             '<button class="c-nav__toggle" type="button" aria-expanded="false" aria-controls="cinematic-menu" aria-label="' + esc(config.openMenu) + '"><span class="c-nav__toggle-label">Menu</span><span class="c-nav__toggle-icon" aria-hidden="true"></span></button>' +
-            '<a class="c-nav__wordmark" href="' + withPrefix(config.home) + '" aria-label="' + esc(config.logoAria) + '"><img class="brand-logo-nav" src="/src/assets/img/brand/pugliai-logo-white-horizontal.svg" alt="" width="126" height="41"></a>' +
-            '<a class="c-nav__contact" href="' + contactHref + '">' + (isEnglish ? 'Let’s talk' : 'Parliamone') + '<span aria-hidden="true">↗</span></a>' +
+            '<a class="c-nav__wordmark" href="' + (isEnglish ? '/en/' : '/') + '" aria-label="' + esc(config.logoAria) + '"><img class="brand-logo-nav" src="/src/assets/img/brand/pugliai-logo-white-horizontal.svg" alt="" width="126" height="41"></a>' +
+            '<a class="c-nav__contact" href="' + esc(contactHref) + '">' + (isEnglish ? 'Let’s talk' : 'Parliamone') + '<span aria-hidden="true">↗</span></a>' +
             '</div>' + panel + '</header>';
     }
 
@@ -240,6 +240,29 @@
         var label = header.querySelector('.c-nav__toggle-label');
         var panel = header.querySelector('.c-nav__panel');
         var open = false;
+        var form = document.querySelector('form[data-process-intake]');
+        if (form) {
+            var language = panel.querySelector('.c-nav__language');
+            // Carry only predefined menu choices across languages. No typed fields.
+            function updateLanguageLink() {
+                var url = new URL(alternateHref(), window.location.href);
+                var choices = { inquiry_type: 'interesse', plan: 'piano', request_type: 'richiesta' };
+                var process = form.elements.inquiry_type.value === 'process';
+                if (!process) Object.keys(choices).forEach(function (name) {
+                    var field = form.elements[name];
+                    if (field && !field.disabled && field.value && field.value !== 'other') {
+                        url.searchParams.set(choices[name], field.value);
+                    }
+                });
+                url.hash = process ? 'valuta-processo' : 'richiesta';
+                language.href = url.href;
+            }
+            form.addEventListener('change', updateLanguageLink);
+            toggle.addEventListener('click', updateLanguageLink);
+        }
+        // Keep the real, keyboard-operable control out of the reading area.
+        var motion = document.querySelector('.motion-toggle');
+        if (motion) panel.querySelector('.c-nav__panel-top').append(motion);
         function setOpen(next, restoreFocus) {
             open = next;
             header.classList.toggle('is-open', open);

@@ -1,7 +1,8 @@
 """Products hub + product pages (IT/EN)."""
 from .html import *
-from .site import ld_product, modified_date_text, offer, SITE, url_of
+from .site import ld_product, modified_date_text, SITE, url_of
 from .templates import detail_page
+from .offer_links import enquiry_url, tier_offers
 
 IMG_WORK = 'src/assets/img/2026/officina.jpg'
 IMG_DESK = 'src/assets/img/2026/scrivania.jpg'
@@ -16,8 +17,8 @@ def _pg(lang, path):
 
 
 BAND = {
-    'it': ('band', 'On-premise', 'Più controllo sui tuoi dati.', 'Modelli e documenti possono restare sui tuoi server. Definiamo il perimetro dei dati e le eventuali integrazioni esterne; la conformità a GDPR e AI Act richiede una valutazione del caso d’uso, delle responsabilità e delle misure adottate.', 'Richiedi una demo', 'contatti.html', ['Elaborazione locale', 'Accessi tracciati', 'Integrazioni sotto controllo'], IMG_WORK),
-    'en': ('band', 'On-premise', 'More control over your data.', 'Models and documents can stay on your servers. We define the data boundary and any external integrations; GDPR and AI Act compliance requires an assessment of the use case, responsibilities and measures in place.', 'Request a demo', 'contact.html', ['Local processing', 'Logged access', 'Controlled integrations'], IMG_WORK),
+    'it': ('band', 'On-premise', 'Più controllo sui tuoi dati.', 'Modelli e documenti possono restare sui tuoi server. Definiamo il perimetro dei dati e le eventuali integrazioni esterne; la conformità a GDPR e AI Act richiede una valutazione del caso d’uso, delle responsabilità e delle misure adottate.', 'Richiedi una demo', enquiry_url('it', 'demo', request='demo'), ['Elaborazione locale', 'Accessi tracciati', 'Integrazioni sotto controllo'], IMG_WORK),
+    'en': ('band', 'On-premise', 'More control over your data.', 'Models and documents can stay on your servers. We define the data boundary and any external integrations; GDPR and AI Act compliance requires an assessment of the use case, responsibilities and measures in place.', 'Request a demo', enquiry_url('en', 'demo', request='demo'), ['Local processing', 'Logged access', 'Controlled integrations'], IMG_WORK),
 }
 
 
@@ -26,9 +27,9 @@ BAND = {
 def prodotti(lang):
     if lang == 'it':
         products = [
-            ('mic', 'VoiceAI On-Premise', 'Assistente vocale che risponde per la tua azienda 24 ore su 24: centralino intelligente, servizio clienti automatizzato, trascrizione delle chiamate. Elaborazione vocale locale e integrazioni configurabili.', ['Risposta automatica in italiano naturale', 'Integrazione con CRM, gestionale e ticketing', 'Latenza misurata sul carico concordato', 'Controllo degli accessi e trattamento locale'], 'voiceai-on-premise.html', 'Scopri VoiceAI', 'da €25.000'),
+            ('mic', 'VoiceAI On-Premise', 'Assistente vocale per il centralino e il servizio clienti. Starter risponde in italiano in orario d’ufficio. Dal piano Business risponde anche in inglese, 24 ore su 24.', ['Risposta automatica in italiano naturale', 'Integrazione con CRM, gestionale e ticketing', 'Latenza misurata sul carico concordato', 'Controllo degli accessi e trattamento locale'], 'voiceai-on-premise.html', 'Scopri VoiceAI', 'da €25.000'),
             ('book', 'KnowledgeAI Enterprise', 'Chat aziendale che interroga i tuoi documenti (manuali, contratti, procedure) con tecnologia RAG. Risposte corredate di riferimenti ai documenti, da verificare nel contesto della richiesta.', ['PDF, Word, Excel, email e database indicizzati', 'Riferimenti ai documenti consultati', 'Permessi per ruolo e per documento', 'Tracciabilità completa delle richieste'], 'knowledgeai-enterprise.html', 'Scopri KnowledgeAI', 'da €30.000'),
-            ('plug', 'Hosting MCP', 'Il tuo assistente AI può consultare il gestionale per dirti se un ordine è partito. Installiamo e gestiamo il server MCP, il programma che rende possibile il collegamento.', ['Connettori per gestionale, CRM e documenti', 'Aggiornamenti e monitoraggio', 'Permessi per ogni operazione', 'Registro degli accessi'], 'hosting-mcp.html', 'Vedi i piani di hosting MCP', 'da €290/mese'),
+            ('plug', 'Hosting MCP', 'Il tuo assistente AI può consultare il gestionale per dirti se un ordine è partito. Gestiamo il server MCP in azienda o nel tuo cloud privato.', ['Connettori per gestionale, CRM e documenti', 'Aggiornamenti e monitoraggio', 'Permessi per ogni operazione', 'Registro degli accessi'], 'hosting-mcp.html', 'Vedi i piani di hosting MCP', 'da €290/mese'),
             ('bolt', 'Agenti AI autonomi', 'Agenti che leggono i dati dai tuoi sistemi, pianificano ed eseguono attività complete su più strumenti, con supervisione umana sui passaggi critici.', ['Processi eseguiti end-to-end', 'Integrazione con i tuoi strumenti tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], 'agenti-ai.html', 'Scopri gli agenti AI', 'da €490/mese'),
         ]
         spec = dict(
@@ -37,14 +38,14 @@ def prodotti(lang):
             description='Quattro prodotti AI sui server della tua azienda: VoiceAI On-Premise, KnowledgeAI Enterprise, hosting MCP e agenti autonomi. Accessi e integrazioni controllati.',
             eyebrow='Prodotti on-premise', h1='Soluzioni AI pronte, installate sui tuoi server.',
             lead='Quattro prodotti che girano nella tua infrastruttura: elaborazione locale, integrazioni controllate e costi definiti in anticipo.',
-            cta=('Richiedi una demo', 'contatti.html'), ghost=('On-premise o cloud?', '#confronto'),
+            cta=('Richiedi una demo', enquiry_url(lang, 'demo', request='demo')), ghost=('On-premise o cloud?', '#confronto'),
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Server MCP · esempio', ['Connettori: gestionale, CRM, PEC, archivio', 'Aggiornamenti e monitoraggio inclusi']),
             sections=[
                 ('answer', '<strong>PugliAI offre quattro prodotti AI on-premise per le PMI italiane</strong>: VoiceAI, KnowledgeAI Enterprise, hosting MCP e agenti AI autonomi. «On-premise» significa che il software gira sui server dell’azienda; è disponibile anche il cloud privato. I flussi verso servizi esterni dipendono da modelli, connettori e configurazione scelti.',
-                 [('VoiceAI On-Premise', 'Centralino intelligente e servizio clienti vocale, integrato con CRM, gestionale e ticketing. Da €25.000 a €75.000.'),
-                  ('KnowledgeAI Enterprise', 'Chat sui documenti aziendali con tecnologia RAG e fonti citate. Da €30.000 a €85.000.'),
-                  ('Hosting MCP', 'Server MCP gestiti, aggiornati e monitorati per collegare l’AI ai sistemi aziendali. Da €290 al mese.'),
-                  ('Agenti AI autonomi', 'Eseguono processi end-to-end sui tuoi strumenti tramite MCP, con supervisione umana. Da €490 al mese.'),
+                 [('VoiceAI On-Premise', 'Centralino intelligente e servizio clienti vocale, integrato con CRM, gestionale e ticketing. Licenza una tantum per Starter €25.000, Business €45.000, Enterprise da €75.000. Chiedi il costo del supporto annuale.'),
+                  ('KnowledgeAI Enterprise', 'Chat sui documenti aziendali con tecnologia RAG e fonti citate. Licenza una tantum per Team €30.000, Business €55.000, Enterprise da €85.000. Chiedi il costo del supporto annuale.'),
+                  ('Hosting MCP', 'Server MCP gestiti in azienda o nel tuo cloud privato, con aggiornamenti e monitoraggio. Da €290 al mese.'),
+                  ('Agenti AI autonomi', 'Eseguono processi end-to-end sui tuoi strumenti tramite MCP, con supervisione umana. Da €490 al mese per agente, hosting MCP escluso.'),
                   ('Dove girano', 'Sui server dell’azienda o in cloud privato europeo. Il perimetro locale e le integrazioni esterne vengono definiti nel progetto.'),
                   ('Supporto alla conformità', 'Registro delle attività e controllo degli accessi. Obblighi GDPR e AI Act da valutare per uso, dati e ruoli coinvolti.')],
                  f'A cura del team PugliAI · Prezzi IVA esclusa · Aggiornato il {modified_date_text("prodotti.html", lang)}'),
@@ -59,7 +60,7 @@ def prodotti(lang):
                     ('Cosa sono i prodotti AI on-premise?', 'Soluzioni di intelligenza artificiale installate nell’infrastruttura IT della tua azienda. L’elaborazione può restare locale, ma eventuali modelli cloud, connettori o servizi esterni vanno valutati per conoscere tutti i flussi di dati.'),
                     ('Perché scegliere l’on-premise invece del cloud?', 'Per avere controllo diretto su dati, accessi e infrastruttura e ridurre la dipendenza dalla connessione per le funzioni locali. La scelta dipende da dati trattati, integrazioni, competenze IT e costi; l’on-premise non rende automaticamente conforme un trattamento.'),
                     ('L’on-premise garantisce la conformità a GDPR e AI Act?', '<p>No. L’hosting locale è una scelta tecnica, non una certificazione di conformità. Occorre valutare finalità e basi giuridiche, ruoli, misure di sicurezza, diritti delle persone e, per l’AI Act, tipo di sistema e obblighi applicabili. Riferimenti: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/ita">GDPR</a> e <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">AI Act</a>.</p>'),
-                    ('Quanto costano i prodotti on-premise di PugliAI?', 'VoiceAI On-Premise da €25.000 a €75.000; KnowledgeAI Enterprise da €30.000 a €85.000; hosting MCP da €290 al mese; agenti AI autonomi da €490 al mese. Il costo dipende da utenti, volumi e integrazioni richieste. Prezzi IVA esclusa.'),
+                    ('Quanto costano i prodotti on-premise di PugliAI?', 'La licenza una tantum parte da €25.000 per VoiceAI e da €30.000 per KnowledgeAI. Le versioni Enterprise partono rispettivamente da €75.000 e €85.000. Per il supporto annuale chiedi un preventivo. L’hosting MCP parte da €290 al mese e gli agenti autonomi da €490 al mese per agente, hosting escluso. Prezzi IVA esclusa.'),
                     ('Posso collegare l’AI al gestionale che uso già?', '<p>Verifichiamo la versione del gestionale, i permessi e le funzioni disponibili per il collegamento. Se manca un connettore adatto, valutiamo lo <a href="sviluppo-mcp.html">sviluppo di un server MCP su misura</a>. Con l’<a href="hosting-mcp.html">hosting MCP</a> ci occupiamo anche di installazione, aggiornamenti e monitoraggio.</p>'),
                     ('Serve hardware dedicato?', 'Per VoiceAI e KnowledgeAI serve un server con GPU; forniamo i requisiti oppure un server preconfigurato in opzione. L’hosting MCP e gli agenti possono girare anche su un cloud privato europeo che controlli tu.')]),
                 ('cta_default',),
@@ -68,13 +69,13 @@ def prodotti(lang):
         page.jsonld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Prodotti AI on-premise PugliAI', 'url': page.url, 'numberOfItems': 4, 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'VoiceAI On-Premise', 'url': url_of('voiceai-on-premise.html')},
             {'@type': 'ListItem', 'position': 2, 'name': 'KnowledgeAI Enterprise', 'url': url_of('knowledgeai-enterprise.html')},
-            {'@type': 'ListItem', 'position': 3, 'name': 'Hosting MCP On-Premise', 'url': url_of('hosting-mcp.html')},
+            {'@type': 'ListItem', 'position': 3, 'name': 'Hosting MCP gestito', 'url': url_of('hosting-mcp.html')},
             {'@type': 'ListItem', 'position': 4, 'name': 'Agenti AI autonomi', 'url': url_of('agenti-ai.html')}]})
         return page, body
     products = [
-        ('mic', 'VoiceAI On-Premise', 'A voice assistant that answers for your company around the clock: intelligent switchboard, automated customer service, call transcription. Local voice processing and configurable integrations.', ['Automatic answers in natural Italian and English', 'Integration with CRM, ERP and ticketing', 'Latency measured on the agreed workload', 'Access control and local processing'], 'voiceai-on-premise.html', 'Explore VoiceAI', 'from €25,000'),
+        ('mic', 'VoiceAI On-Premise', 'A voice assistant for your switchboard and customer service team. Starter answers in Italian during office hours. Business adds English and 24/7 coverage.', ['Automated call answering and transcription', 'Integration with CRM, ERP and ticketing', 'Latency measured on the agreed workload', 'Access control and local processing'], 'voiceai-on-premise.html', 'Explore VoiceAI', 'from €25,000'),
         ('book', 'KnowledgeAI Enterprise', 'A company chat that queries your documents (manuals, contracts, procedures) with RAG technology. Answers with document references to verify in the context of the request.', ['PDF, Word, Excel, email and databases indexed', 'References to the documents consulted', 'Permissions per role and per document', 'Full traceability of requests'], 'knowledgeai-enterprise.html', 'Explore KnowledgeAI', 'from €30,000'),
-        ('plug', 'MCP Hosting', 'Your AI assistant can check your order system and tell you if an order has shipped. We install and manage the MCP server, the software that connects the two.', ['Connectors for ERP, CRM and documents', 'Updates and monitoring', 'Permissions for each action', 'Access log'], 'mcp-hosting.html', 'See MCP hosting plans', 'from €290/month'),
+        ('plug', 'MCP Hosting', 'Your AI assistant can check your order system and tell you if an order has shipped. We manage the MCP server on your premises or in your private cloud.', ['Connectors for ERP, CRM and documents', 'Updates and monitoring', 'Permissions for each action', 'Access log'], 'mcp-hosting.html', 'See MCP hosting plans', 'from €290/month'),
         ('bolt', 'Autonomous AI agents', 'Agents that read data from your systems, plan and execute complete tasks across several tools, with human oversight on critical steps.', ['End-to-end processes', 'Integration with your tools via MCP', 'Human oversight on critical steps', 'Full activity log'], 'ai-agents.html', 'Explore AI agents', 'from €490/month'),
     ]
     spec = dict(
@@ -83,14 +84,14 @@ def prodotti(lang):
         description='Four AI products installed on your servers: VoiceAI On-Premise, KnowledgeAI Enterprise, MCP hosting and autonomous agents. Controlled access and integrations.',
         eyebrow='On-premise products', h1='Ready-made AI solutions, installed on your servers.',
         lead='Four products that run inside your infrastructure: local processing, controlled integrations and costs set upfront.',
-        cta=('Request a demo', 'contact.html'), ghost=('On-premise or cloud?', '#comparison'),
+        cta=('Request a demo', enquiry_url(lang, 'demo', request='demo')), ghost=('On-premise or cloud?', '#comparison'),
         image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('MCP server · sample', ['Connectors: ERP, CRM, certified email, archive', 'Updates and monitoring included']),
         sections=[
             ('answer', '<strong>PugliAI offers four on-premise AI products for Italian SMEs</strong>: VoiceAI, KnowledgeAI Enterprise, MCP hosting and autonomous AI agents. “On-premise” means the software runs on the company’s servers; private cloud is also available. Data flows to external services depend on the models, connectors and configuration selected.',
-             [('VoiceAI On-Premise', 'Intelligent switchboard and voice customer service, integrated with CRM, ERP and ticketing. From €25,000 to €75,000.'),
-              ('KnowledgeAI Enterprise', 'Chat with company documents using RAG technology and cited sources. From €30,000 to €85,000.'),
-              ('MCP Hosting', 'Managed, updated and monitored MCP servers connecting AI to business systems. From €290 per month.'),
-              ('Autonomous AI agents', 'Run end-to-end processes on your tools via MCP, with human oversight. From €490 per month.'),
+             [('VoiceAI On-Premise', 'Intelligent switchboard and voice customer service, integrated with CRM, ERP and ticketing. One-off licences cost €25,000 for Starter and €45,000 for Business. Enterprise starts at €75,000. Ask for annual support costs.'),
+              ('KnowledgeAI Enterprise', 'Chat with company documents using RAG technology and cited sources. One-off licences cost €30,000 for Team and €55,000 for Business. Enterprise starts at €85,000. Ask for annual support costs.'),
+              ('MCP Hosting', 'Managed MCP servers on your premises or in your private cloud, with updates and monitoring. From €290 per month.'),
+              ('Autonomous AI agents', 'Run end-to-end processes on your tools via MCP, with human oversight. From €490 per agent per month, excluding MCP hosting.'),
               ('Where they run', 'On the company’s servers or in a European private cloud. The local data boundary and external integrations are defined for each project.'),
               ('Compliance support', 'Activity log and access control. GDPR and AI Act obligations must be assessed for the use, data and roles involved.')],
              f'By the PugliAI team · Prices exclude VAT · Updated on {modified_date_text("en/products.html", lang)}'),
@@ -105,7 +106,7 @@ def prodotti(lang):
                 ('What are on-premise AI products?', 'Artificial-intelligence solutions installed in your company’s IT infrastructure. Processing can stay local, but any cloud models, connectors or external services must be assessed to understand all data flows.'),
                 ('Why choose on-premise over the cloud?', 'For direct control over data, access and infrastructure, and less dependence on connectivity for local functions. The choice depends on the data, integrations, IT capabilities and costs; on-premise deployment does not automatically make processing compliant.'),
                 ('Does on-premise deployment guarantee GDPR and AI Act compliance?', '<p>No. Local hosting is a technical choice, not a compliance certification. Purposes and lawful bases, roles, security measures, individual rights and, under the AI Act, the system type and applicable obligations must be assessed. References: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a> and <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act</a>.</p>'),
-                ('How much do PugliAI’s on-premise products cost?', 'VoiceAI On-Premise from €25,000 to €75,000; KnowledgeAI Enterprise from €30,000 to €85,000; MCP hosting from €290 per month; autonomous AI agents from €490 per month. Cost depends on users, volumes and required integrations. Prices exclude VAT.'),
+                ('How much do PugliAI’s on-premise products cost?', 'One-off licences start at €25,000 for VoiceAI and €30,000 for KnowledgeAI. Enterprise versions start at €75,000 and €85,000 respectively. Ask for a quote for annual support. MCP hosting starts at €290 per month. Autonomous agents start at €490 per agent per month, excluding hosting. Prices exclude VAT.'),
                 ('Can I connect AI to my existing business software?', '<p>We check the software version, permissions and available integration options. If there is no suitable connector, we assess whether you need <a href="mcp-development.html">custom MCP server development</a>. With <a href="mcp-hosting.html">MCP hosting</a>, we also handle installation, updates and monitoring.</p>'),
                 ('Is dedicated hardware required?', 'VoiceAI and KnowledgeAI need a server with a GPU; we provide the requirements or an optional pre-configured server. MCP hosting and agents can also run on a European private cloud you control.')]),
             ('cta_default',),
@@ -114,7 +115,7 @@ def prodotti(lang):
     page.jsonld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'PugliAI on-premise AI products', 'url': page.url, 'numberOfItems': 4, 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'VoiceAI On-Premise', 'url': url_of('en/voiceai-on-premise.html')},
         {'@type': 'ListItem', 'position': 2, 'name': 'KnowledgeAI Enterprise', 'url': url_of('en/knowledgeai-enterprise.html')},
-        {'@type': 'ListItem', 'position': 3, 'name': 'On-Premise MCP Hosting', 'url': url_of('en/mcp-hosting.html')},
+        {'@type': 'ListItem', 'position': 3, 'name': 'Managed MCP hosting', 'url': url_of('en/mcp-hosting.html')},
         {'@type': 'ListItem', 'position': 4, 'name': 'Autonomous AI agents', 'url': url_of('en/ai-agents.html')}]})
     return page, body
 
@@ -126,13 +127,18 @@ def voiceai(lang):
         spec = dict(
             path='voiceai-on-premise.html', alt='en/voiceai-on-premise.html', chat=False,
             title='VoiceAI On-Premise: assistente vocale AI aziendale | PugliAI',
-            description='Assistente vocale AI sui server della tua azienda: centralino intelligente, servizio clienti 24 ore su 24, integrazione con CRM e gestionale. Da €25.000.',
+            description='Assistente vocale sui tuoi server. Starter da €25.000 in italiano in orario d’ufficio. Business a €45.000 con italiano e inglese 24 ore su 24.',
             eyebrow='Prodotto on-premise', h1='VoiceAI On-Premise: l’assistente vocale che risponde per la tua azienda.',
-            lead='Centralino intelligente, servizio clienti 24 ore su 24 e trascrizione delle chiamate. Motore vocale sui tuoi server, con integrazioni definite nel progetto.',
-            cta=('Richiedi una demo', 'contatti.html'), ghost=('Vedi i prezzi', '#prezzi'),
+            lead='Centralino intelligente e trascrizione delle chiamate. Servizio clienti 24 ore su 24 dal piano Business. Motore vocale sui tuoi server, con integrazioni definite nel progetto.',
+            cta=('Richiedi una demo di VoiceAI', enquiry_url(lang, 'voiceai', request='demo')), ghost=('Vedi i prezzi', '#prezzi'),
             image=(IMG_MEET, 'Due persone a colloquio di lavoro a un tavolo davanti a una finestra'), glass=('Chiamata in corso · esempio', ['Richiesta riconosciuta: stato ordine', 'Dati letti dal gestionale', 'Passaggio a operatore non necessario']),
             breadcrumb=[('Home', 'index.html'), ('Prodotti', 'prodotti.html'), ('VoiceAI On-Premise', '')], crumb_urls=['index.html', 'prodotti.html', 'voiceai-on-premise.html'],
             sections=[
+                ('answer', '<strong>Trascrizione di esempio con dati inventati.</strong> «Buongiorno, è partito l’ordine 482?»',
+                 [('Verifica', 'Dopo aver verificato l’identità e i permessi del chiamante, VoiceAI consulta lo stato della spedizione.'),
+                  ('Risposta', '«Il ritiro è previsto oggi alle 16. Vuole parlare con la logistica per cambiare l’orario?»'),
+                  ('Passaggio a un operatore', 'Se il cliente vuole modificare il ritiro o il gestionale non risponde, VoiceAI propone il trasferimento e lascia invariato l’ordine.')],
+                 link('Come si collega il gestionale', 'sviluppo-mcp.html')),
                 ('features', 'Casi d’uso', 'Cosa fa VoiceAI per la tua azienda.', 'Gestisce le comunicazioni vocali con elaborazione locale e accessi controllati.', [
                     ('phone', 'Centralino intelligente', 'Risponde alle chiamate, smista ai reparti giusti, prende appuntamenti e gestisce le richieste ricorrenti in autonomia.'),
                     ('clock', 'Servizio clienti 24 ore su 24', 'Risolve le richieste di primo livello, raccoglie le informazioni per i casi complessi e passa la chiamata a un operatore quando serve.'),
@@ -147,32 +153,37 @@ def voiceai(lang):
                     ('wallet', 'Costi prevedibili', 'Investimento iniziale e manutenzione fissa: nessun costo per minuto o per chiamata.'),
                     ('server', 'Funzioni locali', 'Il motore vocale può funzionare senza accesso a internet. Telefonia e integrazioni mantengono i propri requisiti di connettività.'),
                     ('hand', 'Controllo dell’infrastruttura', 'Gestisci i server e puoi valutare componenti sostituibili. Licenze e servizi collegati restano soggetti alle condizioni dei fornitori.')], 3),
-                ('packages', 'Prezzi', 'Tre formule, nessun costo nascosto.', 'Prezzi IVA esclusa. Hardware fornito su richiesta.', [
-                    ('Starter', '€25.000', '1 linea', 'Per iniziare con l’automazione vocale.', ['Orario d’ufficio (8:00–18:00)', 'Solo italiano', 'Integrazione CRM di base', 'Cruscotto analitico', 'Formazione del team (4 ore)'], 'contatti.html', 'Richiedi un preventivo'),
-                    ('Business', '€45.000', '5 linee', 'Per volumi di chiamate medio-alti.', ['24 ore su 24, 7 giorni su 7', 'Italiano e inglese', 'Integrazione CRM e gestionale', 'Report personalizzati', 'Formazione del team (8 ore)'], 'contatti.html', 'Richiedi una demo'),
-                    ('Enterprise', 'da €75.000', 'linee illimitate', 'Per organizzazioni con più sedi.', ['Livello di servizio garantito', 'Più lingue e voce personalizzata', 'Integrazioni su misura senza limiti', 'Supporto dedicato', 'Server preconfigurato incluso'], 'contatti.html', 'Parla con il team')], 'Abbinando VoiceAI a KnowledgeAI Enterprise si ottiene uno sconto del 15% sul totale.', ('Scopri KnowledgeAI', 'knowledgeai-enterprise.html'), 'prezzi'),
+                ('packages', 'Prezzi', 'Scegli in base al numero di linee.', 'Licenze una tantum, IVA esclusa. Chiedi il costo del supporto annuale. Il server è incluso in Enterprise e disponibile su richiesta per gli altri piani.', [
+                    ('Starter', '€25.000', '1 linea', 'Per iniziare con l’automazione vocale.', ['Orario d’ufficio (8:00–18:00)', 'Solo italiano', 'Integrazione CRM di base', 'Cruscotto analitico', 'Formazione del team (4 ore)'], enquiry_url(lang, 'voiceai', 'starter', 'quote'), 'Richiedi un preventivo'),
+                    ('Business', '€45.000', '5 linee', 'Per volumi di chiamate medio-alti.', ['24 ore su 24, 7 giorni su 7', 'Italiano e inglese', 'Integrazione CRM e gestionale', 'Report personalizzati', 'Formazione del team (8 ore)'], enquiry_url(lang, 'voiceai', 'business', 'demo'), 'Richiedi una demo'),
+                    ('Enterprise', 'da €75.000', 'linee illimitate', 'Per organizzazioni con più sedi.', ['Livello di servizio garantito', 'Più lingue e voce personalizzata', 'Integrazioni su misura senza limiti', 'Supporto dedicato', 'Server preconfigurato incluso'], enquiry_url(lang, 'voiceai', 'enterprise', 'quote'), 'Richiedi un preventivo')], 'Abbinando VoiceAI a KnowledgeAI Enterprise si ottiene uno sconto del 15% sul totale.', ('Scopri KnowledgeAI', 'knowledgeai-enterprise.html'), 'prezzi'),
                 ('specs', 'Specifiche', 'Cosa serve per l’installazione.', None, [
                     ('Requisiti hardware', ['GPU NVIDIA RTX 4090 (consigliata) o A100, 24 GB di VRAM', 'RAM 64 GB (128 GB consigliati)', 'Archiviazione 1 TB NVMe SSD', 'CPU 16+ core', 'Rete locale 1 Gbps', 'Server preconfigurato disponibile in opzione']),
                     ('Integrazioni supportate', ['Telefonia: SIP trunk, PBX, VoIP', 'CRM: Salesforce, HubSpot, Zoho, Pipedrive', 'Gestionali: Zucchetti, TeamSystem, SAP, Odoo', 'Ticketing: Zendesk, Freshdesk, ServiceNow', 'Agende: Google, Outlook, Calendly', 'API REST e webhook per sistemi su misura'])]),
                 ('faq', [
-                    ('Quanto costa VoiceAI On-Premise?', 'Da €25.000 (Starter, una linea, orario d’ufficio) a €45.000 (Business, cinque linee, 24 ore su 24) fino a oltre €75.000 per la versione Enterprise con linee illimitate e server incluso. Prezzi IVA esclusa.'),
+                    ('Quanto costa VoiceAI On-Premise?', 'Starter costa €25.000 per una linea in orario d’ufficio. Business costa €45.000 per cinque linee attive 24 ore su 24. Enterprise parte da €75.000 con linee illimitate e server incluso. Prezzi IVA esclusa.'),
                     ('Come si integra con il mio centralino?', 'Tramite SIP trunk, PBX o VoIP. Durante l’installazione configuriamo lo smistamento, gli orari e i casi in cui passare la chiamata a un operatore.'),
                     ('Quanto tempo serve per attivarlo?', 'La stima iniziale è di 4–6 settimane, comprese integrazioni e formazione. La pianificazione viene confermata dopo la verifica di hardware, accessi, dati e sistemi da collegare.'),
                     ('I dati vocali restano davvero in azienda?', 'Riconoscimento vocale, sintesi e trascrizione possono girare sul server aziendale o in un cloud privato. I flussi verso telefonia, CRM e altri servizi collegati vengono definiti nella configurazione: l’installazione locale da sola non esclude trasferimenti esterni.')]),
                 ('cta_default',),
             ])
-        ld = [ld_product(_pg(lang, 'voiceai-on-premise.html'), 'VoiceAI On-Premise', spec['description'], offer(low=25000, high=75000), 'Voice AI')]
+        ld = [ld_product(_pg(lang, 'voiceai-on-premise.html'), 'VoiceAI On-Premise', spec['description'], tier_offers([('Starter', 25000), ('Business', 45000)], ('Enterprise', 75000)), 'Voice AI')]
     else:
         spec = dict(
             path='en/voiceai-on-premise.html', alt='voiceai-on-premise.html', chat=False,
             title='VoiceAI On-Premise: AI voice assistant | PugliAI',
-            description='An AI voice assistant on your company’s servers: intelligent switchboard, 24/7 customer service, call transcription, CRM and ERP integration. From €25,000.',
+            description='Voice AI on your servers. Starter costs €25,000 for Italian during office hours. Business costs €45,000 for Italian and English around the clock.',
             eyebrow='On-premise product', h1='VoiceAI On-Premise: the voice assistant that answers for your company.',
-            lead='Intelligent switchboard, 24/7 customer service and call transcription. Voice engine on your servers, with integrations defined for the project.',
-            cta=('Request a demo', 'contact.html'), ghost=('See pricing', '#pricing'),
+            lead='Intelligent switchboard and call transcription, with 24/7 customer service from the Business plan. Voice engine on your servers, with integrations defined for the project.',
+            cta=('Request a VoiceAI demo', enquiry_url(lang, 'voiceai', request='demo')), ghost=('See pricing', '#pricing'),
             image=(IMG_MEET, 'Two people in a business conversation at a table by a window'), glass=('Call in progress · sample', ['Request recognised: order status', 'Data read from the ERP', 'No hand-off needed']),
             breadcrumb=[('Home', 'index.html'), ('Products', 'products.html'), ('VoiceAI On-Premise', '')], crumb_urls=['en/index.html', 'en/products.html', 'en/voiceai-on-premise.html'],
             sections=[
+                ('answer', '<strong>Fictional call transcript.</strong> “Hello, has order 482 shipped?”',
+                 [('Check', 'After verifying the caller’s identity and permissions, VoiceAI looks up the shipment status.'),
+                  ('Reply', '“Pickup is scheduled for 4 pm today. Would you like to speak to logistics about changing the time?”'),
+                  ('Handoff', 'If the caller wants to reschedule or the system is unavailable, VoiceAI offers to transfer the call and leaves the order unchanged.')],
+                 link('How to connect an order system', 'mcp-development.html')),
                 ('features', 'Use cases', 'What VoiceAI does for your company.', 'It handles voice communications with local processing and controlled access.', [
                     ('phone', 'Intelligent switchboard', 'Answers calls, routes them to the right department, books appointments and handles recurring requests on its own.'),
                     ('clock', '24/7 customer service', 'Resolves first-level requests, collects information for complex cases and hands the call to an operator when needed.'),
@@ -187,21 +198,21 @@ def voiceai(lang):
                     ('wallet', 'Predictable costs', 'Upfront investment and fixed maintenance: no cost per minute or per call.'),
                     ('server', 'Local functions', 'The voice engine can run without internet access. Telephony and integrations retain their own connectivity requirements.'),
                     ('hand', 'Infrastructure control', 'You manage the servers and can evaluate replaceable components. Licences and connected services remain subject to vendor terms.')], 3),
-                ('packages', 'Pricing', 'Three formats, no hidden costs.', 'Prices exclude VAT. Hardware supplied on request.', [
-                    ('Starter', '€25,000', '1 line', 'To start with voice automation.', ['Office hours (8:00–18:00)', 'Italian only', 'Basic CRM integration', 'Analytics dashboard', 'Team training (4 hours)'], 'contact.html', 'Request a quote'),
-                    ('Business', '€45,000', '5 lines', 'For medium-to-high call volumes.', ['24/7', 'Italian and English', 'CRM and ERP integration', 'Custom reports', 'Team training (8 hours)'], 'contact.html', 'Request a demo'),
-                    ('Enterprise', 'from €75,000', 'unlimited lines', 'For organisations with several sites.', ['Guaranteed service level', 'More languages and custom voice', 'Unlimited custom integrations', 'Dedicated support', 'Pre-configured server included'], 'contact.html', 'Talk to the team')], 'Combining VoiceAI with KnowledgeAI Enterprise gives a 15% discount on the total.', ('Explore KnowledgeAI', 'knowledgeai-enterprise.html'), 'pricing'),
+                ('packages', 'Pricing', 'Choose a plan by number of lines.', 'One-off licence prices exclude VAT. Ask for annual support costs. Enterprise includes a server. Other plans can include one on request.', [
+                    ('Starter', '€25,000', '1 line', 'To start with voice automation.', ['Office hours (8:00–18:00)', 'Italian only', 'Basic CRM integration', 'Analytics dashboard', 'Team training (4 hours)'], enquiry_url(lang, 'voiceai', 'starter', 'quote'), 'Request a quote'),
+                    ('Business', '€45,000', '5 lines', 'For medium-to-high call volumes.', ['24/7', 'Italian and English', 'CRM and ERP integration', 'Custom reports', 'Team training (8 hours)'], enquiry_url(lang, 'voiceai', 'business', 'demo'), 'Request a demo'),
+                    ('Enterprise', 'from €75,000', 'unlimited lines', 'For organisations with several sites.', ['Guaranteed service level', 'More languages and custom voice', 'Unlimited custom integrations', 'Dedicated support', 'Pre-configured server included'], enquiry_url(lang, 'voiceai', 'enterprise', 'quote'), 'Request a quote')], 'Combining VoiceAI with KnowledgeAI Enterprise gives a 15% discount on the total.', ('Explore KnowledgeAI', 'knowledgeai-enterprise.html'), 'pricing'),
                 ('specs', 'Specifications', 'What the installation requires.', None, [
                     ('Hardware requirements', ['NVIDIA RTX 4090 (recommended) or A100 GPU, 24 GB VRAM', '64 GB RAM (128 GB recommended)', '1 TB NVMe SSD storage', '16+ core CPU', '1 Gbps local network', 'Pre-configured server available as an option']),
                     ('Supported integrations', ['Telephony: SIP trunk, PBX, VoIP', 'CRM: Salesforce, HubSpot, Zoho, Pipedrive', 'ERP: Zucchetti, TeamSystem, SAP, Odoo', 'Ticketing: Zendesk, Freshdesk, ServiceNow', 'Calendars: Google, Outlook, Calendly', 'REST APIs and webhooks for custom systems'])]),
                 ('faq', [
-                    ('How much does VoiceAI On-Premise cost?', 'From €25,000 (Starter, one line, office hours) to €45,000 (Business, five lines, 24/7) up to over €75,000 for the Enterprise version with unlimited lines and server included. Prices exclude VAT.'),
+                    ('How much does VoiceAI On-Premise cost?', 'Starter costs €25,000 for one line during office hours. Business costs €45,000 for five lines operating 24/7. Enterprise starts at €75,000 with unlimited lines and a server included. Prices exclude VAT.'),
                     ('How does it integrate with my switchboard?', 'Through SIP trunk, PBX or VoIP. During installation we configure routing, hours and the cases in which to hand the call to an operator.'),
                     ('How long does activation take?', 'The initial estimate is 4–6 weeks, including integrations and training. The schedule is confirmed after reviewing hardware, access, data and the systems to connect.'),
                     ('Does voice data really stay in the company?', 'Speech recognition, synthesis and transcription can run on the company server or in a private cloud. Flows to telephony, CRM and other connected services are defined in the configuration: local installation alone does not exclude external transfers.')]),
                 ('cta_default',),
             ])
-        ld = [ld_product(_pg(lang, 'en/voiceai-on-premise.html'), 'VoiceAI On-Premise', spec['description'], offer(low=25000, high=75000), 'Voice AI')]
+        ld = [ld_product(_pg(lang, 'en/voiceai-on-premise.html'), 'VoiceAI On-Premise', spec['description'], tier_offers([('Starter', 25000), ('Business', 45000)], ('Enterprise', 75000)), 'Voice AI')]
     return detail_page(lang, spec, ld)
 
 
@@ -215,10 +226,15 @@ def knowledgeai(lang):
             description='Chat aziendale che interroga manuali, contratti e procedure con tecnologia RAG, sui tuoi server: fonte citata, permessi per ruolo. Da €30.000.',
             eyebrow='Prodotto on-premise', h1='KnowledgeAI Enterprise: le risposte sono nei tuoi documenti.',
             lead='Una chat che interroga manuali, contratti e procedure con tecnologia RAG e collega le risposte ai documenti consultati. Installata sui tuoi server, con permessi per ruolo e tracciabilità completa.',
-            cta=('Richiedi una demo', 'contatti.html'), ghost=('Vedi i prezzi', '#prezzi'),
+            cta=('Richiedi una demo di KnowledgeAI', enquiry_url(lang, 'knowledgeai', request='demo')), ghost=('Vedi i prezzi', '#prezzi'),
             image=(IMG_DESK, 'Scrivania con computer portatile e quaderno di appunti'), glass=('Risposta · esempio', ['Domanda: garanzia sui pezzi di ricambio?', 'Fonte: Condizioni generali 2026, art. 7', 'Consultabile solo dal team commerciale']),
             breadcrumb=[('Home', 'index.html'), ('Prodotti', 'prodotti.html'), ('KnowledgeAI Enterprise', '')], crumb_urls=['index.html', 'prodotti.html', 'knowledgeai-enterprise.html'],
             sections=[
+                ('answer', '<strong>Esempio su un documento inventato.</strong> «Quanto dura la garanzia sui ricambi?»',
+                 [('Fonte', 'Condizioni generali 2026, articolo 7. «I ricambi della serie A sono coperti per 12 mesi dalla consegna.»'),
+                  ('Risposta con riferimento', '«Per la serie A sono 12 mesi dalla consegna (art. 7). Per altre serie la fonte non indica una durata.»'),
+                  ('Senza permessi', 'Se il ruolo non può leggere il documento e mancano altre fonti autorizzate, la risposta attesa è «Non ho una fonte consultabile per confermarlo».')],
+                 link('Come verifichiamo gli accessi', 'architettura-tecnica.html')),
                 ('features', 'Casi d’uso', 'Dove KnowledgeAI fa risparmiare tempo.', 'La conoscenza aziendale diventa accessibile con una domanda in linguaggio naturale.', [
                     ('book', 'Base di conoscenza interna', 'Procedure, regolamenti e buone pratiche interrogabili senza cercare tra i documenti. Utile per l’inserimento dei nuovi assunti.'),
                     ('cog', 'Documentazione tecnica', 'Tecnici e progettisti trovano specifiche, manuali e schemi senza sfogliare centinaia di PDF.'),
@@ -252,21 +268,21 @@ def knowledgeai(lang):
                     ('VoiceAI On-Premise', 'Porta le informazioni approvate nel servizio clienti vocale, definendo quando passare a un operatore.', 'voiceai-on-premise.html'),
                     ('Hosting MCP', 'Collega gli strumenti aziendali con permessi e registrazione degli accessi.', 'hosting-mcp.html'),
                     ('Agenti AI', 'Aggiungi azioni sui sistemi solo dopo avere definito approvazioni e controlli.', 'agenti-ai.html')]),
-                ('packages', 'Prezzi', 'Tre formule in base a utenti e archivio.', 'Prezzi IVA esclusa. Nessun costo per singola domanda.', [
-                    ('Team', '€30.000', 'fino a 50 utenti', 'Per un team o un reparto.', ['10 GB di documenti indicizzati', 'PDF, Word ed Excel', 'Applicazione web', 'Supporto via email', 'Formazione del team (4 ore)'], 'contatti.html', 'Richiedi un preventivo'),
-                    ('Business', '€55.000', 'fino a 200 utenti', 'Per aziende con esigenze di controllo degli accessi.', ['100 GB di documenti', 'Permessi per ruolo', 'Tutti i formati e riconoscimento del testo', 'Connettori SharePoint e Drive, Slack e Teams', 'Formazione del team (8 ore)'], 'contatti.html', 'Richiedi una demo'),
-                    ('Enterprise', 'da €85.000', 'utenti illimitati', 'Per organizzazioni con requisiti avanzati.', ['Archivio illimitato', 'Accesso unico (SSO) e Active Directory', 'Modelli personalizzati', 'Livello di servizio garantito e supporto dedicato', 'Server preconfigurato incluso'], 'contatti.html', 'Parla con il team')], 'Abbinando KnowledgeAI a VoiceAI On-Premise si ottiene uno sconto del 15% sul totale.', ('Scopri VoiceAI', 'voiceai-on-premise.html'), 'prezzi'),
+                ('packages', 'Prezzi', 'Tre formule in base a utenti e archivio.', 'Licenze una tantum, IVA esclusa. Nessun costo per singola domanda. Chiedi il costo del supporto annuale.', [
+                    ('Team', '€30.000', 'fino a 50 utenti', 'Per un team o un reparto.', ['10 GB di documenti indicizzati', 'PDF, Word ed Excel', 'Applicazione web', 'Supporto via email', 'Formazione del team (4 ore)'], enquiry_url(lang, 'knowledgeai', 'team', 'quote'), 'Richiedi un preventivo'),
+                    ('Business', '€55.000', 'fino a 200 utenti', 'Per aziende con esigenze di controllo degli accessi.', ['100 GB di documenti', 'Permessi per ruolo', 'Tutti i formati e riconoscimento del testo', 'Connettori SharePoint e Drive, Slack e Teams', 'Formazione del team (8 ore)'], enquiry_url(lang, 'knowledgeai', 'business', 'demo'), 'Richiedi una demo'),
+                    ('Enterprise', 'da €85.000', 'utenti illimitati', 'Per organizzazioni con requisiti avanzati.', ['Archivio illimitato', 'Accesso unico (SSO) e Active Directory', 'Modelli personalizzati', 'Livello di servizio garantito e supporto dedicato', 'Server preconfigurato incluso'], enquiry_url(lang, 'knowledgeai', 'enterprise', 'quote'), 'Richiedi un preventivo')], 'Abbinando KnowledgeAI a VoiceAI On-Premise si ottiene uno sconto del 15% sul totale.', ('Scopri VoiceAI', 'voiceai-on-premise.html'), 'prezzi'),
                 ('specs', 'Specifiche', 'Cosa serve per l’installazione.', None, [
                     ('Requisiti hardware', ['GPU NVIDIA RTX 4090 o A100, 24 GB di VRAM (48 GB per i modelli più grandi)', 'RAM 128 GB (256 GB consigliati)', 'Archiviazione 2 TB NVMe SSD', 'CPU 32+ core per l’indicizzazione', 'Rete locale 1 Gbps', 'I requisiti crescono con il volume dei documenti']),
                     ('Integrazioni supportate', ['Archivi: SharePoint, Google Drive, Confluence', 'Chat: Slack, Microsoft Teams', 'Autenticazione: Active Directory, LDAP, SAML, OAuth', 'Database: PostgreSQL, MySQL, SQL Server', 'Gestionali: Zucchetti, TeamSystem, SAP', 'API REST, webhook, GraphQL'])]),
                 ('faq', [
-                    ('Quanto costa KnowledgeAI Enterprise?', 'Da €30.000 (Team, fino a 50 utenti) a €55.000 (Business, fino a 200 utenti con permessi per ruolo) fino a oltre €85.000 per la versione Enterprise senza limiti. Prezzi IVA esclusa, nessun costo per domanda.'),
+                    ('Quanto costa KnowledgeAI Enterprise?', 'Team costa €30.000 per un massimo di 50 utenti. Business costa €55.000 per un massimo di 200 utenti con permessi per ruolo. Enterprise parte da €85.000 per un numero illimitato di utenti. Prezzi IVA esclusa, nessun costo per domanda.'),
                     ('Cosa vuol dire «risposte con fonte citata»?', 'Le risposte includono riferimenti ai passaggi recuperati. Una citazione permette la verifica, ma non prova da sola che la risposta sia corretta. Configuriamo il sistema per segnalare quando il contesto non è sufficiente; questo comportamento e gli eventuali errori vanno misurati nel collaudo.'),
                     ('I documenti restano in azienda?', 'Indicizzazione, ricerca e generazione possono avvenire sul server aziendale o in un cloud privato. Connettori ad archivi esterni e canali come Slack o Teams hanno flussi propri: il progetto deve definire dove transitano e vengono conservati documenti, domande e risposte.'),
                     ('Quanto tempo serve per l’attivazione?', 'La stima iniziale è di 4–8 settimane per installazione, archivi, indicizzazione, permessi e formazione. Volumi, qualità dei documenti e integrazioni possono modificare la pianificazione.')]),
                 ('cta_default',),
             ])
-        ld = [ld_product(_pg(lang, 'knowledgeai-enterprise.html'), 'KnowledgeAI Enterprise', spec['description'], offer(low=30000, high=85000), 'Enterprise knowledge assistant')]
+        ld = [ld_product(_pg(lang, 'knowledgeai-enterprise.html'), 'KnowledgeAI Enterprise', spec['description'], tier_offers([('Team', 30000), ('Business', 55000)], ('Enterprise', 85000)), 'Enterprise knowledge assistant')]
     else:
         spec = dict(
             path='en/knowledgeai-enterprise.html', alt='knowledgeai-enterprise.html', chat=False,
@@ -274,10 +290,15 @@ def knowledgeai(lang):
             description='A company chat that queries manuals, contracts and procedures with RAG, on your own servers: cited sources, role-based permissions. From €30,000.',
             eyebrow='On-premise product', h1='KnowledgeAI Enterprise: the answers are in your documents.',
             lead='A chat that queries manuals, contracts and procedures with RAG technology and links answers to the documents consulted. Installed on your servers, with permissions per role and full traceability.',
-            cta=('Request a demo', 'contact.html'), ghost=('See pricing', '#pricing'),
+            cta=('Request a KnowledgeAI demo', enquiry_url(lang, 'knowledgeai', request='demo')), ghost=('See pricing', '#pricing'),
             image=(IMG_DESK, 'Desk with a laptop and a notebook'), glass=('Answer · sample', ['Question: warranty on spare parts?', 'Source: General terms 2026, art. 7', 'Visible to the sales team only']),
             breadcrumb=[('Home', 'index.html'), ('Products', 'products.html'), ('KnowledgeAI Enterprise', '')], crumb_urls=['en/index.html', 'en/products.html', 'en/knowledgeai-enterprise.html'],
             sections=[
+                ('answer', '<strong>Fictional document example.</strong> “How long is the warranty on spare parts?”',
+                 [('Source', 'General terms 2026, article 7. “Series A spare parts are covered for 12 months from delivery.”'),
+                  ('Answer with citation', '“For Series A it is 12 months from delivery (article 7). The source gives no duration for other series.”'),
+                  ('Without permission', 'If the user cannot access the document and no other authorised source is available, the expected reply is “I have no accessible source to confirm that.”')],
+                 link('How we check access', 'technical-architecture.html')),
                 ('features', 'Use cases', 'Where KnowledgeAI saves time.', 'Company knowledge becomes accessible with a question in natural language.', [
                     ('book', 'Internal knowledge base', 'Procedures, policies and best practices queried without searching through documents. Useful for onboarding new hires.'),
                     ('cog', 'Technical documentation', 'Technicians and designers find specifications, manuals and drawings without leafing through hundreds of PDFs.'),
@@ -311,21 +332,21 @@ def knowledgeai(lang):
                     ('VoiceAI On-Premise', 'Bring approved information into voice customer service, defining when to hand off to an operator.', 'voiceai-on-premise.html'),
                     ('MCP hosting', 'Connect business tools with permissions and access logging.', 'mcp-hosting.html'),
                     ('AI agents', 'Add actions in business systems after defining approvals and controls.', 'ai-agents.html')]),
-                ('packages', 'Pricing', 'Three formats based on users and archive size.', 'Prices exclude VAT. No cost per question.', [
-                    ('Team', '€30,000', 'up to 50 users', 'For a team or department.', ['10 GB of indexed documents', 'PDF, Word and Excel', 'Web application', 'Email support', 'Team training (4 hours)'], 'contact.html', 'Request a quote'),
-                    ('Business', '€55,000', 'up to 200 users', 'For companies needing access control.', ['100 GB of documents', 'Permissions per role', 'All formats and text recognition', 'SharePoint and Drive, Slack and Teams connectors', 'Team training (8 hours)'], 'contact.html', 'Request a demo'),
-                    ('Enterprise', 'from €85,000', 'unlimited users', 'For organisations with advanced requirements.', ['Unlimited archive', 'Single sign-on and Active Directory', 'Custom models', 'Guaranteed service level and dedicated support', 'Pre-configured server included'], 'contact.html', 'Talk to the team')], 'Combining KnowledgeAI with VoiceAI On-Premise gives a 15% discount on the total.', ('Explore VoiceAI', 'voiceai-on-premise.html'), 'pricing'),
+                ('packages', 'Pricing', 'Three formats based on users and archive size.', 'One-off licence prices exclude VAT. There is no per-question fee. Ask for annual support costs.', [
+                    ('Team', '€30,000', 'up to 50 users', 'For a team or department.', ['10 GB of indexed documents', 'PDF, Word and Excel', 'Web application', 'Email support', 'Team training (4 hours)'], enquiry_url(lang, 'knowledgeai', 'team', 'quote'), 'Request a quote'),
+                    ('Business', '€55,000', 'up to 200 users', 'For companies needing access control.', ['100 GB of documents', 'Permissions per role', 'All formats and text recognition', 'SharePoint and Drive, Slack and Teams connectors', 'Team training (8 hours)'], enquiry_url(lang, 'knowledgeai', 'business', 'demo'), 'Request a demo'),
+                    ('Enterprise', 'from €85,000', 'unlimited users', 'For organisations with advanced requirements.', ['Unlimited archive', 'Single sign-on and Active Directory', 'Custom models', 'Guaranteed service level and dedicated support', 'Pre-configured server included'], enquiry_url(lang, 'knowledgeai', 'enterprise', 'quote'), 'Request a quote')], 'Combining KnowledgeAI with VoiceAI On-Premise gives a 15% discount on the total.', ('Explore VoiceAI', 'voiceai-on-premise.html'), 'pricing'),
                 ('specs', 'Specifications', 'What the installation requires.', None, [
                     ('Hardware requirements', ['NVIDIA RTX 4090 or A100 GPU, 24 GB VRAM (48 GB for larger models)', '128 GB RAM (256 GB recommended)', '2 TB NVMe SSD storage', '32+ core CPU for indexing', '1 Gbps local network', 'Requirements grow with document volume']),
                     ('Supported integrations', ['Repositories: SharePoint, Google Drive, Confluence', 'Chat: Slack, Microsoft Teams', 'Authentication: Active Directory, LDAP, SAML, OAuth', 'Databases: PostgreSQL, MySQL, SQL Server', 'ERP: Zucchetti, TeamSystem, SAP', 'REST API, webhooks, GraphQL'])]),
                 ('faq', [
-                    ('How much does KnowledgeAI Enterprise cost?', 'From €30,000 (Team, up to 50 users) to €55,000 (Business, up to 200 users with permissions per role) up to over €85,000 for the unlimited Enterprise version. Prices exclude VAT, no cost per question.'),
+                    ('How much does KnowledgeAI Enterprise cost?', 'Team costs €30,000 for up to 50 users. Business costs €55,000 for up to 200 users with role-based permissions. Enterprise starts at €85,000 for unlimited users. Prices exclude VAT, no cost per question.'),
                     ('What does “answers with cited sources” mean?', 'Answers include references to retrieved passages. A citation enables verification but does not by itself prove that the answer is correct. We configure the system to flag insufficient context; this behaviour and any errors must be measured during acceptance testing.'),
                     ('Do the documents stay in the company?', 'Indexing, search and generation can run on the company server or in a private cloud. External repositories and channels such as Slack or Teams have their own data flows: the project must define where documents, questions and answers travel and are stored.'),
                     ('How long does activation take?', 'The initial estimate is 4–8 weeks for installation, repositories, indexing, permissions and training. Document volume, quality and integrations can change the schedule.')]),
                 ('cta_default',),
             ])
-        ld = [ld_product(_pg(lang, 'en/knowledgeai-enterprise.html'), 'KnowledgeAI Enterprise', spec['description'], offer(low=30000, high=85000), 'Enterprise knowledge assistant')]
+        ld = [ld_product(_pg(lang, 'en/knowledgeai-enterprise.html'), 'KnowledgeAI Enterprise', spec['description'], tier_offers([('Team', 30000), ('Business', 55000)], ('Enterprise', 85000)), 'Enterprise knowledge assistant')]
     return detail_page(lang, spec, ld)
 
 
@@ -334,7 +355,7 @@ def knowledgeai(lang):
 def hosting_mcp(lang):
     if lang == 'it':
         path = 'hosting-mcp.html'
-        contact = 'contatti.html?interesse=mcp#richiesta'
+        contact = enquiry_url(lang, 'mcp', request='assessment')
         spec = dict(
             path=path, alt='en/mcp-hosting.html', chat=False,
             title='Hosting server MCP per PMI italiane da €290/mese | PugliAI',
@@ -362,10 +383,10 @@ def hosting_mcp(lang):
                     ('eye', 'Monitoraggio', 'Controlliamo se il server risponde e configuriamo avvisi in caso di problemi. Il piano Business include un rapporto mensile sull’utilizzo.'),
                     ('cog', 'Aggiornamenti', 'Applichiamo gli aggiornamenti del server MCP e le correzioni di sicurezza. Sono inclusi in tutti i piani.'),
                     ('users', 'Supporto e formazione', 'Affianchiamo il tuo personale tecnico e documentiamo le funzioni disponibili e le regole di accesso.')], 3),
-                ('packages', 'Prezzi', 'Quanto costa l’hosting MCP?', 'Canoni mensili IVA esclusa. Tutti i piani includono aggiornamenti e monitoraggio.', [
-                    ('Starter', '€290/mese', '1 server', 'Per iniziare con uno o due collegamenti.', ['Fino a 2 connettori standard', 'Aggiornamenti e correzioni di sicurezza', 'Monitoraggio della disponibilità', 'Registro degli accessi', 'Supporto via email'], contact, 'Valuta il piano Starter'),
-                    ('Business', '€590/mese', 'alta affidabilità', 'Per collegare più sistemi e reparti.', ['Fino a 5 connettori', 'Accesso unico (SSO)', 'Registro degli accessi avanzato', 'Livello di servizio garantito', 'Rapporti mensili sull’utilizzo'], contact, 'Richiedi una demo'),
-                    ('Enterprise', 'su misura', 'più sedi', 'Per infrastrutture complesse.', ['Connettori illimitati', 'Integrazioni su misura', 'Alta disponibilità e ridondanza', 'Regole di accesso avanzate', 'Supporto dedicato'], contact, 'Parla con il team')], 'Prima di scegliere il piano, verifichiamo se il tuo software richiede un connettore su misura.', ('Scopri lo sviluppo di server MCP', 'sviluppo-mcp.html'), 'prezzi'),
+                ('packages', 'Prezzi', 'Quanto costa l’hosting MCP?', 'Il canone copre la gestione, gli aggiornamenti e il monitoraggio. Verifichiamo a parte i costi del server o del cloud privato e dello sviluppo su misura. IVA esclusa.', [
+                    ('Starter', '€290/mese', '1 server', 'Per iniziare con uno o due collegamenti.', ['Fino a 2 connettori standard', 'Aggiornamenti e correzioni di sicurezza', 'Monitoraggio della disponibilità', 'Registro degli accessi', 'Supporto via email'], enquiry_url(lang, 'mcp', 'starter', 'assessment'), 'Valuta il piano Starter'),
+                    ('Business', '€590/mese', 'alta affidabilità', 'Per collegare più sistemi e reparti.', ['Fino a 5 connettori', 'Accesso unico (SSO)', 'Registro degli accessi avanzato', 'Livello di servizio garantito', 'Rapporti mensili sull’utilizzo'], enquiry_url(lang, 'mcp', 'business', 'demo'), 'Richiedi una demo'),
+                    ('Enterprise', 'su misura', 'più sedi', 'Per infrastrutture complesse.', ['Connettori illimitati', 'Integrazioni su misura', 'Alta disponibilità e ridondanza', 'Regole di accesso avanzate', 'Supporto dedicato'], enquiry_url(lang, 'mcp', 'enterprise', 'quote'), 'Richiedi un preventivo')], 'Prima di scegliere un piano, indicaci quali programmi usi e quali operazioni deve poter eseguire l’assistente.', ('Scopri lo sviluppo di server MCP', 'sviluppo-mcp.html'), 'prezzi'),
                 ('faq', [
                     ('Che differenza c’è tra sviluppo e hosting MCP?', 'Lo sviluppo serve a creare il collegamento e a definire le operazioni disponibili, come cercare una spedizione. L’hosting serve a far funzionare il server nel tempo. Se hai già un server MCP, possiamo prima valutarne la compatibilità con la tua infrastruttura.'),
                     ('Serve un nuovo server fisico in ufficio?', 'Dipende dalle risorse disponibili. Possiamo valutare i server che usi già in azienda, una soluzione detta anche on-premise, oppure un cloud privato che controlli tu.'),
@@ -377,7 +398,7 @@ def hosting_mcp(lang):
             ])
     else:
         path = 'en/mcp-hosting.html'
-        contact = 'contact.html?interesse=mcp#richiesta'
+        contact = enquiry_url(lang, 'mcp', request='assessment')
         spec = dict(
             path=path, alt='hosting-mcp.html', chat=False,
             title='MCP hosting for Italian SMEs from €290/month | PugliAI',
@@ -405,10 +426,10 @@ def hosting_mcp(lang):
                     ('eye', 'Monitoring', 'We check that the server responds and set up alerts for issues. The Business plan includes a monthly usage report.'),
                     ('cog', 'Updates', 'We apply MCP server updates and security patches. These are included in all plans.'),
                     ('users', 'Support and training', 'We work with your IT staff and document the available functions and access rules.')], 3),
-                ('packages', 'Pricing', 'How much does MCP hosting cost?', 'Monthly fees exclude VAT. All plans include updates and monitoring.', [
-                    ('Starter', '€290/month', '1 server', 'For your first one or two connections.', ['Up to 2 standard connectors', 'Updates and security patches', 'Availability monitoring', 'Access log', 'Email support'], contact, 'Discuss the Starter plan'),
-                    ('Business', '€590/month', 'high availability', 'For multiple systems and teams.', ['Up to 5 connectors', 'Single sign-on', 'Advanced access log', 'Guaranteed service level', 'Monthly usage reports'], contact, 'Request a demo'),
-                    ('Enterprise', 'custom pricing', 'multi-site', 'For complex infrastructure.', ['Unlimited connectors', 'Custom integrations', 'High availability and redundancy', 'Advanced access rules', 'Dedicated support'], contact, 'Talk to the team')], 'Before you pick a plan, we check whether your software needs a custom connector.', ('Explore MCP server development', 'mcp-development.html'), 'pricing'),
+                ('packages', 'Pricing', 'How much does MCP hosting cost?', 'The monthly fee covers management, updates and monitoring. We assess server or private cloud costs and custom development separately. Prices exclude VAT.', [
+                    ('Starter', '€290/month', '1 server', 'For your first one or two connections.', ['Up to 2 standard connectors', 'Updates and security patches', 'Availability monitoring', 'Access log', 'Email support'], enquiry_url(lang, 'mcp', 'starter', 'assessment'), 'Discuss the Starter plan'),
+                    ('Business', '€590/month', 'high availability', 'For multiple systems and teams.', ['Up to 5 connectors', 'Single sign-on', 'Advanced access log', 'Guaranteed service level', 'Monthly usage reports'], enquiry_url(lang, 'mcp', 'business', 'demo'), 'Request a demo'),
+                    ('Enterprise', 'custom pricing', 'multi-site', 'For complex infrastructure.', ['Unlimited connectors', 'Custom integrations', 'High availability and redundancy', 'Advanced access rules', 'Dedicated support'], enquiry_url(lang, 'mcp', 'enterprise', 'quote'), 'Request a quote')], 'Before choosing a plan, tell us which programs you use and what the assistant should be allowed to do.', ('Explore MCP server development', 'mcp-development.html'), 'pricing'),
                 ('faq', [
                     ('What is the difference between MCP development and hosting?', 'Development creates the connection and defines available actions, such as looking up a shipment. Hosting keeps the server running. If you already have an MCP server, we can check whether it fits your infrastructure.'),
                     ('Do I need a new physical server in my office?', 'That depends on your available capacity. We can assess your existing on-premise servers or a private cloud you control.'),
@@ -418,8 +439,8 @@ def hosting_mcp(lang):
                     ('What does MCP mean in plain English?', '<p>It is a common set of rules an AI assistant can use to request information from another program and get a result. Our <a href="what-is-mcp.html">introduction to MCP</a> shows how this works and what you can authorise.</p>')]),
                 ('cta', 'Which software do you want to connect?', 'Tell us which software and assistant you use and give us one question you’d like to ask. Sample data is enough.', 'Request a free assessment', contact, 'Email sales@pugliai.com', 'mailto:sales@pugliai.com'),
             ])
-    name = 'Hosting MCP On-Premise' if lang == 'it' else 'On-Premise MCP Hosting'
-    ld = [ld_product(_pg(lang, path), name, spec['description'], offer(price=290, unit='MONTH'), 'Managed MCP servers')]
+    name = 'Hosting MCP gestito' if lang == 'it' else 'Managed MCP hosting'
+    ld = [ld_product(_pg(lang, path), name, spec['description'], tier_offers([('Starter', 290), ('Business', 590)], unit='MONTH'), 'Managed MCP servers')]
     return detail_page(lang, spec, ld)
 
 
@@ -433,10 +454,15 @@ def architettura(lang):
             description='Come sono costruite le soluzioni AI di PugliAI: livelli di interfaccia, applicazione, modelli, dati e infrastruttura; stack, sicurezza e integrazioni.',
             eyebrow='Architettura tecnica', h1='Come sono costruite le nostre soluzioni.',
             lead='Un’architettura a livelli, con componenti aperti e sostituibili, pensata per integrarsi con i sistemi che l’azienda usa già e per girare dove i dati devono restare.',
-            cta=('Parla con il team tecnico', 'contatti.html'), ghost=('Vedi le infrastrutture AI', 'infrastrutture-ai.html'),
+            cta=('Chiedi una verifica tecnica', enquiry_url(lang, 'technical', request='assessment')), ghost=('Vedi le infrastrutture AI', 'infrastrutture-ai.html'),
             image=(IMG_WORK, 'Officina meccanica con macchine utensili alla luce del tramonto'), glass=('Livelli · esempio', ['Interfaccia: cruscotto web e API', 'Modelli: LLM on-premise', 'Dati: archivio vettoriale locale']),
             breadcrumb=[('Home', 'index.html'), ('Prodotti', 'prodotti.html'), ('Architettura tecnica', '')], crumb_urls=['index.html', 'prodotti.html', 'architettura-tecnica.html'],
             sections=[
+                ('answer', '<strong>Percorso dei dati, esempio con un ordine inventato.</strong> «Quando parte l’ordine 482 e quanto ci costa?»',
+                 [('Identità e permessi', 'Il sistema verifica il ruolo commerciale. Il connettore può leggere la spedizione ma blocca la richiesta del costo.'),
+                  ('Gestionale e modello', 'Il gestionale restituisce solo lo stato e l’ora di ritiro. Il modello formula la risposta con questi dati e segnala il limite di accesso.'),
+                  ('Registro', 'Il registro riporta operazione, ruolo, ora ed esito del controllo. Il valore riservato rimane escluso.')],
+                 link('Prova la verifica dei permessi', 'cos-e-mcp.html#esempio')),
                 ('features', 'I cinque livelli', 'Dall’interfaccia all’infrastruttura.', None, [
                     ('eye', 'Interfaccia', 'Cruscotti web, chat e API REST per integrare le funzioni AI negli strumenti che il team usa ogni giorno.'),
                     ('cog', 'Applicazione', 'Microservizi in container per orchestrare modelli, regole di business e flussi di lavoro.'),
@@ -471,10 +497,15 @@ def architettura(lang):
             description='How PugliAI’s AI solutions are built: interface, application, model, data and infrastructure layers; technology stack, security and integrations.',
             eyebrow='Technical architecture', h1='How our solutions are built.',
             lead='A layered architecture with open, replaceable components, designed to integrate with the systems the company already uses and to run where the data has to stay.',
-            cta=('Talk to the technical team', 'contact.html'), ghost=('See AI infrastructure', 'ai-infrastructure.html'),
+            cta=('Request a technical review', enquiry_url(lang, 'technical', request='assessment')), ghost=('See AI infrastructure', 'ai-infrastructure.html'),
             image=(IMG_WORK, 'Machine workshop with machine tools in sunset light'), glass=('Layers · sample', ['Interface: web dashboard and API', 'Models: on-premise LLM', 'Data: local vector store']),
             breadcrumb=[('Home', 'index.html'), ('Products', 'products.html'), ('Technical architecture', '')], crumb_urls=['en/index.html', 'en/products.html', 'en/technical-architecture.html'],
             sections=[
+                ('answer', '<strong>Sample data flow for a fictional order.</strong> “When will order 482 ship and what did it cost us?”',
+                 [('Identity and access', 'The system checks the sales role. The connector permits a shipment lookup and blocks the request for cost.'),
+                  ('Order system and model', 'The order system returns only the status and pickup time. The model answers from those fields and explains the access restriction.'),
+                  ('Audit log', 'The log records the operation, role, time and outcome of the access check. The restricted value stays out of the log.')],
+                 link('Try the access check', 'what-is-mcp.html#example')),
                 ('features', 'The five layers', 'From interface to infrastructure.', None, [
                     ('eye', 'Interface', 'Web dashboards, chat and REST APIs to integrate AI functions into the tools the team uses every day.'),
                     ('cog', 'Application', 'Containerised microservices orchestrating models, business rules and workflows.'),

@@ -110,7 +110,8 @@
 /* ---------- Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-#valuta-processo { scroll-margin-top: 96px; }
+/* The cinematic layout already reserves 110px for the fixed navigation. */
+body:not(.cinematic-interior) :is(#richiesta, #prenota, #valuta-processo) { scroll-margin-top: 96px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -695,12 +696,16 @@ legend { font-size: 20px; font-weight: var(--w-medium); margin-bottom: var(--spa
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.table.table-wrap { max-inline-size: 100%; overflow-x: auto; }
+.table-wrap:focus-visible { outline: 3px solid #3266c7; outline-offset: 3px; }
+.table-hint { font-size: 14px; line-height: 1.45; margin: 12px 0 8px; color: inherit; }
 .table table { width: 100%; }
+.table tbody th { font-weight: var(--w-medium); font-size: 15px; }
 .table th, .table td { padding: 14px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 15px; }
 .table th { font-weight: var(--w-bold); font-size: 14px; }
 .table thead th:first-child { color: var(--text-2); font-weight: var(--w-regular); }
 .table th.is-brand { background: var(--color-lilac); }
-.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:last-child > * { border-bottom: 0; }
 .table td.is-brand { font-weight: var(--w-medium); }
 .table td.is-muted { color: var(--text-2); }
 .table--compact th, .table--compact td { padding: 10px 14px; font-size: 14px; }
@@ -847,6 +852,10 @@ legend { font-size: 20px; font-weight: var(--w-medium); margin-bottom: var(--spa
 .res-card .link-arrow { margin-top: auto; font-size: 14px; }
 
 /* ---------- ROI calculator ---------- */
+.industry-option, .result-item { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 410px) {
+  #calcForm .industry-grid, #resultsCard .result-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .industry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 720px) { .industry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .industry-option { display: flex; flex-direction: column; gap: 4px; padding: 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; text-align: left; transition: border-color .15s ease, background-color .15s ease; }

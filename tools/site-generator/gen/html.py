@@ -253,8 +253,8 @@ def breadcrumb(items):
     return f'<nav class="breadcrumb" aria-label="Breadcrumb">{"".join(parts)}</nav>'
 
 
-def table(head, rows, brand_col=1):
-    th = ''.join(('<th class="is-brand">' if i == brand_col else '<th>') + esc(h) + '</th>' for i, h in enumerate(head))
+def table(head, rows, brand_col=1, *, label):
+    th = ''.join(('<th scope="col" class="is-brand">' if i == brand_col else '<th scope="col">') + esc(h) + '</th>' for i, h in enumerate(head))
     body = ''
     for r in rows:
         tds = ''
@@ -262,11 +262,11 @@ def table(head, rows, brand_col=1):
             if i == brand_col:
                 tds += f'<td class="is-brand">{esc(c)}</td>'
             elif i == 0:
-                tds += f'<td>{esc(c)}</td>'
+                tds += f'<th scope="row">{esc(c)}</th>'
             else:
                 tds += f'<td class="is-muted">{esc(c)}</td>'
         body += f'<tr>{tds}</tr>'
-    return f'<div class="table-wrap"><div class="table"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></div>'
+    return f'<div class="table table-wrap" role="region" tabindex="0" aria-label="{esc(label)}"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def answer_block(lead_html, facts, meta_html=''):
