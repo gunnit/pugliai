@@ -83,7 +83,7 @@ def servizi(lang):
                   ('Garanzia', 'Contrattuale: KPI misurabili definiti insieme prima dell’avvio. Se entro 12 mesi non raggiungiamo un ROI del 150%, continuiamo a lavorare senza costi aggiuntivi.'),
                   ('Settori', 'Manifatturiero, moda e lusso, servizi finanziari, sanità, turismo, agroalimentare, retail e studi professionali.'),
                   ('Prerequisiti', 'Nessuna competenza tecnica richiesta. PMI da 10 a 500 dipendenti, in tutta Italia.')],
-                 f'A cura di <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prezzi IVA esclusa · <a href="termini.html">Condizioni della garanzia</a> · Aggiornato il {modified_date_text("servizi.html", lang)}'),
+                 f'A cura di <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · <a href="investimenti-ai.html">Prezzi di servizi e prodotti</a> (IVA esclusa) · <a href="termini.html">Condizioni della garanzia</a> · Aggiornato il {modified_date_text("servizi.html", lang)}'),
                 ('features', 'Integrazioni per le PMI', 'Collega ChatGPT o Claude al tuo gestionale.',
                  '«Quali ordini dovevano partire ieri e sono ancora in magazzino?» Con un collegamento su misura, l’assistente può cercare la risposta nel gestionale senza che tu debba esportare un foglio Excel.', [
                     ('plug', 'Sviluppo di server MCP', 'MCP è lo standard che permette all’AI di comunicare con il tuo software. Creiamo il collegamento e definiamo con te quali dati può leggere.', 'sviluppo-mcp.html', 'Come sviluppiamo il collegamento'),
@@ -136,7 +136,7 @@ def servizi(lang):
                   ('Guarantee', 'Contractual: measurable KPIs agreed before kick-off. If 150% ROI is not reached within 12 months, we keep working at no extra cost.'),
                   ('Sectors', 'Manufacturing, fashion and luxury, financial services, healthcare, tourism, agrifood, retail and professional firms.'),
                   ('Prerequisites', 'No technical skills required. SMEs with 10 to 500 employees, across Italy.')],
-                 f'By <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · Prices exclude VAT · <a href="terms.html">Guarantee terms</a> · Updated on {modified_date_text("en/services.html", lang)}'),
+                 f'By <a href="gregor-maric.html">Gregor Marić, CEO &amp; Founder</a> · <a href="ai-investment.html">Service and product pricing</a> (excluding VAT) · <a href="terms.html">Guarantee terms</a> · Updated on {modified_date_text("en/services.html", lang)}'),
                 ('features', 'Integrations for SMEs', 'Connect ChatGPT or Claude to your business software.',
                  '“Which orders were due to ship yesterday but are still in the warehouse?” With a custom connection, your assistant can check your order system without you having to export a spreadsheet.', [
                     ('plug', 'MCP server development', 'MCP is the standard that lets AI communicate with your software. We build the connection and work with you to decide which data the assistant can read.', 'mcp-development.html', 'How we build the connection'),
@@ -160,7 +160,7 @@ def servizi(lang):
                     ('server', 'AI infrastructure', 'On-premise, private-cloud and hybrid architectures to run AI securely.', 'ai-infrastructure.html', 'Read more'),
                     ('flag', 'POC Framework', 'A structured 8-week pilot to validate a use case before investing.', 'poc-framework.html', 'Read more')], 4),
                 ('links', 'Further reading', 'To decide with full knowledge.', [
-                    ('AI costs for SMEs', 'A guide to costs and budgeting for an artificial intelligence project.', 'ai-investment.html'),
+                    ('Plans and pricing', 'Compare consulting fees, software licences and monthly charges.', 'ai-investment.html'),
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html'),
                     ('ROI calculator', 'Estimate the potential return of AI for your company in a few minutes.', 'roi-calculator.html')]),
                 ('faq', [
@@ -201,7 +201,7 @@ def consulenza(lang):
                  [('Impegno attuale', 'Le verifiche occupano 5 ore a settimana. Per stimare le ore recuperabili bisogna sottrarre il tempo di revisione e i casi eccezionali.'),
                   ('Prima prova', 'Confronta 20 risposte con i dati del gestionale. Inizia dalla sola lettura, con un addetto alle vendite che controlla ogni risposta.'),
                   ('Quando fermarsi', 'Se appare un ordine di un altro cliente, sospendi la prova e verifica i permessi prima di ripeterla.')],
-                 link('Confronta AI Accelerator e gli altri percorsi', 'servizi.html#percorsi')),
+                 link('Confronta i prezzi dei tre percorsi', 'investimenti-ai.html#percorsi')),
                 ('features', 'Cosa facciamo', 'Sei servizi, un unico obiettivo: decisioni migliori.', None, [
                     ('search', 'Valutazione della maturità AI', 'Analisi di infrastruttura, dati, competenze e processi per capire da dove partire e cosa evitare.'),
                     ('flag', 'Roadmap strategica', 'Priorità, sequenza dei progetti, risorse e traguardi misurabili su 3–12 mesi.'),
@@ -243,7 +243,7 @@ def consulenza(lang):
                  [('Current effort', 'The team spends 5 hours a week checking orders. Deduct review time and exceptions before estimating the time it could save.'),
                   ('First test', 'Compare 20 replies with the order system. Start with read-only access and a sales rep checking each answer.'),
                   ('Stop condition', 'If a reply includes another customer’s order, stop the test and review permissions before running it again.')],
-                 link('Compare AI Accelerator with the other programmes', 'services.html#programmes')),
+                 link('Compare prices for all three programmes', 'ai-investment.html#programmes')),
                 ('features', 'What we do', 'Six services, one goal: better decisions.', None, [
                     ('search', 'AI maturity assessment', 'Analysis of infrastructure, data, skills and processes to understand where to start and what to avoid.'),
                     ('flag', 'Strategic roadmap', 'Priorities, project sequence, resources and measurable milestones over 3–12 months.'),
@@ -260,7 +260,7 @@ def consulenza(lang):
                 ('links', 'Further reading', 'Useful reading for those leading the change.', [
                     ('CEO AI guide', 'What business leaders need to know before adopting AI.', 'ceo-ai-guide-2025.html'),
                     ('POC Framework', 'Validate a use case in 8 weeks before investing.', 'poc-framework.html'),
-                    ('AI investment', 'Programmes, products and payment options.', 'ai-investment.html')]),
+                    ('Plans and pricing', 'Compare consulting fees, software licences and monthly charges.', 'ai-investment.html')]),
                 ('faq', [
                     ('How does AI strategy consulting for SMEs work?', 'We start from a full review of your processes, identify the highest-impact opportunities and build a roadmap with priorities, timing and budget. Then we support implementation with weekly or monthly sessions, for 3–12 months.'),
                     ('How long does a consulting project last?', 'From 3 to 12 months depending on the goals. The assessment takes 2–3 weeks, strategy and roadmap 1–2 weeks; implementation support follows, with verifiable milestones.'),

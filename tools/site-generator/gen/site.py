@@ -15,7 +15,8 @@ GA_ID = 'G-L7711R1PDP'
 FORMCARRY = 'https://formcarry.com/s/xWKwXtJvS4C'
 # Applications use the configured PugliAI inbox; their source field identifies them.
 FORMCARRY_ACCELERATOR = FORMCARRY
-CHAT_WIDGET = '<script src="https://chatniuexa.onrender.com/widget.js" data-chatbot-id="cmm7mojtm0001fzrkekjpfh84" defer></script>'
+# Separate PugliAI profiles keep the greeting, voice and conversation history in the page language.
+CHATBOT_IDS = {'it': 'cmy94w15h011a12aab4db6811', 'en': 'cmy94w1bdc9b1598bcfced168'}
 OG_IMAGE = SITE + '/src/assets/img/2026/og-pugliai-2026.jpg'
 OG_IMAGE_SIZE = ('1200', '630')
 # Rendered from the same text with node tools/cinematic/build-social.mjs.
@@ -245,7 +246,7 @@ FOOTER = {
     'it': {
         'cols': [
             ('Servizi', [('Sviluppo server MCP', 'sviluppo-mcp.html'), ('Plugin AI e connettori', 'plugin-ai.html'), ('Consulenza strategica', 'consulenza-strategica.html'), ('Agenti AI', 'agenti-ai.html'), ('Infrastrutture AI', 'infrastrutture-ai.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'acceleratore.html'), ('Tutti i servizi', 'servizi.html')]),
-            ('Prodotti', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('Hosting MCP', 'hosting-mcp.html'), ('Architettura tecnica', 'architettura-tecnica.html'), ('Tutti i prodotti', 'prodotti.html')]),
+            ('Prodotti', [('Prezzi e piani', 'investimenti-ai.html'), ('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('Hosting MCP', 'hosting-mcp.html'), ('Architettura tecnica', 'architettura-tecnica.html'), ('Tutti i prodotti', 'prodotti.html')]),
             ('Settori', [('Manifatturiero', 'manifatturiero.html'), ('Moda e lusso', 'moda-lusso.html'), ('Servizi finanziari', 'servizi-finanziari.html'), ('Tutti i settori', 'settori.html')]),
             ('Risorse', [('Cos’è MCP?', 'cos-e-mcp.html'), ('Guida AI per CEO', 'guida-ai-ceo-2025.html'), ('Scenari per settore', 'casi-studio.html'), ('Calcolatore ROI', 'roi-calculator.html'), ('Risorse formative', 'risorse-formative.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html'), ('Tutte le risorse', 'risorse.html')]),
         ],
@@ -260,7 +261,7 @@ FOOTER = {
     'en': {
         'cols': [
             ('Services', [('MCP server development', 'mcp-development.html'), ('AI plugins and connectors', 'ai-plugins.html'), ('Strategic consulting', 'strategic-consulting.html'), ('AI agents', 'ai-agents.html'), ('AI infrastructure', 'ai-infrastructure.html'), ('POC Framework', 'poc-framework.html'), ('PugliAI Accelerator', 'accelerator.html'), ('All services', 'services.html')]),
-            ('Products', [('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('MCP Hosting', 'mcp-hosting.html'), ('Technical architecture', 'technical-architecture.html'), ('All products', 'products.html')]),
+            ('Products', [('Plans and pricing', 'ai-investment.html'), ('VoiceAI On-Premise', 'voiceai-on-premise.html'), ('KnowledgeAI Enterprise', 'knowledgeai-enterprise.html'), ('MCP Hosting', 'mcp-hosting.html'), ('Technical architecture', 'technical-architecture.html'), ('All products', 'products.html')]),
             ('Sectors', [('Manufacturing', 'manufacturing.html'), ('Fashion & luxury', 'fashion-luxury.html'), ('Financial services', 'financial-services.html'), ('All sectors', 'sectors.html')]),
             ('Resources', [('What is MCP?', 'what-is-mcp.html'), ('CEO AI guide', 'ceo-ai-guide-2025.html'), ('Sector examples', 'case-studies.html'), ('ROI calculator', 'roi-calculator.html'), ('Training resources', 'training-resources.html'), ('About us', 'about-us.html'), ('Contact', 'contact.html'), ('All resources', 'resources.html')]),
         ],
@@ -334,10 +335,10 @@ def contact_href(page):
 def navigation_fallback(page, main_id='main-content'):
     """Native disclosure navigation remains usable before JS loads or without it."""
     it = page.lang == 'it'
-    links = ([('Sviluppo MCP', 'sviluppo-mcp.html'), ('Servizi', 'servizi.html'), ('Prodotti', 'prodotti.html'), ('Settori', 'settori.html'),
+    links = ([('Sviluppo MCP', 'sviluppo-mcp.html'), ('Prezzi e piani', 'investimenti-ai.html'), ('Servizi', 'servizi.html'), ('Prodotti', 'prodotti.html'), ('Settori', 'settori.html'),
               ('Risorse', 'risorse.html'), ('Chi siamo', 'chi-siamo.html'), ('Contatti', 'contatti.html')]
              if it else
-             [('MCP development', 'mcp-development.html'), ('Services', 'services.html'), ('Products', 'products.html'), ('Sectors', 'sectors.html'),
+             [('MCP development', 'mcp-development.html'), ('Plans and pricing', 'ai-investment.html'), ('Services', 'services.html'), ('Products', 'products.html'), ('Sectors', 'sectors.html'),
               ('Resources', 'resources.html'), ('About', 'about-us.html'), ('Contact', 'contact.html')])
     contact = contact_href(page)
     menu_links = ''.join(f'<a href="{esc(page_link(page, href))}">{esc(label)} <span aria-hidden="true">↗</span></a>' for label, href in links)
@@ -464,7 +465,9 @@ def shell(page, body_html):
     if page.extra_scripts:
         scripts += '\n    ' + page.extra_scripts
     if page.chat:
-        scripts += '\n    ' + CHAT_WIDGET
+        scripts += (f'\n    <script src="https://chatniuexa.onrender.com/widget.js" '
+                    f'data-chatbot-id="{CHATBOT_IDS[page.lang]}" defer></script>'
+                    f'\n    <script src="{p}{versioned_asset("src/assets/js/pugliai-chat.js")}" defer></script>')
     if not page.standalone_body:
         scripts += f'\n    <script type="module" src="{p}{versioned_asset("src/assets/js/cinematic/interior.js")}"></script>'
     classes = page.body_class if page.standalone_body else ('cinematic-interior ' + page.body_class).strip()

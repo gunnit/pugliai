@@ -2,6 +2,7 @@
 from .html import *
 from .site import Page, ld_webpage, ld_faq, ld_org, FORMCARRY, SITE, modified_date_text, ORG
 from .templates import FAQ_TITLE
+from .connector_tasks import TASKS
 
 C_IT = dict(
     path='contatti.html', alt='en/contact.html',
@@ -59,6 +60,8 @@ C_IT.update(
     message='Come possiamo aiutarti?', message_ph='Descrivi in breve la tua esigenza. Puoi usare un esempio inventato.',
     message_hint='Evita dati personali, credenziali e informazioni riservate nel messaggio.',
     inquiry_label='Di cosa vuoi parlare?',
+    task_message='Quali programmi usi per questa attività?',
+    task_placeholder='Indica il software e, se li conosci, la versione e il piano di ChatGPT o Claude.',
     topics=[
         ('mcp', 'Collegare l’AI (MCP)', 'Quale programma vuoi collegare e cosa vuoi fare con l’AI?', 'Uso TeamSystem e vorrei chiedere a ChatGPT quali ordini sono in ritardo.'),
         ('voiceai', 'VoiceAI On-Premise', 'Quali chiamate vuoi gestire?', 'Vorrei gestire le richieste sullo stato degli ordini e passare le eccezioni a un operatore.'),
@@ -100,6 +103,8 @@ C_EN.update(
     message='How can we help?', message_ph='Briefly describe what you need. A fictional example is fine.',
     message_hint='Leave personal details, credentials and confidential information out of your message.',
     inquiry_label='What would you like to discuss?',
+    task_message='What software do you use for this task?',
+    task_placeholder='Name the software and, if you know them, the version and your ChatGPT or Claude plan.',
     topics=[
         ('mcp', 'Connect AI (MCP)', 'Which software would you like to connect and what should AI help you do?', 'We use TeamSystem and I’d like to ask ChatGPT which orders are overdue.'),
         ('voiceai', 'VoiceAI On-Premise', 'What calls would you like to handle?', 'I want to answer order status queries and pass exceptions to a person.'),
@@ -142,7 +147,7 @@ def discovery_source(c):
                   c['discovery_choices'], required=False, placeholder=c['discovery_empty'])
 
 
-def contact_intake(c):
+def contact_intake(c, lang):
     """The topic and message work without JS. Only valid URL choices activate the extra row."""
     topics = [('other', c['general_topic'], c['message'], c['message_ph']), *c['topics']]
     options = ''.join(f'<option value="{key}" data-message="{esc(prompt)}" data-placeholder="{esc(example)}">{esc(label)}</option>'
@@ -153,8 +158,12 @@ def contact_intake(c):
              ('accelerator', 'AI Accelerator'), ('transformation', 'AI Transformation'), ('partnership', 'AI Partnership'),
              ('rapid', 'Rapid POC'), ('standard', 'Standard POC'), *c['custom_plans']]
     plan = select(c['plan_label'], 'plan', 'plan', plans, required=False, placeholder=c['plan_empty'])
+    task = select('Attività' if lang == 'it' else 'Task', 'connector-task', 'connector_task',
+                  [(key, label) for key, _, label, *_ in TASKS[lang]], required=False,
+                  placeholder='Altra attività' if lang == 'it' else 'Another task')
     request = select(c['request_label'], 'request-type', 'request_type', c['request_choices'], required=False, placeholder=c['request_empty'])
     inquiry += (f'<div data-intake-options hidden><div class="form__row">'
+                f'<div data-task-choice hidden data-message="{esc(c["task_message"])}" data-placeholder="{esc(c["task_placeholder"])}">{task}</div>'
                 f'<div data-plan-choice hidden>{plan}</div><div data-request-choice hidden>{request}</div></div></div>').replace('<select ', '<select disabled ')
     process = (field(c['systems_label'], 'process-systems', 'process_systems', required=False, placeholder=c['systems_ph'])
                + field(c['volume_label'], 'work-volume', 'work_volume', required=False, placeholder=c['volume_ph'])
@@ -175,7 +184,7 @@ def contact_form(c, source, lang, select_html=''):
     intake_attrs = ''
     before = after = ''
     if source == 'contatti':
-        before, after = contact_intake(c)
+        before, after = contact_intake(c, lang)
         intake_attrs = f' data-process-intake data-process-submit="{esc(c["process_submit"])}" data-general-submit="{esc(c["submit"])}"'
     consent = (f'<div class="form-checkbox-group required"><input type="checkbox" id="privacy-consent" name="privacy_consent" class="form-checkbox" required aria-required="true" aria-describedby="privacy-error">'
                f'<label for="privacy-consent" class="form-checkbox-label">{c["consent_html"]}</label></div><span id="privacy-error" class="form-error" style="display:none;" aria-live="polite"></span>')

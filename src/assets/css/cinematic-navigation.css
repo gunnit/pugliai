@@ -1,7 +1,8 @@
 /* Shared cinematic navigation. Load after the page stylesheet; rules are scoped
    to the header so the homepage and interior content keep their own layouts. */
-/* Keep the external widget's shadow-DOM layers below menus and consent dialogs. */
-#chataziendale-widget-container { position: relative; z-index: 80; }
+/* Keep full-screen chat controls above the capsule, below open menus and consent dialogs. */
+#chataziendale-widget-container { position: relative; z-index: 120; }
+.cinematic-nav.is-open, .cinematic-nav:has(.c-nav__fallback[open]) { z-index: 140; }
 .cinematic-nav {
   position: fixed;
   z-index: 100;

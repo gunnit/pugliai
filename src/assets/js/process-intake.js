@@ -16,6 +16,23 @@
     control.disabled = !control.value;
   }
 
+  // The floating button can cover fields in the single-column layout.
+  // Leave the dialogue alone so an open conversation stays usable.
+  function keepFormClear(form) {
+    const launcher = document.getElementById('chataziendale-widget-container')?.shadowRoot?.getElementById('launcher');
+    if (!launcher || !window.IntersectionObserver) return;
+    const compact = window.matchMedia('(max-width: 1023px)');
+    let inView = false;
+    function sync() {
+      launcher.style.visibility = inView && compact.matches ? 'hidden' : '';
+    }
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }, { rootMargin: '-80px 0px 0px' }).observe(form);
+    compact.addEventListener('change', sync);
+  }
+
   function init() {
     document.querySelectorAll('form[data-process-intake]').forEach(function (form) {
       var inquiry = form.querySelector('[name="inquiry_type"]');
@@ -27,6 +44,8 @@
       if (!messageLabel || !submitLabel) return;
       const options = form.querySelector('[data-intake-options]');
       const plan = form.querySelector('[name="plan"]');
+      const task = form.querySelector('[name="connector_task"]');
+      const taskChoice = options.querySelector('[data-task-choice]');
       const request = form.querySelector('[name="request_type"]');
       const params = new URL(window.location.href).searchParams;
       let edited = false;
@@ -39,14 +58,18 @@
           option.hidden = option.disabled = !!option.value && !allowed.includes(option.value);
         }
         choose(plan, topic && params.get('piano'));
+        // A hosting tier and a software compatibility example are distinct enquiries.
+        choose(task, topic === 'mcp' && plan.disabled && params.get('caso'));
         choose(request, topic && params.get('richiesta'));
         const sameRequest = ['demo', 'quote'].includes(topic);
         if (sameRequest && request.value !== topic) choose(request, '');
         const showRequest = !sameRequest && !request.disabled;
+        const showContext = !task.disabled || !plan.disabled;
+        taskChoice.hidden = task.disabled;
         options.querySelector('[data-plan-choice]').hidden = plan.disabled;
         options.querySelector('[data-request-choice]').hidden = !showRequest;
-        options.hidden = plan.disabled && !showRequest;
-        options.firstElementChild.classList.toggle('form__row--2', !plan.disabled && showRequest);
+        options.hidden = !showContext && !showRequest;
+        options.firstElementChild.classList.toggle('form__row--2', showContext && showRequest);
       }
 
       function update() {
@@ -70,7 +93,7 @@
         fields.querySelectorAll('label[for="process-systems"]').forEach(function (label) {
           label.classList.toggle('form-label--required', process);
         });
-        const prompt = inquiry.selectedOptions[0] || inquiry.options[0];
+        const prompt = task.value && !task.disabled ? taskChoice : inquiry.selectedOptions[0] || inquiry.options[0];
         messageLabel.textContent = prompt.dataset.message;
         message.placeholder = prompt.dataset.placeholder;
         submitLabel.textContent = process ? form.dataset.processSubmit : form.dataset.generalSubmit;
@@ -102,9 +125,12 @@
       });
       inquiry.addEventListener('change', function () { edited = true; setContext(null); update(); });
       plan.addEventListener('change', function () { edited = true; });
+      task.addEventListener('change', function () { edited = true; update(); });
       request.addEventListener('change', function () { edited = true; });
       form.addEventListener('reset', function () { window.setTimeout(() => activate(window.location.hash), 0); });
       activate(window.location.hash);
+      // The deferred chat embed runs after this script.
+      window.addEventListener('load', () => keepFormClear(form), { once: true });
     });
   }
 

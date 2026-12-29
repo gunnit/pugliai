@@ -29,6 +29,28 @@ for (const [lang, development, guide, plugin, hosting, incoming] of [
   ['en', 'en/mcp-development.html', 'en/what-is-mcp.html#example', 'en/ai-plugins.html#options', 'en/mcp-hosting.html#pricing',
     ['en/ai-agents.html', 'en/technical-architecture.html']],
 ]) {
+  test(`${plugin} connects each visible task to a matching assessment option`, () => {
+    const [file, fragment] = plugin.split('#');
+    const html = main(file);
+    const home = main(lang === 'it' ? 'index.html' : 'en/index.html');
+    const contact = lang === 'it' ? 'contatti.html' : 'en/contact.html';
+    const options = main(contact).match(/<select [^>]*name="connector_task"[^>]*>(.*?)<\/select>/)[1];
+    assert.ok(anchors(home, site).some(link => link.href === site + plugin));
+    assert.ok(html.includes('id="' + fragment + '"'));
+    const tasks = Array.from(html.matchAll(/name="task" value="(\w+)" aria-controls="([^"]+)"/g));
+    assert.deepEqual(tasks.map(match => match[1]), ['quotes', 'documents', 'stock', 'updates']);
+    for (const [, task, id] of tasks) {
+      assert.ok(options.includes('value="' + task + '"'), task);
+      const example = html.split('class="connector-result" id="' + id + '">')[1].split('</a>')[0];
+      const [link] = anchors(example, site + file);
+      assert.equal(link.pathname, '/' + contact);
+      assert.equal(link.hash, '#richiesta');
+      assert.deepEqual(Object.fromEntries(link.searchParams), {
+        interesse: 'mcp', richiesta: 'assessment', caso: task,
+      });
+    }
+  });
+
   test(`${development} has a readable stock example and a local recording`, () => {
     const body = main(development);
     assert.match(body, /data-stock-total>80</);

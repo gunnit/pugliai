@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 from .site import offer
 
 
-def enquiry_url(lang, topic, plan=None, request=None):
+def enquiry_url(lang, topic, plan=None, request=None, *, task=None):
     """Keep the selection visible and editable on the contact form."""
     path = 'contatti.html' if lang == 'it' else 'contact.html'
     params = {'interesse': topic}
@@ -12,6 +12,8 @@ def enquiry_url(lang, topic, plan=None, request=None):
         params['piano'] = plan
     if request:
         params['richiesta'] = request
+    if task:
+        params['caso'] = task
     return f'{path}?{urlencode(params)}#richiesta'
 
 

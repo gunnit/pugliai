@@ -3,6 +3,7 @@ from .html import btn, esc, faq, link, section, section_head
 from .site import ld_service, modified_date_text, versioned_asset
 from .templates import detail_page
 from .offer_links import enquiry_url
+from .connector_tasks import connector_comparison
 
 
 ROUTES = {
@@ -24,9 +25,10 @@ def render(lang, kind, label, spec, service=None):
     root = '' if it else 'en/'
     spec.update(path=path, alt=alt, breadcrumb=[('Home', 'index.html'), parent, (label, '')],
                 crumb_urls=[root + 'index.html', root + parent[1], path])
-    if kind == 'development':
-        css = versioned_asset('/src/assets/css/mcp-demo.css')
-        js = versioned_asset('/src/assets/js/mcp-demo.js')
+    feature = {'development': 'mcp-demo', 'plugins': 'connector-comparison'}.get(kind)
+    if feature:
+        css = versioned_asset(f'/src/assets/css/{feature}.css')
+        js = versioned_asset(f'/src/assets/js/{feature}.js')
         spec.update(extra_head=f'\n    <link rel="stylesheet" href="{css}">',
                     extra_scripts=f'<script src="{js}" defer></script>')
     page, body = detail_page(lang, spec)
@@ -316,23 +318,18 @@ def plugins(lang):
     if lang == 'it':
         return render(lang, 'plugins', 'Plugin AI e connettori', dict(
             title='Plugin AI e connettori per ChatGPT e Claude | PugliAI',
-            description='Come collegare ChatGPT o Claude al gestionale e al CRM. Scopri quando basta un’app pronta e quando serve un connettore MCP su misura per la tua azienda.',
-            eyebrow='ChatGPT e Claude in azienda', h1='Un plugin AI per il tuo gestionale?',
-            lead='«Quali preventivi scadono questa settimana?» Per rispondere, l’assistente deve poter consultare il programma che usi per le vendite. Verifichiamo se esiste già un’app adatta o se serve un collegamento su misura.',
+            description='Confronta plugin e connettori AI per ChatGPT e Claude. Prova quattro esempi con CRM, documenti e gestionale per capire quando serve un server MCP su misura.',
+            eyebrow='ChatGPT e Claude in azienda', h1='Connettori AI per il tuo gestionale',
+            lead='Vuoi trovare un listino o controllare le scorte dalla chat? Quattro esempi ti aiutano a capire quando basta un’app pronta e quando serve un collegamento su misura.',
             image=('src/assets/img/2026/incontro.jpg', 'Colleghi al lavoro durante una riunione'),
-            cta=('Verifica il tuo software con noi', CONTACT[lang]), ghost=('Confronta le opzioni', '#scelta'),
+            cta=('Confronta le opzioni', '#scelta'), ghost=('Chiedi una valutazione gratuita', CONTACT[lang]),
             sections=[
                 ('answer', '<strong>Un plugin AI aggiunge una funzione all’assistente.</strong> Se vuoi usare i dati della tua azienda, cerca anche le voci «app» e «connettori». I nomi cambiano a seconda del programma.',
                  [('In ChatGPT', 'Puoi trovare app pronte o collegamenti personalizzati che la tua azienda ha abilitato.'),
                   ('In Claude', 'Un connettore permette all’assistente di consultare un altro programma o di eseguire un’operazione autorizzata.'),
                   ('Dove entra MCP', 'MCP è uno standard che l’app o il connettore può usare per comunicare con il software aziendale. Il server MCP è il programma che riceve le richieste.')],
                  'Consulta le guide ufficiali di <a href="https://help.openai.com/it-it/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> e <a href="https://support.claude.com/it/articles/11175166-iniziare-con-i-connettori-personalizzati-utilizzando-mcp-remoto">Claude</a> per piani e autorizzazioni.'),
-                ('table', 'Come scegliere', 'App pronta o connettore su misura?',
-                 'Annota la versione del software, il piano e il ruolo di chi fa la prova. Usa dati inventati e confronta la risposta con il risultato atteso nel gestionale.',
-                 ['Cosa vuoi fare', 'Cosa verificare'], [
-                     ('Cercare un listino in una cartella condivisa', 'Prova l’app dell’archivio. Controlla che trovi la versione aggiornata e rispetti i permessi di ogni collega.'),
-                     ('Elencare i preventivi in scadenza del tuo reparto', 'Verifica se il connettore del CRM può leggere la data di scadenza e limitare i risultati al tuo reparto.'),
-                     ('Confrontare i preventivi con le scorte di due depositi', 'Se i sistemi sono separati e mancano le funzioni necessarie, valuta un server MCP su misura che li consulti entrambi.')], 'scelta'),
+                connector_comparison(lang),
                 ('steps', 'Un esempio commerciale', 'Prima di inviare un sollecito', None, [
                      ('Trova i preventivi', 'L’assistente cerca nel CRM, il programma che raccoglie clienti e trattative. Restituisce i riferimenti dei preventivi aperti in scadenza questa settimana.'),
                      ('Verifica la disponibilità', 'Se hai collegato anche il magazzino, puoi chiedere quali articoli sono ancora disponibili e controllare le quantità.'),
@@ -349,23 +346,18 @@ def plugins(lang):
                 enquiry(lang)]), 'Integrazione di app e connettori AI per ChatGPT e Claude')
     return render(lang, 'plugins', 'AI plugins and connectors', dict(
         title='AI plugins and connectors for ChatGPT and Claude | PugliAI',
-        description='Connect ChatGPT or Claude to your ERP or CRM. Learn when an existing app will do and when your team needs a custom MCP connector.',
-        eyebrow='ChatGPT and Claude at work', h1='An AI plugin for your business software?',
-        lead='“Which quotes expire this week?” To answer, your assistant needs to check your sales system. We assess whether an existing app fits or a custom connection is needed.',
+        description='Compare AI plugins and connectors for ChatGPT and Claude. Try four tasks with your CRM, files and ERP to see when a custom MCP server makes sense.',
+        eyebrow='ChatGPT and Claude at work', h1='AI connectors for your business software',
+        lead='Want to find a price list or check stock from chat? Choose a task to see how to test an existing app and when to consider a custom connection.',
         image=('src/assets/img/2026/incontro.jpg', 'Colleagues working together in a meeting'),
-        cta=('Check software compatibility', CONTACT[lang]), ghost=('Compare options', '#options'),
+        cta=('Compare options', '#options'), ghost=('Request a free assessment', CONTACT[lang]),
         sections=[
             ('answer', '<strong>An AI plugin adds a capability to your assistant.</strong> To use your company data, look for apps and connectors too. Different products use different terms.',
              [('In ChatGPT', 'You may find existing apps or custom connections your organisation has enabled.'),
               ('In Claude', 'A connector allows the assistant to query another program or perform an authorised action.'),
               ('Where MCP fits', 'MCP is a standard that an app or connector can use to communicate with company software. The MCP server is the program that receives requests.')],
              'See the official <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> and <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Claude</a> guides for plans and permissions.'),
-            ('table', 'Choosing a connection', 'An existing app or a custom connector?',
-             'Note the software version, plan and user role. Use fictional data and compare the answer with the expected result in the source system.',
-             ['Your task', 'What to check'], [
-                 ('Find a price list in a shared folder', 'Try the document storage app. Check that it finds the latest version and respects each colleague’s permissions.'),
-                 ('List quotes about to expire for your department', 'See if the CRM connector can read expiry dates and limit results to your department.'),
-                 ('Match quotes to inventory at two warehouses', 'If these are separate systems and key functions are missing, consider a custom MCP server that queries both.')], 'options'),
+            connector_comparison(lang),
             ('steps', 'A sales example', 'Before sending a reminder', None, [
                  ('Find the quotes', 'The assistant checks the CRM, the system that holds customer and sales records. It returns the references for open quotes expiring this week.'),
                  ('Check availability', 'With a warehouse connection you can also ask which items are still available and verify quantities.'),

@@ -96,6 +96,13 @@ CONTENT_UPDATES = {
           'servizi-finanziari.html', 'en/financial-services.html', 'chi-siamo.html', 'en/about-us.html',
           'gregor-maric.html', 'en/gregor-maric.html'), '2026-12-21',
          'Clarified illustrative scenarios and next steps for readers requesting a discussion.'),
+        (('plugin-ai.html', 'en/ai-plugins.html', 'contatti.html', 'en/contact.html',
+          'index.html', 'en/index.html'), '2026-12-27',
+         'Added task-specific connector comparisons and editable assessment enquiries.'),
+        (('roi-calculator.html', 'en/roi-calculator.html'), '2026-12-27',
+         'Aligned payback with the three-year model and prevented sharing outdated estimates.'),
+        (('servizi.html', 'en/services.html', 'consulenza-strategica.html', 'en/strategic-consulting.html'),
+         '2026-12-27', 'Linked service and consulting options directly to the pricing comparison.'),
     )
     for path in paths
 }

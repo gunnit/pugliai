@@ -22,11 +22,13 @@ SECTORS = {
 
 I18N = {
     'it': dict(locale='it-IT', month='mese', months='mesi', over36='oltre 36 mesi',
+               changed='Hai modificato i dati', recalculate='Seleziona «Calcola il ROI» per aggiornare la stima e la proiezione a tre anni.',
                copied='Risultati copiati negli appunti.', copy_error='Copia automatica non disponibile. Copia il testo selezionato qui sotto.',
                pkg=dict(accelerator='AI Accelerator', transformation='AI Transformation', partnership='AI Partnership'),
                rec='Lo scenario usa il percorso {pkg} ({inv}) come ipotesi di investimento e {ben} di beneficio lordo nel primo anno. Parametri, costi ricorrenti e risparmi realizzabili vanno verificati sul processo.',
                share='Scenario illustrativo PugliAI: {roi} di ROI lordo nel primo anno e {sav} di valore annuo a regime, prima dei costi ricorrenti. Vorrei verificare queste ipotesi e i costi ricorrenti.'),
     'en': dict(locale='en-GB', month='month', months='months', over36='over 36 months',
+               changed='Your inputs have changed', recalculate='Select “Calculate the ROI” to update your estimate and three-year projection.',
                copied='Results copied to the clipboard.', copy_error='Automatic copying is unavailable. Copy the selected text below.',
                pkg=dict(accelerator='AI Accelerator', transformation='AI Transformation', partnership='AI Partnership'),
                rec='The scenario uses the {pkg} programme ({inv}) as an investment assumption and {ben} in first-year gross benefit. Validate the parameters, recurring costs and realisable savings against the process.',
@@ -40,9 +42,31 @@ JS = r"""
   var fmtC = function (n) { return '€' + fmtN.format(Math.round(n)); };
   var fill = function (s, m) { return s.replace(/\{(\w+)\}/g, function (_, k) { return m[k]; }); };
   var sel = null;
+  var form = document.getElementById('calcForm');
+  var results = document.getElementById('resultsCard');
+  var copyVersion = 0;
+  function resetCopy() {
+    // A pending clipboard request may settle after the next calculation.
+    copyVersion++;
+    set('copyMsg', '');
+    document.getElementById('copyFallback').hidden = true;
+    document.getElementById('copyText').value = '';
+  }
+  function invalidate() {
+    if (results.hidden) return;
+    results.hidden = true;
+    document.getElementById('projection').hidden = true;
+    document.getElementById('initialMessage').hidden = false;
+    set('estimateHeading', T.changed);
+    set('estimatePrompt', T.recalculate);
+    resetCopy();
+  }
+  form.addEventListener('input', invalidate);
+  form.addEventListener('change', invalidate);
   var opts = Array.prototype.slice.call(document.querySelectorAll('.industry-option'));
   opts.forEach(function (o) {
     o.addEventListener('click', function () {
+      if (sel !== o.dataset) invalidate();
       opts.forEach(function (x) { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
       o.classList.add('selected'); o.setAttribute('aria-pressed', 'true'); sel = o.dataset;
       document.getElementById('sectorError').hidden = true;
@@ -55,10 +79,10 @@ JS = r"""
   bindRange('processes', 'processesValue'); bindRange('hours', 'hoursValue');
   function set(id, v) { document.getElementById(id).textContent = v; }
   function calc() {
-    if (!document.getElementById('calcForm').reportValidity()) return;
+    if (!form.reportValidity()) return;
     if (!sel) { document.getElementById('sectorError').hidden = false; opts[0].focus(); return; }
     var revenue = parseFloat(document.getElementById('revenue').value) || 0;
-    var employees = parseInt(document.getElementById('employees').value, 10) || 0;
+    var employees = Number(document.getElementById('employees').value);
     var processes = parseInt(document.getElementById('processes').value, 10) || 1;
     var hours = parseInt(document.getElementById('hours').value, 10) || 1;
     var share = parseFloat(sel.share), auto = parseFloat(sel.auto), uplift = parseFloat(sel.uplift);
@@ -70,32 +94,37 @@ JS = r"""
     else if (revenue > 10000000 || employees > 100) { investment = 60000; pkg = T.pkg.transformation; }
     else { investment = 20000; pkg = T.pkg.accelerator; }
     var roi = (year1 - investment) / investment * 100;
-    var payback = year1 > 0 ? Math.ceil(investment / (year1 / 12)) : null;
-    var cum3 = runRate * 2.7;
+    var payback = year1 >= investment
+      ? Math.ceil(investment / (year1 / 12))
+      : 12 + Math.ceil((investment - year1) / (runRate / 12));
+    var cum3 = year1 + runRate * 2;
     set('hoursFreed', fmtN.format(Math.round(hoursFreed)));
     set('annualSavings', fmtC(runRate));
     set('firstYearSavings', fmtC(year1));
     set('roiPercentage', (roi < 0 ? '−' : '+') + fmtN.format(Math.abs(Math.round(roi))) + '%');
-    set('paybackTime', payback === null ? '—' : (payback > 36 ? T.over36 : payback + ' ' + (payback === 1 ? T.month : T.months)));
+    set('paybackTime', payback > 36 ? T.over36 : payback + ' ' + (payback === 1 ? T.month : T.months));
     set('investment', fmtC(investment));
     set('revenueUplift', fmtC(revenue * uplift));
     set('recommendedPackage', fill(T.rec, { pkg: pkg, inv: fmtC(investment), ben: fmtC(year1) }));
     set('cumSavings3y', fmtC(cum3)); set('netBenefit3y', fmtC(cum3 - investment)); set('monthlyCost', fmtC(runRate / 12));
-    document.getElementById('resultsCard').hidden = false;
+    results.hidden = false;
     document.getElementById('projection').hidden = false;
     document.getElementById('initialMessage').hidden = true;
-    document.getElementById('copyMsg').textContent = '';
-    document.getElementById('copyFallback').hidden = true;
-    if (window.innerWidth < 1024) document.getElementById('resultsCard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    resetCopy();
+    if (window.innerWidth < 1024) results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     if (window.PugliAIConsent?.read()?.analytics === true && typeof gtag === 'function') gtag('event', 'roi_calculated');
   }
-  document.getElementById('calcForm').addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
   document.getElementById('copyBtn').addEventListener('click', function () {
+    if (results.hidden) return;
+    resetCopy();
+    var version = copyVersion;
     var text = fill(T.share, { roi: document.getElementById('roiPercentage').textContent, sav: document.getElementById('annualSavings').textContent });
     var msg = document.getElementById('copyMsg');
     var fallback = document.getElementById('copyFallback');
-    var done = function () { fallback.hidden = true; msg.textContent = T.copied; };
+    var done = function () { if (version === copyVersion) msg.textContent = T.copied; };
     var failed = function () {
+      if (version !== copyVersion) return;
       var field = document.getElementById('copyText');
       field.value = text;
       fallback.hidden = false;
@@ -103,7 +132,6 @@ JS = r"""
       field.focus();
       field.select();
     };
-    msg.textContent = '';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try { navigator.clipboard.writeText(text).then(done, failed); } catch (_) { failed(); }
     } else { failed(); }
@@ -149,7 +177,7 @@ def calculator(lang):
             f'<div class="mt-8"><button class="btn btn--primary btn--block" type="submit">{L["calc"]}{icon("arrow", 16, 1.75)}</button></div>'
             f'<p class="caption muted mt-4" style="margin-bottom:0;">{L["note"]}</p></form>')
     proj_grid = grid([f'<dl class="spec"><dt>{esc(l)}</dt><dd id="{i}">—</dd></dl>' for l, i in [(L['p_cum'], 'cumSavings3y'), (L['p_net'], 'netBenefit3y'), (L['p_month'], 'monthlyCost')]], 3)
-    results = (f'<div id="initialMessage" class="card card--pad-lg center-block" style="align-items:flex-start;text-align:left;max-width:none;">{icon_badge("chart")}<h3 class="h4" style="margin:0;">{L["init_h"]}</h3><p class="muted" style="margin:0;">{L["init_p"]}</p></div>'
+    results = (f'<div id="initialMessage" role="status" class="card card--pad-lg center-block" style="align-items:flex-start;text-align:left;max-width:none;">{icon_badge("chart")}<h3 id="estimateHeading" class="h4" style="margin:0;">{L["init_h"]}</h3><p id="estimatePrompt" class="muted" style="margin:0;">{L["init_p"]}</p></div>'
                f'<div id="resultsCard" class="card card--pad-lg" hidden><h2 class="h4" style="margin:0 0 20px;">{L["res_h"]}</h2><div class="result-grid">'
                + ''.join(f'<div class="result-item"><span class="result-value" id="{i}">—</span><span class="result-label">{l}</span></div>' for i, l in
                          [('hoursFreed', L['r_hours']), ('annualSavings', L['r_sav']), ('firstYearSavings', L['r_y1']), ('roiPercentage', L['r_roi']), ('paybackTime', L['r_pay']), ('investment', L['r_inv'])])
@@ -174,8 +202,9 @@ def roi(lang):
             'Valore del tempo = ore liberate × €28 all’ora. È un parametro illustrativo, non un costo medio verificato. Le ore liberate sono capacità disponibile: diventano risparmio di cassa solo se diminuisce una spesa effettiva.',
             'Valore ipotizzato della qualità = €4.000 per processo all’anno. Non deriva da un benchmark: va sostituito con errori, rilavorazioni e ritardi effettivamente evitabili, senza contare due volte il valore del tempo.',
             'Valore lordo a regime = valore del tempo + risparmi di qualità. Nel primo anno contiamo il 70% del valore a regime, perché le soluzioni entrano in produzione gradualmente.',
-            'Investimento ipotizzato per lo scenario: AI Accelerator (€20.000) fino a 100 dipendenti o €10 milioni di fatturato; AI Transformation (€60.000) fino a 500 dipendenti o €50 milioni; AI Partnership (€100.000) oltre.',
-            'ROI lordo nel primo anno (%) = (valore lordo del primo anno − investimento) / investimento × 100. Tempo di rientro = investimento / valore lordo mensile del primo anno.',
+            'L’investimento ipotizzato parte da €20.000 per AI Accelerator. Se superi 100 dipendenti o €10 milioni di fatturato, il calcolo usa €60.000 per AI Transformation. Se superi 500 dipendenti o €50 milioni di fatturato, usa €100.000 per AI Partnership. Basta superare una delle due soglie per passare alla fascia superiore.',
+            'ROI lordo nel primo anno (%) = (valore lordo del primo anno − investimento) / investimento × 100.',
+            'Il rientro teorico avviene nel primo mese in cui il valore lordo cumulato copre l’investimento. Distribuiamo il valore di ogni anno in 12 quote uguali, al 70% del valore a regime nel primo anno e al 100% nei due successivi.',
             'Potenziale sui ricavi = 0,5–2% del fatturato secondo il settore. È mostrato a parte e non entra nel ROI.',
         ]
         thead = ['Settore', 'Personale nei processi ripetitivi', 'Tasso di automazione', 'Potenziale sui ricavi']
@@ -208,8 +237,9 @@ def roi(lang):
             'Value of time = hours freed × €28 an hour. This is an illustrative parameter, not a verified average cost. Released time is available capacity: it becomes cash savings only when an actual expense falls.',
             'Assumed quality value = €4,000 per process per year. This is not a benchmark: validate avoidable errors, rework and delays without counting the value of time twice.',
             'Gross run-rate value = value of time + quality savings. In year one we count 70% of the run rate, because solutions go into production gradually.',
-            'Assumed scenario investment: AI Accelerator (€20,000) up to 100 employees or €10 million revenue; AI Transformation (€60,000) up to 500 employees or €50 million; AI Partnership (€100,000) above that.',
-            'First-year gross ROI (%) = (first-year gross value − investment) / investment × 100. Payback time = investment / first-year monthly gross value.',
+            'The model assumes a €20,000 investment for AI Accelerator. Above 100 employees or €10 million in revenue, it uses €60,000 for AI Transformation. Above 500 employees or €50 million in revenue, it uses €100,000 for AI Partnership. Exceeding either threshold moves you into the higher tier.',
+            'First-year gross ROI (%) = (first-year gross value − investment) / investment × 100.',
+            'Theoretical payback is the first month when cumulative gross value covers the investment. We spread each year’s value evenly over 12 months, using 70% of the annual run rate in year one and 100% in years two and three.',
             'Revenue potential = 0.5–2% of revenue depending on the sector. It is shown separately and is not part of the ROI.',
         ]
         thead = ['Sector', 'Staff on repetitive processes', 'Automation rate', 'Revenue potential']

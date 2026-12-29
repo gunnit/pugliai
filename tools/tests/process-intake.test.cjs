@@ -28,12 +28,14 @@ function contactPage(url) {
   const plan = { options: ['', 'starter', 'business', 'enterprise', 'team', 'accelerator', 'transformation',
     'partnership', 'rapid', 'standard', 'advanced', 'executive', 'technical', 'tailored'].map(value => ({ value })) };
   const request = { options: ['', 'demo', 'quote', 'assessment'].map(value => ({ value })) };
-  for (const control of [plan, request]) {
+  const task = { options: ['', 'quotes', 'documents', 'stock', 'updates'].map(value => ({ value })),
+    dataset: { message: 'Which software?', placeholder: 'Name and version' } };
+  for (const control of [plan, request, task]) {
     control.addEventListener = (name, fn) => { control[name] = fn; };
   }
   const options = {
     firstElementChild: { classList: { toggle() {} } },
-    querySelector: selector => ({ '[data-plan-choice]': plan, '[data-request-choice]': request })[selector],
+    querySelector: selector => ({ '[data-plan-choice]': plan, '[data-request-choice]': request, '[data-task-choice]': task })[selector],
   };
   const message = { id: 'message' };
   const messageLabel = {};
@@ -41,6 +43,7 @@ function contactPage(url) {
   const elements = {
     '[name="inquiry_type"]': inquiry, '[data-process-fields]': fields,
     '[name="plan"]': plan, '[name="request_type"]': request, '[data-intake-options]': options,
+    '[name="connector_task"]': task,
     '[name="message"]': message, 'label[for="message"]': messageLabel, '[data-submit-label]': submit,
   };
   const form = {
@@ -52,7 +55,7 @@ function contactPage(url) {
   const document = { readyState: 'complete', querySelectorAll: () => [form], addEventListener: (name, fn) => { handlers.document[name] = fn; } };
   vm.runInNewContext(source, { window, document, URL });
   return {
-    inquiry, input, volume, fields, message, messageLabel, submit, plan, request, options,
+    inquiry, input, volume, fields, message, messageLabel, submit, plan, request, task, options,
     reset: () => handlers.form.reset(),
     choose(value) { inquiry.value = value; handlers.inquiry.change(); },
     navigateHash(hash) { window.location.hash = hash; handlers.window.hashchange(); },
@@ -64,6 +67,37 @@ function contactPage(url) {
 }
 
 for (const route of ['/contatti.html', '/en/contact.html']) {
+  test(`${route}: connector tasks are editable and limited to relevant enquiries`, () => {
+    const base = `https://pugliai.com${route}?`;
+    for (const task of ['quotes', 'documents', 'stock', 'updates']) {
+      const page = contactPage(base + 'interesse=mcp&richiesta=assessment&caso=' + task);
+      assert.equal(page.task.value, task);
+      assert.equal(page.task.disabled, false);
+      assert.equal(page.task.hidden, false);
+      assert.equal(page.options.hidden, false);
+      assert.equal(page.plan.disabled, true);
+      assert.equal(page.messageLabel.textContent, 'Which software?');
+      page.task.value = '';
+      page.task.change();
+      assert.equal(page.messageLabel.textContent, 'Which program?');
+      page.task.value = 'stock';
+      page.task.change();
+      page.navigateHash('#richiesta');
+      assert.equal(page.task.value, 'stock');
+      page.choose('voiceai');
+      assert.equal(page.task.disabled, true);
+      assert.equal(page.task.value, '');
+      page.reset();
+      assert.equal(page.task.value, task);
+    }
+    for (const query of ['caso=stock', 'interesse=mcp&caso=unknown', 'interesse=roi&caso=updates',
+      'interesse=mcp&caso=stock&piano=starter', 'interesse=mcp&caso=quotes#valuta-processo']) {
+      const page = contactPage(base + query);
+      assert.equal(page.task.disabled, true, query);
+      assert.equal(page.task.value, '', query);
+    }
+  });
+
   test(`${route}: MCP enquiries use a specific label and preserve manual edits`, () => {
     const page = contactPage(`https://pugliai.com${route}?utm_source=site&interesse=mcp`);
     assert.equal(page.inquiry.value, 'mcp');

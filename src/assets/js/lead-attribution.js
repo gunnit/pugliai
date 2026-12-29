@@ -175,7 +175,7 @@
         var topic = a.hash === '#valuta-processo' ? 'process' : allowed.includes(interest) ? interest : destination;
         var placement = a.closest('header') ? 'header' : a.closest('footer') ? 'footer'
             : a.closest('#resultsCard') ? 'calculator' : a.closest('.workflow-demo') ? 'demo'
-            : a.closest('table') ? 'comparison' : a.closest('article') ? 'article' : 'body';
+            : a.closest('table, .connector-comparison') ? 'comparison' : a.closest('article') ? 'article' : 'body';
         measure('enquiry_click', { destination: destination, placement: placement, inquiry_type: topic });
     });
     var started = false;

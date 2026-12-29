@@ -47,6 +47,7 @@
                     { label: 'PugliAI Accelerator', href: 'acceleratore.html' }
                 ] },
                 { label: 'Prodotti', href: 'prodotti.html', all: 'Tutti i prodotti', sub: [
+                    { label: 'Prezzi e piani', href: 'investimenti-ai.html' },
                     { label: 'VoiceAI On-Premise', href: 'voiceai-on-premise.html' },
                     { label: 'KnowledgeAI Enterprise', href: 'knowledgeai-enterprise.html' },
                     { label: 'Hosting MCP', href: 'hosting-mcp.html' },
@@ -62,8 +63,7 @@
                     { label: 'Guida AI per CEO', href: 'guida-ai-ceo-2025.html' },
                     { label: 'Scenari per settore', href: 'casi-studio.html' },
                     { label: 'Calcolatore ROI', href: 'roi-calculator.html' },
-                    { label: 'Risorse formative', href: 'risorse-formative.html' },
-                    { label: 'Investimenti AI', href: 'investimenti-ai.html' }
+                    { label: 'Risorse formative', href: 'risorse-formative.html' }
                 ] },
                 { label: 'Chi siamo', href: 'chi-siamo.html' }
             ],
@@ -93,6 +93,7 @@
                     { label: 'PugliAI Accelerator', href: 'accelerator.html' }
                 ] },
                 { label: 'Products', href: 'products.html', all: 'All products', sub: [
+                    { label: 'Plans and pricing', href: 'ai-investment.html' },
                     { label: 'VoiceAI On-Premise', href: 'voiceai-on-premise.html' },
                     { label: 'KnowledgeAI Enterprise', href: 'knowledgeai-enterprise.html' },
                     { label: 'MCP Hosting', href: 'mcp-hosting.html' },
@@ -108,8 +109,7 @@
                     { label: 'CEO AI guide', href: 'ceo-ai-guide-2025.html' },
                     { label: 'Sector examples', href: 'case-studies.html' },
                     { label: 'ROI calculator', href: 'roi-calculator.html' },
-                    { label: 'Training resources', href: 'training-resources.html' },
-                    { label: 'AI investment', href: 'ai-investment.html' }
+                    { label: 'Training resources', href: 'training-resources.html' }
                 ] },
                 { label: 'About', href: 'about-us.html' }
             ],
@@ -246,7 +246,7 @@
             // Carry only predefined menu choices across languages. No typed fields.
             function updateLanguageLink() {
                 var url = new URL(alternateHref(), window.location.href);
-                var choices = { inquiry_type: 'interesse', plan: 'piano', request_type: 'richiesta' };
+                var choices = { inquiry_type: 'interesse', plan: 'piano', request_type: 'richiesta', connector_task: 'caso' };
                 var process = form.elements.inquiry_type.value === 'process';
                 if (!process) Object.keys(choices).forEach(function (name) {
                     var field = form.elements[name];
@@ -269,14 +269,16 @@
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? config.closeMenu : config.openMenu);
             label.textContent = open ? (isEnglish ? 'Close' : 'Chiudi') : 'Menu';
+            // Move keyboard focus out before making the menu inaccessible.
+            if (!open && (restoreFocus || panel.contains(document.activeElement))) {
+                toggle.focus({ preventScroll: true });
+            }
             panel.hidden = !open;
             panel.inert = !open;
             panel.setAttribute('aria-hidden', String(!open));
             if (open) {
                 panel.scrollTop = 0;
                 panel.querySelector('a').focus({ preventScroll: true });
-            } else if (restoreFocus) {
-                toggle.focus({ preventScroll: true });
             }
         }
         toggle.addEventListener('click', function () { setOpen(!open, open); });
