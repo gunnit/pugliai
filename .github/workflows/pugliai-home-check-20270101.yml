@@ -1,0 +1,81 @@
+name: Check PugliAI bilingual website
+on:
+  push:
+    branches: ['codex/pugliai-home-aeo-20270101']
+    paths: ['.github/workflows/pugliai-home-check-20270101.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check committed pages and JavaScript
+        run: |
+          python3 tools/cinematic/verify-seo.py --as-of 2027-01-01
+          python3 tools/cinematic/verify-site.py
+          node --test tools/tests/*.test.cjs
+      - name: Rebuild static pages with the repository generator
+        if: always()
+        run: |
+          python3 tools/site-generator/build.py
+          python3 tools/site-generator/sitemap.py
+          git diff --stat
+          git diff --unified=0 | cut -c1-200 | head -100 || true
+          git diff --exit-code --quiet
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        id: packages
+        if: always()
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exercise both homepages in Chrome without external requests
+        if: always() && steps.packages.outcome == 'success'
+        run: |
+          python3 -m http.server 8831 --bind 127.0.0.1 >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({channel: 'chrome'});
+            try {
+              for (const lang of ['it','en']) for (const width of [320,390,1440]) {
+                const page = await browser.newPage({ viewport: {width, height: width === 320 ? 640 : 900}, reducedMotion: 'reduce' });
+                const errors = [];
+                const base = 'http://127.0.0.1:8831/';
+                page.on('pageerror', e => errors.push(e.message));
+                await page.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
+                const path = lang === 'it' ? '' : 'en/';
+                const id = lang === 'it' ? 'costi-mcp' : 'mcp-cost';
+                await page.goto(base + path + '#' + id);
+                await page.waitForSelector('#' + id + '[open] .answer', {timeout: 5000});
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+                await page.locator('[data-order-demo] [value="logistics"]').evaluate(node => node.click());
+                assert.ok(await page.locator('[data-reply="logistics"]').isVisible());
+                await page.locator('[data-confirm]').evaluate(node => node.click());
+                assert.ok(await page.locator('[data-reply="changed"]').isVisible());
+                await page.locator('[data-order-demo] [value="sales"]').evaluate(node => node.click());
+                assert.ok(await page.locator('[data-reply="updated"]').isVisible());
+                await page.locator('[data-confirm]').evaluate(node => node.click());
+                assert.ok(await page.locator('[data-reply="sales"]').isVisible());
+                assert.deepEqual(errors, []);
+                console.log('PASS', lang, width);
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(err => { console.error(err); process.exitCode = 1; });
+          JS
+      - name: Validate production bundling and repeatability
+        if: always() && steps.packages.outcome == 'success'
+        run: |
+          npm run build:site
+          git diff --stat
+          node --test tools/tests/*.test.cjs
+          python3 tools/cinematic/verify-site.py --rebuild
+          python3 tools/cinematic/verify-seo.py --as-of 2027-01-01
