@@ -96,3 +96,13 @@ test('the AI directory links to published pages and existing sections', () => {
     if (link.hash) assert.ok(read(fileFor(href)).includes('id="' + link.hash.slice(1) + '"'), href);
   }
 });
+
+test('startup and consulting programmes have distinct terms with no obsolete application dates', () => {
+  assert.ok(directory.includes('16-week programme') && directory.includes('3 months'));
+  const nav = read('src/assets/js/navigation.js');
+  for (const file of ['acceleratore.html', 'en/accelerator.html', 'acceleratore-candidatura.html', 'en/accelerator-apply.html']) {
+    const html = read(file);
+    assert.doesNotMatch(html + nav, /Applications open (?:for )?2026|Candidature aperte (?:per il )?2026|schema.org\/InStock/);
+    assert.ok(schema(html).some(item => item.dateModified === sitemap.get(host + file)), file);
+  }
+});

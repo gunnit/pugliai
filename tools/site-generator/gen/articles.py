@@ -23,7 +23,7 @@ import os
 import re
 
 from .html import esc
-from .site import LOGO_URL, OG_IMAGE, SITE, Page
+from .site import LOGO_URL, OG_IMAGE, SITE, Page, link_article_entities
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 ART_DIR = os.path.join(ROOT, 'guida-ai')
@@ -230,6 +230,8 @@ def build_one(filename):
         extra_head=extra_head,
         canonical=(SITE + '/guida-ai/' + SUPERSEDED[filename]) if filename in SUPERSEDED else None,
     )
+    if article:
+        link_article_entities(article, page.url)
     return page, body
 
 

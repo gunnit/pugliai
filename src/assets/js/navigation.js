@@ -32,7 +32,7 @@
             closeMenu: 'Chiudi il menu',
             skip: 'Vai al contenuto principale',
             announce: {
-                text: 'Candidature aperte 2026 · PugliAI Accelerator: 16 settimane per startup basate sull’AI',
+                text: 'PugliAI Accelerator · 16 settimane per startup che sviluppano soluzioni AI',
                 link: 'Scopri il programma',
                 href: 'acceleratore.html'
             },
@@ -78,7 +78,7 @@
             closeMenu: 'Close menu',
             skip: 'Skip to main content',
             announce: {
-                text: 'Applications open 2026 · PugliAI Accelerator: 16 weeks for AI-driven startups',
+                text: 'PugliAI Accelerator · 16 weeks for AI startups',
                 link: 'See the programme',
                 href: 'accelerator.html'
             },

@@ -80,3 +80,54 @@ test('every product preview has its own 1200 × 630 social image and localized a
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   }
 });
+
+test('structured answers match the page and editorial credits identify the publisher', () => {
+  const normalize = value => value.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&')
+    .replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&nbsp;', ' ')
+    .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replace(/\s+/g, ' ').trim();
+  for (const [url, { file, html, data, modified }] of documents) {
+    const body = html.split(/<body[^>]*>/)[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    const visible = normalize(body);
+    for (const block of data) {
+      if (block.dateModified) assert.equal(block.dateModified, modified, file);
+      if (block['@type'] === 'Article') {
+        assert.equal(block['@id'], url + '#article', file);
+        assert.equal(block.publisher['@id'], 'https://pugliai.com/#organization', file);
+        if (block.author.name === 'PugliAI') {
+          assert.equal(block.author['@id'], block.publisher['@id'], file);
+          assert.ok(html.includes('<meta name="author" content="PugliAI">'), file);
+          assert.match(visible, /A cura della redazione PugliAI|By the PugliAI editorial team/, file);
+        }
+      }
+      if (block['@type'] !== 'FAQPage') continue;
+      for (const question of block.mainEntity) {
+        assert.ok(visible.includes(normalize(question.name)), file + ' / ' + question.name);
+        assert.ok(visible.includes(normalize(question.acceptedAnswer.text)), file + ' / ' + question.name);
+      }
+    }
+  }
+});
+
+test('alternate locales have a translation and internal links reach real sections', () => {
+  for (const [url, { file, html }] of documents) {
+    const english = file.startsWith('en/');
+    const alternate = english ? 'it-IT' : 'en';
+    const locale = english ? 'it_IT' : 'en_US';
+    const translations = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+    const translated = translations.some(([, lang, href]) => lang === alternate && href !== url && documents.has(href));
+    const locales = [...html.matchAll(/<meta property="og:locale:alternate" content="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(locales, translated ? [locale] : [], file);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)) {
+      const link = new URL(href.replaceAll('&amp;', '&'), url);
+      if (link.origin !== 'https://pugliai.com' || !/(\.html|\/)$/.test(link.pathname)) continue;
+      const target = documents.get(link.origin + link.pathname);
+      if (!target) {
+        const destination = link.pathname.slice(1).replace(/(^|\/)$/, '$1index.html');
+        assert.ok(fs.existsSync(path.join(root, destination)), file + ' → ' + href);
+      } else if (link.hash) {
+        const id = decodeURIComponent(link.hash.slice(1));
+        assert.ok(target.html.includes('id="' + id + '"'), file + ' → ' + href);
+      }
+    }
+  }
+});

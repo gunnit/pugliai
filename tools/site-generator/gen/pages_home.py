@@ -236,7 +236,7 @@ def build(lang):
                 chat=True, own_header=True, standalone_body=True, inline_styles=True,
                 body_class='cinematic-home', stylesheet=stylesheet, theme_color='#080d13',
                 early_head='\n    <link rel="preload" href="/src/assets/img/cinematic/hero-higgsfield-mobile-poster.webp" as="image" fetchpriority="high" media="(max-width: 700px)">\n    <link rel="preload" href="/src/assets/img/cinematic/hero-higgsfield-poster.webp" as="image" fetchpriority="high" media="(min-width: 701px)">' + f'\n    <link rel="modulepreload" href="{home_script}">' + motion_preloads(),
-                extra_head='\n    ' + stylesheet_markup(versioned_asset('/src/assets/css/cinematic-navigation.css'), True),
+                extra_head='\n    <meta name="author" content="PugliAI">\n    ' + stylesheet_markup(versioned_asset('/src/assets/css/cinematic-navigation.css'), True),
                 extra_scripts=f'<script src="{versioned_asset("/src/assets/js/navigation.js")}" defer></script>\n    <script type="module" src="{home_script}" async fetchpriority="high"></script>')
     body = (TEMPLATES / f'home-{lang}.html').read_text(encoding='utf-8')
     body = body.replace('{{NAVIGATION}}', navigation_fallback(page, 'main'))

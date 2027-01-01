@@ -229,6 +229,16 @@ def ld_person():
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'American University of Paris'}}
 
 
+def link_article_entities(article, url):
+    """Use one publisher identity for the guide hub and the individual guides."""
+    article['@id'] = url + '#article'
+    for key in ('author', 'publisher'):
+        entity = article.get(key)
+        if isinstance(entity, dict) and entity.get('@type') == 'Organization' and entity.get('name') == 'PugliAI':
+            entity['@id'] = SITE + '/#organization'
+    return article
+
+
 def ld_article(page, headline, date_published, date_modified, section, image=OG_IMAGE, keywords=None, author_person=True):
     d = {'@context': 'https://schema.org', '@type': 'Article', 'headline': headline, 'description': page.description, 'image': image,
          'author': ({'@type': 'Person', 'name': 'Gregor Marić', 'url': SITE + '/gregor-maric.html'} if author_person else {'@type': 'Organization', 'name': 'PugliAI', 'url': SITE}),
@@ -237,7 +247,7 @@ def ld_article(page, headline, date_published, date_modified, section, image=OG_
          'articleSection': section, 'inLanguage': 'it-IT' if page.lang == 'it' else 'en'}
     if keywords:
         d['keywords'] = keywords
-    return d
+    return link_article_entities(d, page.url)
 
 
 # ---------- Footer ----------
@@ -403,6 +413,11 @@ def head(page, optical_background=False):
         og_image = f'{SITE}/src/assets/img/social/{slug.replace("/", "-")}.png'
         og_alt = ' · '.join([topic, title.replace('|', ' '), caption, heading, *(' '.join(row) for row in rows)])
     alt_locale = 'en_US' if page.lang == 'it' else 'it_IT'
+    alternate_og = (f'\n    <meta property="og:locale:alternate" content="{alt_locale}">'
+                    if page.alt and hreflang else '')
+    author = next((item['author'].get('name') for item in page.jsonld
+                   if item.get('@type') == 'Article' and isinstance(item.get('author'), dict)), None)
+    author_meta = f'\n    <meta name="author" content="{esc(author)}">' if author else ''
     robots = '\n    <meta name="robots" content="noindex, follow">' if page.noindex else ''
     ld = ''.join(f'\n    <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in page.jsonld)
     p = page.prefix
@@ -415,7 +430,7 @@ def head(page, optical_background=False):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{esc(page.title)}</title>
-    <meta name="description" content="{esc(page.description)}">{robots}
+    <meta name="description" content="{esc(page.description)}">{author_meta}{robots}
     <link rel="canonical" href="{page.canonical_url}">{hreflang}
     <meta property="og:title" content="{esc(page.title)}">
     <meta property="og:description" content="{esc(page.description)}">
@@ -426,8 +441,7 @@ def head(page, optical_background=False):
     <meta property="og:image:height" content="{OG_IMAGE_SIZE[1]}">
     <meta property="og:image:alt" content="{esc(og_alt)}">
     <meta property="og:site_name" content="PugliAI">
-    <meta property="og:locale" content="{locale}">
-    <meta property="og:locale:alternate" content="{alt_locale}">
+    <meta property="og:locale" content="{locale}">{alternate_og}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(page.title)}">
     <meta name="twitter:description" content="{esc(page.description)}">
