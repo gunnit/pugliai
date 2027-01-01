@@ -250,52 +250,32 @@ u.forEach((e, t) => {
 		e.key === "ArrowRight" && (n = (t + 1) % u.length), e.key === "ArrowLeft" && (n = (t - 1 + u.length) % u.length), matchMedia("(max-width: 760px)").matches && ["ArrowUp", "ArrowDown"].includes(e.key) && (n = (t + 2) % u.length), e.key === "Home" && (n = 0), e.key === "End" && (n = u.length - 1), n !== void 0 && (e.preventDefault(), d(u[n], !0));
 	});
 });
-function openLinkedQuestion() {
-  const id = window.location.hash.slice(1);
-  if (!id) return;
-  const question = document.getElementById(id);
-  if (question?.matches('.question-list details')) question.open = true;
+function f() {
+	let e = window.location.hash.slice(1);
+	if (!e) return;
+	let t = document.getElementById(e);
+	t?.matches(".question-list details") && (t.open = !0);
 }
-window.addEventListener('hashchange', openLinkedQuestion);
-openLinkedQuestion();
-
-// All changes are local to this sample order. Switching departments keeps its date.
-function setupOrderDemo(demo) {
-  const roles = demo.querySelector('fieldset');
-  const pickup = demo.querySelector('[data-pickup]');
-  const replies = demo.querySelectorAll('[data-reply]');
-  const action = demo.querySelector('[data-confirm]');
-  const logistics = roles.querySelector('[value="logistics"]');
-  let changed = false;
-
-  function render() {
-    const state = logistics.checked
-      ? (changed ? 'changed' : 'logistics')
-      : (changed ? 'updated' : 'sales');
-    pickup.textContent = changed ? pickup.dataset.tomorrow : pickup.dataset.today;
-    replies.forEach((reply) => { reply.hidden = reply.dataset.reply !== state; });
-    action.hidden = state === 'sales';
-    action.textContent = changed ? action.dataset.reset : action.dataset.confirm;
-    action.classList.toggle('is-reset', changed);
-  }
-
-  roles.addEventListener('change', render);
-  action.addEventListener('click', () => {
-    if (!changed && !logistics.checked) return;
-    changed = !changed;
-    if (!changed) {
-      const sales = roles.querySelector('[value="sales"]');
-      sales.checked = true;
-      sales.focus({ preventScroll: true });
-    }
-    render();
-  });
-  roles.hidden = false;
-  render();
+window.addEventListener("hashchange", f), f();
+function p(e) {
+	let t = e.querySelector("fieldset"), n = e.querySelector("[data-pickup]"), r = e.querySelectorAll("[data-reply]"), i = e.querySelector("[data-confirm]"), a = t.querySelector("[value=\"logistics\"]"), o = !1;
+	function s() {
+		let e = a.checked ? o ? "changed" : "logistics" : o ? "updated" : "sales";
+		n.textContent = o ? n.dataset.tomorrow : n.dataset.today, r.forEach((t) => {
+			t.hidden = t.dataset.reply !== e;
+		}), i.hidden = e === "sales", i.textContent = o ? i.dataset.reset : i.dataset.confirm, i.classList.toggle("is-reset", o);
+	}
+	t.addEventListener("change", s), i.addEventListener("click", () => {
+		if (o || a.checked) {
+			if (o = !o, !o) {
+				let e = t.querySelector("[value=\"sales\"]");
+				e.checked = !0, e.focus({ preventScroll: !0 });
+			}
+			s();
+		}
+	}), t.hidden = !1, s();
 }
-document.querySelectorAll('[data-order-demo]').forEach(setupOrderDemo);
-
-document.querySelectorAll(".question-list details").forEach((e) => {
+document.querySelectorAll("[data-order-demo]").forEach(p), document.querySelectorAll(".question-list details").forEach((e) => {
 	e.addEventListener("toggle", () => {
 		e.open && l() && c(e.querySelector(".answer"), {
 			opacity: [0, 1],
