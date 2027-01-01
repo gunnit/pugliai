@@ -56,6 +56,7 @@ function contactPage(url) {
   vm.runInNewContext(source, { window, document, URL });
   return {
     inquiry, input, volume, fields, message, messageLabel, submit, plan, request, task, options,
+    typeSystems(value) { input.value = value; handlers.form.input({ target: input }); },
     reset: () => handlers.form.reset(),
     choose(value) { inquiry.value = value; handlers.inquiry.change(); },
     navigateHash(hash) { window.location.hash = hash; handlers.window.hashchange(); },
@@ -180,6 +181,16 @@ for (const route of ['/contatti.html', '/en/contact.html']) {
     assert.equal(page.input.required, false);
     assert.equal(page.fields.hidden, true);
     assert.equal(page.message.placeholder, 'Your enquiry');
+  });
+
+  test(`${route}: returning to the form keeps typed process details active`, () => {
+    const page = contactPage(`https://pugliai.com${route}#valuta-processo`);
+    page.typeSystems('ERP');
+    page.navigateHash('#richiesta');
+    assert.equal(page.inquiry.value, 'process');
+    assert.equal(page.fields.hidden, false);
+    assert.equal(page.input.disabled, false);
+    assert.equal(page.input.value, 'ERP');
   });
 
   test(`${route}: jumping back to the form preserves edited plans, requests and topics`, () => {

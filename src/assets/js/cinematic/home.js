@@ -250,23 +250,52 @@ u.forEach((e, t) => {
 		e.key === "ArrowRight" && (n = (t + 1) % u.length), e.key === "ArrowLeft" && (n = (t - 1 + u.length) % u.length), matchMedia("(max-width: 760px)").matches && ["ArrowUp", "ArrowDown"].includes(e.key) && (n = (t + 2) % u.length), e.key === "Home" && (n = 0), e.key === "End" && (n = u.length - 1), n !== void 0 && (e.preventDefault(), d(u[n], !0));
 	});
 });
-var f = 0, p = document.documentElement.lang === "en", m = p ? [
-	"Only shipment data is requested.",
-	"Two orders are late. No records were changed.",
-	"You asked for a list of late orders."
-] : [
-	"La richiesta riguarda solo le spedizioni.",
-	"Due ordini in ritardo. Nessun dato modificato.",
-	"Hai chiesto l’elenco degli ordini in ritardo."
-];
-document.querySelector(".demo-next").addEventListener("click", () => {
-	let e = m[f];
-	f = (f + 1) % 3, document.querySelectorAll(".workflow-steps li").forEach((e, t) => {
-		e.classList.toggle("is-current", t === f), e.classList.toggle("is-complete", t < f);
-	}), document.querySelector(".demo-status").textContent = `0${f + 1} / 03`, document.querySelector("#demo-live").textContent = e;
-	let t = document.querySelector(".demo-next");
-	t.innerHTML = `${f === 2 ? p ? "Restart" : "Ricomincia" : p ? "Next step" : "Passo successivo"} <span aria-hidden="true">${f === 2 ? "↺" : "→"}</span>`, l() && c(document.querySelector(".workflow-steps .is-current .step-icon"), { transform: ["scale(.94)", "scale(1)"] }, { duration: .2 });
-}), document.querySelectorAll(".question-list details").forEach((e) => {
+function openLinkedQuestion() {
+  const id = window.location.hash.slice(1);
+  if (!id) return;
+  const question = document.getElementById(id);
+  if (question?.matches('.question-list details')) question.open = true;
+}
+window.addEventListener('hashchange', openLinkedQuestion);
+openLinkedQuestion();
+
+// All changes are local to this sample order. Switching departments keeps its date.
+function setupOrderDemo(demo) {
+  const roles = demo.querySelector('fieldset');
+  const pickup = demo.querySelector('[data-pickup]');
+  const replies = demo.querySelectorAll('[data-reply]');
+  const action = demo.querySelector('[data-confirm]');
+  const logistics = roles.querySelector('[value="logistics"]');
+  let changed = false;
+
+  function render() {
+    const state = logistics.checked
+      ? (changed ? 'changed' : 'logistics')
+      : (changed ? 'updated' : 'sales');
+    pickup.textContent = changed ? pickup.dataset.tomorrow : pickup.dataset.today;
+    replies.forEach((reply) => { reply.hidden = reply.dataset.reply !== state; });
+    action.hidden = state === 'sales';
+    action.textContent = changed ? action.dataset.reset : action.dataset.confirm;
+    action.classList.toggle('is-reset', changed);
+  }
+
+  roles.addEventListener('change', render);
+  action.addEventListener('click', () => {
+    if (!changed && !logistics.checked) return;
+    changed = !changed;
+    if (!changed) {
+      const sales = roles.querySelector('[value="sales"]');
+      sales.checked = true;
+      sales.focus({ preventScroll: true });
+    }
+    render();
+  });
+  roles.hidden = false;
+  render();
+}
+document.querySelectorAll('[data-order-demo]').forEach(setupOrderDemo);
+
+document.querySelectorAll(".question-list details").forEach((e) => {
 	e.addEventListener("toggle", () => {
 		e.open && l() && c(e.querySelector(".answer"), {
 			opacity: [0, 1],

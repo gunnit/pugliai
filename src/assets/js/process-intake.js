@@ -123,6 +123,8 @@
         if (destination.origin === window.location.origin && destination.pathname === window.location.pathname &&
             destination.search === window.location.search && destination.hash === '#valuta-processo') activate(destination.hash);
       });
+      // A jump to the same form must not discard the context of typed details.
+      form.addEventListener('input', function () { edited = true; });
       inquiry.addEventListener('change', function () { edited = true; setContext(null); update(); });
       plan.addEventListener('change', function () { edited = true; });
       task.addEventListener('change', function () { edited = true; update(); });

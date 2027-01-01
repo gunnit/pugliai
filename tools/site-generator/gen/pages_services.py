@@ -288,8 +288,8 @@ def agenti(lang):
         spec = dict(
             path='agenti-ai.html', alt='en/ai-agents.html', chat=True,
             title='Agenti AI per PMI: assistenti e agenti autonomi | PugliAI',
-            description='Agenti AI per le PMI: assistenti conversazionali e agenti autonomi che eseguono processi sui tuoi sistemi via MCP, con supervisione umana. Da €490/mese.',
-            eyebrow='Agenti AI · Novità 2026', h1='Agenti AI che eseguono, non solo rispondono.',
+            description='Agenti AI autonomi per PMI da €490 al mese per agente, IVA e hosting MCP esclusi. Assistenti conversazionali su preventivo.',
+            eyebrow='Agenti AI per PMI', h1='Agenti AI che eseguono, non solo rispondono.',
             lead='Dai chatbot per il servizio clienti agli agenti autonomi che leggono i dati dai tuoi sistemi, pianificano ed eseguono attività complete. Con supervisione umana sui passaggi critici.',
             cta=('Valuta un agente AI', enquiry_url(lang, 'agents', request='assessment')), ghost=('Come colleghiamo l’agente al gestionale', 'sviluppo-mcp.html'),
             image=(IMG_WORK, 'Tecnica che controlla un tablet accanto a una macchina utensile in officina'), glass=('Esecuzione · esempio', ['Lette 42 fatture scadute dal gestionale', 'Bozze di sollecito preparate', '3 casi in attesa di approvazione']),
@@ -309,7 +309,7 @@ def agenti(lang):
                     ('hand', 'Supervisione umana', 'Tu decidi quali azioni richiedono una conferma. L’agente lavora in autonomia sui compiti ripetitivi e si ferma dove serve il tuo controllo.')], 3),
                 ('services', 'Soluzioni', 'Agenti AI per ogni esigenza.', 'Dalla conversazione naturale all’automazione dei processi.', [
                     ('chat', 'Assistenti conversazionali', 'Assistenti che comprendono il linguaggio naturale e rispondono ai clienti 24 ore su 24, in italiano e in altre lingue.', ['Sito web, WhatsApp e Telegram', 'Memoria del contesto e analisi del tono', 'Passaggio a un operatore quando serve', 'Statistiche sulle conversazioni'], enquiry_url(lang, 'agents', request='demo'), 'Richiedi una demo', None),
-                    ('bolt', 'Agenti autonomi', 'Agenti che eseguono processi completi sui tuoi strumenti: dalla lettura dei dati alla consegna del risultato.', ['Processi end-to-end su più sistemi', 'Integrazione tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], enquiry_url(lang, 'agents', request='quote'), 'Richiedi un preventivo', 'da €490/mese'),
+                    ('bolt', 'Agenti autonomi', 'Agenti che eseguono processi completi sui tuoi strumenti: dalla lettura dei dati alla consegna del risultato.', ['Processi end-to-end su più sistemi', 'Integrazione tramite MCP', 'Supervisione umana sui passaggi critici', 'Registro completo delle attività'], enquiry_url(lang, 'agents', request='quote'), 'Richiedi un preventivo', 'da €490 al mese per agente'),
                     ('doc', 'Elaborazione documenti', 'Estrazione e controllo di informazioni da contratti, fatture, ordini e corrispondenza.', ['Lettura di PDF, email e scansioni', 'Controllo di clausole e scadenze', 'Classificazione automatica', 'Dati pronti per gestionale e CRM'], 'knowledgeai-enterprise.html', 'Vedi KnowledgeAI', None),
                     ('trend', 'Previsioni e analisi', 'Modelli che stimano la domanda, segnalano anomalie e suggeriscono azioni prima che i problemi si manifestino.', ['Previsione della domanda', 'Manutenzione predittiva', 'Segnalazione di anomalie e frodi', 'Analisi dell’abbandono dei clienti'], 'settori.html', 'Vedi i settori', None)]),
                 ('features_white', 'Casi d’uso', 'Dove gli agenti fanno la differenza.', None, [
@@ -328,7 +328,7 @@ def agenti(lang):
                     ('Quanto tempo serve per implementare un agente AI?', 'Un assistente conversazionale di base è pronto in circa 2 settimane. Un agente autonomo richiede 2–6 settimane a seconda dei sistemi da collegare. La formazione del team avviene in parallelo.'),
                     ('Gli agenti AI sostituiscono i dipendenti?', 'No. Automatizzano i compiti ripetitivi e lasciano alle persone le decisioni, le relazioni con i clienti e le attività a maggiore valore. L’obiettivo è aumentare la produttività del team, non ridurlo.'),
                     ('Quali dati riceve l’agente AI?', 'Per preparare un sollecito, ad esempio, l’agente può ricevere il numero della fattura, l’importo e la scadenza. Se usi un assistente in cloud, il suo fornitore può elaborare questi dati anche quando il server MCP è in azienda. Prima di attivare il collegamento definiamo insieme quali informazioni condividere e con chi.'),
-                    ('Quanto costano gli agenti AI?', 'Gli agenti AI autonomi partono da €490 al mese, hosting MCP escluso. Gli assistenti conversazionali e i progetti su misura vengono quotati dopo la sessione strategica gratuita.')]),
+                    ('Quanto costano gli agenti AI?', 'Gli agenti AI autonomi partono da €490 al mese per agente, IVA e hosting MCP esclusi. Gli assistenti conversazionali e i progetti su misura vengono quotati dopo la sessione strategica gratuita.')]),
                 ('cta_default',),
             ])
         ld = [ld_service(_P(lang, 'agenti-ai.html'), 'Agenti AI autonomi', spec['description'], 'AI agents', minimum_offer('Agenti AI autonomi', 490, unit='MONTH'))]
@@ -336,8 +336,8 @@ def agenti(lang):
         spec = dict(
             path='en/ai-agents.html', alt='agenti-ai.html', chat=True,
             title='AI agents for SMEs: assistants and full autonomy | PugliAI',
-            description='AI agents for SMEs: conversational assistants and autonomous agents that run processes on your systems via MCP, with human oversight. From €490/month.',
-            eyebrow='AI agents · New in 2026', h1='AI agents that execute, not just answer.',
+            description='Autonomous AI agents for SMEs start at €490 per agent per month, excluding VAT and MCP hosting. Conversational assistants are quoted separately.',
+            eyebrow='AI agents for SMEs', h1='AI agents that execute, not just answer.',
             lead='From customer-service chatbots to autonomous agents that read data from your systems, plan and execute complete tasks. With human oversight on critical steps.',
             cta=('Discuss an AI agent', enquiry_url(lang, 'agents', request='assessment')), ghost=('How we connect the agent to your software', 'mcp-development.html'),
             image=(IMG_WORK, 'Technician checking a tablet next to a machine tool in a workshop'), glass=('Run · sample', ['Read 42 overdue invoices from the ERP', 'Reminder drafts prepared', '3 cases awaiting approval']),
@@ -357,7 +357,7 @@ def agenti(lang):
                     ('hand', 'Human oversight', 'You decide which actions require confirmation. The agent works independently on repetitive tasks and stops where your control is needed.')], 3),
                 ('services', 'Solutions', 'AI agents for every need.', 'From natural conversation to process automation.', [
                     ('chat', 'Conversational assistants', 'Assistants that understand natural language and answer customers around the clock, in Italian and other languages.', ['Website, WhatsApp and Telegram', 'Context memory and tone analysis', 'Hand-off to a human operator when needed', 'Conversation statistics'], enquiry_url(lang, 'agents', request='demo'), 'Request a demo', None),
-                    ('bolt', 'Autonomous agents', 'Agents that run complete processes on your tools: from reading the data to delivering the result.', ['End-to-end processes across systems', 'Integration via MCP', 'Human oversight on critical steps', 'Full activity log'], enquiry_url(lang, 'agents', request='quote'), 'Request a quote', 'from €490/month'),
+                    ('bolt', 'Autonomous agents', 'Agents that run complete processes on your tools: from reading the data to delivering the result.', ['End-to-end processes across systems', 'Integration via MCP', 'Human oversight on critical steps', 'Full activity log'], enquiry_url(lang, 'agents', request='quote'), 'Request a quote', 'from €490 per agent per month'),
                     ('doc', 'Document processing', 'Extraction and checking of information from contracts, invoices, orders and correspondence.', ['Reads PDFs, emails and scans', 'Checks clauses and deadlines', 'Automatic classification', 'Data ready for ERP and CRM'], 'knowledgeai-enterprise.html', 'See KnowledgeAI', None),
                     ('trend', 'Forecasting and analysis', 'Models that estimate demand, flag anomalies and suggest actions before problems arise.', ['Demand forecasting', 'Predictive maintenance', 'Anomaly and fraud detection', 'Customer churn analysis'], 'sectors.html', 'See the sectors', None)]),
                 ('features_white', 'Use cases', 'Where agents make the difference.', None, [
@@ -376,7 +376,7 @@ def agenti(lang):
                     ('How long does it take to implement an AI agent?', 'A basic conversational assistant is ready in about 2 weeks. An autonomous agent takes 2–6 weeks depending on the systems to connect. Team training runs in parallel.'),
                     ('Do AI agents replace employees?', 'No. They automate repetitive tasks and leave decisions, customer relationships and higher-value work to people. The goal is to increase the team’s productivity, not to reduce it.'),
                     ('Which data does the AI agent receive?', 'To draft a payment reminder, for example, the agent might receive the invoice number, amount and due date. If you use a cloud assistant, its provider may process this data even when your MCP server runs on site. Before we activate the connection, we agree with you which information to share and with whom.'),
-                    ('How much do AI agents cost?', 'Autonomous AI agents start at €490 per month, MCP hosting excluded. Conversational assistants and custom projects are quoted after the free strategy session.')]),
+                    ('How much do AI agents cost?', 'Autonomous AI agents start at €490 per agent per month, excluding VAT and MCP hosting. Conversational assistants and custom projects are quoted after the free strategy session.')]),
                 ('cta_default',),
             ])
         ld = [ld_service(_P(lang, 'en/ai-agents.html'), 'Autonomous AI agents', spec['description'], 'AI agents', minimum_offer('Autonomous AI agents', 490, unit='MONTH'))]
@@ -475,10 +475,10 @@ def poc(lang):
     if lang == 'it':
         spec = dict(
             path='poc-framework.html', alt='en/poc-framework.html', chat=True,
-            title='POC Framework: progetto pilota AI in 8 settimane | PugliAI',
-            description='Un progetto pilota di 8 settimane per validare un caso d’uso AI prima di investire: obiettivi misurabili, consegne a ogni fase, codice pronto. Da €25.000.',
-            eyebrow='POC Framework', h1='Valida l’idea in otto settimane, prima di investire.',
-            lead='Verifica un caso d’uso con un prototipo e obiettivi misurabili. A ogni fase confrontiamo risultati e costi per decidere se estendere il progetto.',
+            title='Progetti pilota AI per PMI | Tempi e prezzi | PugliAI',
+            description='Rapid POC costa €25.000 per 4 settimane, Standard POC €50.000 per 8 settimane. Il POC avanzato parte da €100.000 per almeno 12 settimane. IVA esclusa.',
+            eyebrow='POC Framework', h1='Metti alla prova l’AI su un processo aziendale.',
+            lead='Rapid POC costa €25.000 per 4 settimane, Standard POC €50.000 per 8 settimane. Il POC avanzato parte da €100.000 per almeno 12 settimane. IVA esclusa.',
             cta=('Valuta un progetto pilota', enquiry_url(lang, 'poc', request='assessment')), ghost=('Vedi i percorsi completi', 'servizi.html#percorsi'),
             image=(IMG_DESK, 'Scrivania con computer portatile e quaderno di appunti'), glass=('Settimana 4 · esempio', ['Business case approvato', 'Prototipo funzionante', 'Primi test sui dati reali']),
             breadcrumb=[('Home', 'index.html'), ('Servizi', 'servizi.html'), ('POC Framework', '')], crumb_urls=['index.html', 'servizi.html', 'poc-framework.html'],
@@ -488,7 +488,7 @@ def poc(lang):
                   ('Decisione', 'Anche con 40 risposte corrette, una sola divulgazione blocca il rilascio. Si rivedono i permessi e si ripete il test.'),
                   ('Settimana 8', 'Il team riceve il prototipo, il verbale delle prove e i limiti rilevati. Per altri ruoli o reparti occorrono verifiche dedicate.')],
                  link('Definisci il criterio di successo', enquiry_url(lang, 'poc', 'standard', 'assessment'))),
-                ('steps', 'Le cinque fasi', 'Dal caso d’uso al rilascio, settimana per settimana.', None, [
+                ('steps', 'Le cinque fasi', 'Standard POC in otto settimane.', None, [
                     ('Analisi (settimane 1–2)', 'Caso d’uso, KPI, qualità dei dati disponibili e criteri di successo condivisi con i responsabili.'),
                     ('Progettazione (settimana 3)', 'Architettura, scelta dei modelli, flussi dei dati e punti di integrazione.'),
                     ('Sviluppo (settimane 4–6)', 'Prototipo funzionante con le funzioni essenziali, modelli addestrati e cruscotto di controllo.'),
@@ -506,7 +506,7 @@ def poc(lang):
                     ('Standard POC', '€50.000', '8 settimane', 'Il framework completo in cinque fasi.', ['Prototipo pronto per la produzione', 'Più modelli AI', 'Cruscotto su misura e API', 'Formazione del team', '30 giorni di supporto dopo il rilascio'], enquiry_url(lang, 'poc', 'standard', 'quote'), 'Richiedi un preventivo'),
                     ('POC avanzato', 'da €100.000', '12+ settimane', 'Per progetti con più sistemi da integrare.', ['Integrazione multi-sistema', 'Architettura su misura', 'Team dedicato', 'Change management', '90 giorni di supporto'], enquiry_url(lang, 'poc', 'advanced', 'quote'), 'Richiedi un preventivo')], None, None),
                 ('faq', [
-                    ('Cosa ottengo alla fine del pilota?', 'Un prototipo funzionante rilasciato in un ambiente pronto per la produzione, i modelli addestrati, la documentazione tecnica, la formazione del team e un piano di scala con costi e tempi.'),
+                    ('Cosa ottengo alla fine dello Standard POC?', 'Un prototipo funzionante rilasciato in un ambiente pronto per la produzione, i modelli addestrati, la documentazione tecnica, la formazione del team e un piano di scala con costi e tempi.'),
                     ('Il codice del pilota è di mia proprietà?', 'Sì. Codice, modelli e documentazione sviluppati nel progetto pilota restano di proprietà dell’azienda, salvo accordi diversi messi per iscritto.'),
                     ('Cosa succede se il pilota non raggiunge gli obiettivi?', 'Lo diciamo con chiarezza nel report finale: un pilota serve anche a capire quando non conviene procedere. Se invece decidi di scalare, il costo del pilota viene scalato dal percorso completo.'),
                     ('Quanto tempo devo dedicare io?', 'Un referente aziendale per circa due ore a settimana, oltre alle demo settimanali. Il resto lo gestisce il nostro team.')]),
@@ -516,10 +516,10 @@ def poc(lang):
     else:
         spec = dict(
             path='en/poc-framework.html', alt='poc-framework.html', chat=True,
-            title='POC Framework: an 8-week AI pilot project | PugliAI',
-            description='A structured 8-week pilot to validate an AI use case before investing: measurable goals, clear deliverables at every phase, production-ready code. From €25,000.',
-            eyebrow='POC Framework', h1='Validate the idea in eight weeks, before you invest.',
-            lead='Test a use case with a prototype and measurable goals. At each stage, we compare results and costs to help you decide whether to scale.',
+            title='AI pilot projects for SMEs | Pricing and timelines | PugliAI',
+            description='Rapid POC costs €25,000 for 4 weeks. Standard POC costs €50,000 for 8 weeks. Advanced POC starts at €100,000 for 12 weeks or more. Prices exclude VAT.',
+            eyebrow='POC Framework', h1='Test AI on one business process.',
+            lead='Rapid POC costs €25,000 for 4 weeks. Standard POC costs €50,000 for 8 weeks. Advanced POC starts at €100,000 for 12 weeks or more. Prices exclude VAT.',
             cta=('Discuss a pilot project', enquiry_url(lang, 'poc', request='assessment')), ghost=('See the full programmes', 'services.html#programmes'),
             image=(IMG_DESK, 'Desk with a laptop and a notebook'), glass=('Week 4 · sample', ['Business case approved', 'Working prototype', 'First tests on real data']),
             breadcrumb=[('Home', 'index.html'), ('Services', 'services.html'), ('POC Framework', '')], crumb_urls=['en/index.html', 'en/services.html', 'en/poc-framework.html'],
@@ -529,7 +529,7 @@ def poc(lang):
                   ('Decision', 'Even with 40 correct replies, one disclosure blocks release. Review permissions and repeat the test.'),
                   ('Week 8', 'The team receives the prototype, test results and documented limitations. Other roles or departments require separate checks.')],
                  link('Define your success criterion', enquiry_url(lang, 'poc', 'standard', 'assessment'))),
-                ('steps', 'The five phases', 'From use case to release, week by week.', None, [
+                ('steps', 'The five phases', 'The eight weeks of a Standard POC.', None, [
                     ('Analysis (weeks 1–2)', 'Use case, KPIs, quality of the available data and success criteria agreed with stakeholders.'),
                     ('Design (week 3)', 'Architecture, model selection, data flows and integration points.'),
                     ('Build (weeks 4–6)', 'Working prototype with the essential functions, trained models and a control dashboard.'),
@@ -547,7 +547,7 @@ def poc(lang):
                     ('Standard POC', '€50,000', '8 weeks', 'The complete five-phase framework.', ['Production-ready prototype', 'Several AI models', 'Custom dashboard and APIs', 'Team training', '30 days of post-release support'], enquiry_url(lang, 'poc', 'standard', 'quote'), 'Request a quote'),
                     ('Advanced POC', 'from €100,000', '12+ weeks', 'For projects with several systems to integrate.', ['Multi-system integration', 'Custom architecture', 'Dedicated team', 'Change management', '90 days of support'], enquiry_url(lang, 'poc', 'advanced', 'quote'), 'Request a quote')], None, None),
                 ('faq', [
-                    ('What do I get at the end of the pilot?', 'A working prototype released in a production-ready environment, the trained models, technical documentation, team training and a scale-up plan with costs and timing.'),
+                    ('What do I get at the end of a Standard POC?', 'A working prototype released in a production-ready environment, the trained models, technical documentation, team training and a scale-up plan with costs and timing.'),
                     ('Do I own the pilot code?', 'Yes. Code, models and documentation developed in the pilot remain the property of the company, unless otherwise agreed in writing.'),
                     ('What happens if the pilot misses its goals?', 'We say so clearly in the final report: a pilot also serves to understand when it is not worth proceeding. If you do decide to scale, the pilot cost is deducted from the full programme.'),
                     ('How much of my time is needed?', 'One company contact for about two hours a week, plus the weekly demos. Our team handles the rest.')]),

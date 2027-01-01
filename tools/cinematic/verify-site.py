@@ -162,7 +162,7 @@ def scripts_preserved(current, previous, allow_navigation=False, home=False):
 
 def artifact_hashes():
     paths = public_files() + [ROOT / 'sitemap.xml'] + sorted((ROOT / 'src/assets/js/cinematic').glob('*.js'))
-    return {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in paths}
+    return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
 def main():
@@ -188,10 +188,10 @@ def main():
         if not target.is_file():
             errors.append(f'{alias}: redirect destination is missing')
     pages = {p: Page(text) for p, text in texts.items()
-             if p.name != VERIFICATION and str(p.relative_to(ROOT)) not in REDIRECTS}
+             if p.name != VERIFICATION and p.relative_to(ROOT).as_posix() not in REDIRECTS}
     counts = Counter()
     for path, page in pages.items():
-        rel = str(path.relative_to(ROOT))
+        rel = path.relative_to(ROOT).as_posix()
         text = texts[path]
         old_text = baseline_text(args.baseline, rel) if rel in baseline_files else None
         old = Page(old_text) if old_text is not None else None
@@ -286,7 +286,7 @@ def main():
             counts['articles'] += 1
             if old_text is not None and article_bodies(text) != article_bodies(old_text):
                 errors.append(f'{rel}: article body changed')
-    missing_forms = FORMS - {str(path.relative_to(ROOT)) for path in pages}
+    missing_forms = FORMS - {path.relative_to(ROOT).as_posix() for path in pages}
     if missing_forms:
         errors.append(f'Missing lead form pages: {sorted(missing_forms)}')
     if texts[ROOT / VERIFICATION] != baseline_text(args.baseline, VERIFICATION):

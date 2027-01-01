@@ -50,7 +50,7 @@ class SeoPage(base.Page):
 
 
 def canonical_path(path):
-    rel = str(path.relative_to(ROOT))
+    rel = path.relative_to(ROOT).as_posix()
     return ORIGIN + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
 
 
@@ -111,7 +111,7 @@ def verify(as_of):
 
     for path, page in pages.items():
         text = texts[path]
-        relative = str(path.relative_to(ROOT))
+        relative = path.relative_to(ROOT).as_posix()
         canonical = [link.get('href', '') for link in page.links if link.get('rel') == 'canonical']
         description = meta(page, 'description')
         title = re.findall(r'<title[^>]*>(.*?)</title>', text, re.I | re.S)
@@ -208,7 +208,7 @@ def verify(as_of):
         used = defaultdict(list)
         for path, values in info.items():
             if values['indexable'] and values[name]:
-                used[values[name]].append(str(path.relative_to(ROOT)))
+                used[values[name]].append(path.relative_to(ROOT).as_posix())
         for group in used.values():
             if len(group) > 1:
                 errors.append(f'duplicate {name}: {group}')
@@ -256,7 +256,7 @@ def verify(as_of):
     counts['maximum_click_depth'] = max(depth.values(), default=0)
     counts['content_pages'] = counts['pages'] - counts['redirects']
     return {'counts': dict(counts), 'errors': errors, 'warnings': warnings,
-            'pages': [{**values, 'path': str(path.relative_to(ROOT)), 'click_depth': depth.get(path)} for path, values in info.items()]}
+            'pages': [{**values, 'path': path.relative_to(ROOT).as_posix(), 'click_depth': depth.get(path)} for path, values in info.items()]}
 
 
 def main():

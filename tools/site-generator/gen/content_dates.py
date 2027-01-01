@@ -103,6 +103,14 @@ CONTENT_UPDATES = {
          'Aligned payback with the three-year model and prevented sharing outdated estimates.'),
         (('servizi.html', 'en/services.html', 'consulenza-strategica.html', 'en/strategic-consulting.html'),
          '2026-12-27', 'Linked service and consulting options directly to the pricing comparison.'),
+        (('index.html', 'en/index.html'), '2027-01-01',
+         'Added a role-based pickup demo, direct requests and linked answers on integration, hosting and access.'),
+        (('agenti-ai.html', 'en/ai-agents.html', 'guida-ai-ceo-2025.html', 'en/ceo-ai-guide-2025.html',
+          'prodotti.html', 'en/products.html'), '2027-01-01', 'Clarified per-agent billing and exclusions for hosting and VAT.'),
+        (('poc-framework.html', 'en/poc-framework.html', 'manifatturiero.html', 'en/manufacturing.html'),
+         '2027-01-01', 'Matched pilot prices to the duration of each tier.'),
+        (('acceleratore.html', 'en/accelerator.html', 'acceleratore-candidatura.html', 'en/accelerator-apply.html'),
+         '2027-01-01', 'Removed outdated application dates and unverified availability from the startup programme.')
     )
     for path in paths
 }

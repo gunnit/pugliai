@@ -2,7 +2,7 @@
 
 > PugliAI S.r.l. develops and hosts Model Context Protocol (MCP) servers for Italian small and medium-sized businesses, connecting AI assistants to company software, documents and CRM systems. This directory points to its published services, products and educational content in Italian and English.
 
-Updated: 2026-12-21. The linked pages contain the current scope, pricing and qualifications for each offering.
+Updated: 2027-01-01. The linked pages contain the current scope, pricing and qualifications for each offering.
 
 ## Company and contact
 
@@ -18,6 +18,15 @@ Updated: 2026-12-21. The linked pages contain the current scope, pricing and qua
 - [Contact](https://pugliai.com/contatti.html) / [English](https://pugliai.com/en/contact.html)
 - [LinkedIn company profile](https://www.linkedin.com/company/pugliai)
 
+## Questions about connecting AI to business software
+
+- [Compatibilità](https://pugliai.com/#compatibilita) / [Compatibility](https://pugliai.com/en/#compatibility) depends on the software version, available functions and the permissions of the AI account.
+- [Connettore o sviluppo su misura](https://pugliai.com/plugin-ai.html#scelta) / [Choosing a connector](https://pugliai.com/en/ai-plugins.html#options) compares an existing connection with custom development.
+- [Demo dei permessi](https://pugliai.com/#demo) / [Permissions demo](https://pugliai.com/en/#demo) uses a fictional order. Sales can read the pickup date. Logistics can change it after confirmation.
+- [Flusso dei dati](https://pugliai.com/#dati) / [Data flows](https://pugliai.com/en/#data) depend on the assistant and the fields returned by the connected software.
+- [Costi MCP](https://pugliai.com/#costi-mcp) / [MCP costs](https://pugliai.com/en/#mcp-cost) distinguishes custom development from managed hosting.
+- [Prima consulenza](https://pugliai.com/#prima-sessione) / [First consultation](https://pugliai.com/en/#first-session) is a free 45-minute session. Bring a sample request and the name of the software.
+
 ## Sviluppo e hosting MCP in Italia
 
 - [Cos’è MCP?](https://pugliai.com/cos-e-mcp.html) / [What is MCP?](https://pugliai.com/en/what-is-mcp.html) explains order lookups, permissions and data flows with an illustrative example.
@@ -31,9 +40,11 @@ PugliAI publishes consulting programmes covering assessment, implementation, tea
 
 | Programme | Published price | Duration |
 |-----------|-----------------|----------|
-| AI Accelerator | €15,000–25,000 | 3 months |
+| AI Accelerator consulting | €15,000–25,000 | 3 months |
 | AI Transformation | €50,000–70,000 | 6 months |
 | AI Partnership | €100,000+ | 12 months |
+
+The [PugliAI Accelerator for startups](https://pugliai.com/en/accelerator.html) ([Italian](https://pugliai.com/acceleratore.html)) is a separate 16-week programme. The three-month AI Accelerator consulting price does not apply to it.
 
 - [Services and programme terms](https://pugliai.com/servizi.html) / [English](https://pugliai.com/en/services.html)
 - [Investment and pricing](https://pugliai.com/investimenti-ai.html) / [English](https://pugliai.com/en/ai-investment.html)
@@ -62,7 +73,7 @@ The Italian guide library contains 36 current articles and 3 archived editions w
 - [Illustrative sector scenarios](https://pugliai.com/casi-studio.html) / [English](https://pugliai.com/en/case-studies.html)
 - [ROI calculator](https://pugliai.com/roi-calculator.html) / [English](https://pugliai.com/en/roi-calculator.html)
 - [Training paths](https://pugliai.com/risorse-formative.html) / [English](https://pugliai.com/en/training-resources.html)
-- [Proof-of-concept framework](https://pugliai.com/poc-framework.html) / [English](https://pugliai.com/en/poc-framework.html)
+- [Progetti pilota AI](https://pugliai.com/poc-framework.html) / [Proof-of-concept framework](https://pugliai.com/en/poc-framework.html) lists Rapid POC at €25,000 for 4 weeks, Standard POC at €50,000 for 8 weeks and Advanced POC from €100,000 for at least 12 weeks. Prices exclude VAT.
 - [Manufacturing](https://pugliai.com/manifatturiero.html)
 - [Fashion and luxury](https://pugliai.com/moda-lusso.html)
 - [Financial services](https://pugliai.com/servizi-finanziari.html)

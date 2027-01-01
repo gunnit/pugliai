@@ -46,24 +46,50 @@ tabs.forEach((tab, index) => {
   });
 });
 
-let demoStep = 0;
-const isEnglish = document.documentElement.lang === 'en';
-const demoMessages = isEnglish
-  ? ['Only shipment data is requested.', 'Two orders are late. No records were changed.', 'You asked for a list of late orders.']
-  : ['La richiesta riguarda solo le spedizioni.', 'Due ordini in ritardo. Nessun dato modificato.', 'Hai chiesto l’elenco degli ordini in ritardo.'];
-document.querySelector('.demo-next').addEventListener('click', () => {
-  const message = demoMessages[demoStep];
-  demoStep = (demoStep + 1) % 3;
-  document.querySelectorAll('.workflow-steps li').forEach((item, index) => {
-    item.classList.toggle('is-current', index === demoStep);
-    item.classList.toggle('is-complete', index < demoStep);
+function openLinkedQuestion() {
+  const id = window.location.hash.slice(1);
+  if (!id) return;
+  const question = document.getElementById(id);
+  if (question?.matches('.question-list details')) question.open = true;
+}
+window.addEventListener('hashchange', openLinkedQuestion);
+openLinkedQuestion();
+
+// All changes are local to this sample order. Switching departments keeps its date.
+function setupOrderDemo(demo) {
+  const roles = demo.querySelector('fieldset');
+  const pickup = demo.querySelector('[data-pickup]');
+  const replies = demo.querySelectorAll('[data-reply]');
+  const action = demo.querySelector('[data-confirm]');
+  const logistics = roles.querySelector('[value="logistics"]');
+  let changed = false;
+
+  function render() {
+    const state = logistics.checked
+      ? (changed ? 'changed' : 'logistics')
+      : (changed ? 'updated' : 'sales');
+    pickup.textContent = changed ? pickup.dataset.tomorrow : pickup.dataset.today;
+    replies.forEach((reply) => { reply.hidden = reply.dataset.reply !== state; });
+    action.hidden = state === 'sales';
+    action.textContent = changed ? action.dataset.reset : action.dataset.confirm;
+    action.classList.toggle('is-reset', changed);
+  }
+
+  roles.addEventListener('change', render);
+  action.addEventListener('click', () => {
+    if (!changed && !logistics.checked) return;
+    changed = !changed;
+    if (!changed) {
+      const sales = roles.querySelector('[value="sales"]');
+      sales.checked = true;
+      sales.focus({ preventScroll: true });
+    }
+    render();
   });
-  document.querySelector('.demo-status').textContent = `0${demoStep + 1} / 03`;
-  document.querySelector('#demo-live').textContent = message;
-  const button = document.querySelector('.demo-next');
-  button.innerHTML = `${demoStep === 2 ? (isEnglish ? 'Restart' : 'Ricomincia') : (isEnglish ? 'Next step' : 'Passo successivo')} <span aria-hidden="true">${demoStep === 2 ? '↺' : '→'}</span>`;
-  if (motionAllowed()) animate(document.querySelector('.workflow-steps .is-current .step-icon'), { transform: ['scale(.94)', 'scale(1)'] }, { duration: 0.2 });
-});
+  roles.hidden = false;
+  render();
+}
+document.querySelectorAll('[data-order-demo]').forEach(setupOrderDemo);
 
 document.querySelectorAll('.question-list details').forEach((detail) => {
   detail.addEventListener('toggle', () => {

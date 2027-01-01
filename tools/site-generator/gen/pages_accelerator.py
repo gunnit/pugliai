@@ -1,6 +1,6 @@
 """PugliAI Accelerator programme, application form and confirmation (IT/EN)."""
 from .html import *
-from .site import Page, ld_webpage, ld_faq, ld_breadcrumb, url_of, FORMCARRY_ACCELERATOR, UPDATED_IT, UPDATED_EN, SITE, ORG
+from .site import Page, ld_webpage, ld_faq, ld_breadcrumb, url_of, FORMCARRY_ACCELERATOR, modified_date_text, SITE, ORG
 from .templates import FAQ_TITLE
 
 IMG = 'src/assets/img/2026/incontro.jpg'
@@ -9,17 +9,17 @@ A_IT = dict(
     path='acceleratore.html', alt='en/accelerator.html',
     title='PugliAI Accelerator: 16 settimane per startup AI | PugliAI',
     description='Accelerazione di 16 settimane per startup basate sull’AI: servizi AI, mentorship settimanale, supporto sui bandi, Demo Day e ponte verso Singapore.',
-    eyebrow='Candidature aperte 2026', h1='PugliAI Accelerator: sedici settimane per la tua startup basata sull’AI.',
+    eyebrow='Programma per startup AI', h1='PugliAI Accelerator: sedici settimane per la tua startup basata sull’AI.',
     lead='Un founder con gli strumenti AI giusti può fare il lavoro di un team. In 16 settimane costruiamo con te una startup AI-native: automazioni, mentorship dedicata e il ponte verso Singapore tramite la partnership ISSA.',
     cta=('Candidati ora', 'acceleratore-candidatura.html'), ghost=('Scopri il programma', '#programma'),
-    glass=('Cohort 2026 · esempio', ['8–10 startup selezionate', 'Mentorship 1:1 ogni settimana', 'Demo Day con investitori']),
+    glass=('Gruppo di startup · esempio', ['8–10 startup selezionate', 'Mentorship 1:1 ogni settimana', 'Demo Day con investitori']),
     answer_lead='<strong>Il PugliAI Accelerator è un programma di accelerazione di 16 settimane per startup basate sull’AI</strong>, gestito da PugliAI in Italia. Ogni cohort seleziona 8–10 startup e include servizi AI, mentorship settimanale e un ponte verso Singapore tramite la partnership ISSA. Perimetro e condizioni vengono definiti durante la selezione.',
-    answer_facts=[('Durata', '16 settimane, in quattro fasi. Cohort di 8–10 startup selezionate. Candidature aperte per il 2026.'),
+    answer_facts=[('Durata', '16 settimane, in quattro fasi. Ogni gruppo comprende 8–10 startup selezionate.'),
                   ('Servizi e supporto', 'Automazioni per risorse umane, vendite e marketing, prove di VoiceAI e KnowledgeAI e supporto alle candidature ai bandi. I valori indicati per i servizi sono stime di PugliAI, non contributi in denaro. L’eventuale concessione di finanziamenti dipende dal bando e dall’ente competente.'),
                   ('Costo di partecipazione', 'Nessun modello fisso: i termini (quota, compenso, partecipazione ai ricavi o un mix) si definiscono caso per caso durante la selezione.'),
                   ('Singapore', 'Tramite ISSA (Italian-Singapore Strategic Alliance): contatti con la rete di investitori, supporto alla costituzione a Singapore, spazi ufficio e una settimana di ambientamento per le migliori startup.'),
                   ('Come candidarsi', 'Modulo online; la selezione valuta fase, team e mercato. Risposta entro 24 ore, decisione in circa tre settimane.')],
-    answer_meta=f'A cura della redazione PugliAI · Ultimo aggiornamento: {UPDATED_IT}',
+    answer_meta=f'A cura della redazione PugliAI · Ultimo aggiornamento: {modified_date_text("acceleratore.html", "it")}',
     ph_eyebrow='Il percorso', ph_h2='Quattro fasi, dall’idea al mercato.',
     phases=[('Fondamenta (settimane 1–4)', 'Validazione del modello di business, strategia AI e valutazione del team.'),
             ('Costruzione (settimane 5–10)', 'Sviluppo del prodotto AI, automazioni operative e perfezionamento del prototipo.'),
@@ -53,17 +53,17 @@ A_EN = dict(
     path='en/accelerator.html', alt='acceleratore.html',
     title='PugliAI Accelerator: 16 weeks for AI startups',
     description='A 16-week acceleration programme for AI-driven startups: AI services, weekly mentorship, grant application support, Demo Day and a bridge to Singapore (ISSA).',
-    eyebrow='Applications open 2026', h1='PugliAI Accelerator: sixteen weeks for your AI-driven startup.',
+    eyebrow='Programme for AI startups', h1='PugliAI Accelerator: sixteen weeks for your AI-driven startup.',
     lead='A founder with the right AI tools can do the work of a team. In 16 weeks we build an AI-native startup with you: automations, dedicated mentorship and a bridge to Singapore through the ISSA partnership.',
     cta=('Apply now', 'accelerator-apply.html'), ghost=('See the programme', '#programme'),
-    glass=('Cohort 2026 · sample', ['8–10 startups selected', 'Weekly 1:1 mentorship', 'Demo Day with investors']),
+    glass=('Sample cohort', ['8–10 startups selected', 'Weekly 1:1 mentorship', 'Demo Day with investors']),
     answer_lead='<strong>The PugliAI Accelerator is a 16-week acceleration programme for AI-driven startups</strong>, run by PugliAI in Italy. Each cohort selects 8–10 startups and includes AI services, weekly mentorship and a bridge to Singapore through the ISSA partnership. Scope and terms are defined during selection.',
-    answer_facts=[('Duration', '16 weeks, in four phases. Cohorts of 8–10 selected startups. Applications open for 2026.'),
+    answer_facts=[('Duration', '16 weeks, in four phases. Each cohort includes 8–10 selected startups.'),
                   ('Services and support', 'HR, sales and marketing automations, VoiceAI and KnowledgeAI trials and support with grant applications. The service values shown are PugliAI estimates, not cash contributions. Any funding award depends on the call and the responsible authority.'),
                   ('Cost of participation', 'No fixed model: terms (equity, fee, revenue share or a mix) are defined case by case during selection.'),
                   ('Singapore', 'Through ISSA (Italian-Singapore Strategic Alliance): contacts through the investor network, support with incorporation in Singapore, office space and a soft-landing week for the top startups.'),
                   ('How to apply', 'Online form; selection assesses stage, team and market. Reply within 24 hours, decision in about three weeks.')],
-    answer_meta=f'By the PugliAI editorial team · Last updated: {UPDATED_EN}',
+    answer_meta=f'By the PugliAI editorial team · Last updated: {modified_date_text("en/accelerator.html", "en")}',
     ph_eyebrow='The journey', ph_h2='Four phases, from idea to market.',
     phases=[('Foundation (weeks 1–4)', 'Business-model validation, AI strategy and team assessment.'),
             ('Build (weeks 5–10)', 'AI product development, operational automations and prototype refinement.'),
@@ -112,7 +112,7 @@ def accelerator(lang):
     page.jsonld = [ld_webpage(page, c['title']),
                    {'@context': 'https://schema.org', '@type': 'EducationalOrganization', 'name': 'PugliAI Accelerator', 'description': c['description'], 'url': page.url,
                     'parentOrganization': {'@id': SITE + '/#organization'},
-                    'offers': {'@type': 'Offer', 'name': 'PugliAI Accelerator 2026', 'availability': 'https://schema.org/InStock', 'url': url_of('acceleratore-candidatura.html' if lang == 'it' else 'en/accelerator-apply.html')}},
+                    'offers': {'@type': 'Offer', 'name': 'PugliAI Accelerator', 'url': url_of('acceleratore-candidatura.html' if lang == 'it' else 'en/accelerator-apply.html')}},
                    ld_faq(c['faq'])]
     return page, body
 
@@ -123,7 +123,7 @@ F_IT = dict(
     path='acceleratore-candidatura.html', alt='en/accelerator-apply.html',
     title='Candidatura al PugliAI Accelerator | PugliAI',
     description='Candida la tua startup al PugliAI Accelerator: compila il modulo in 5–10 minuti. Conferma entro 24 ore, revisione in una settimana, colloquio video e decisione.',
-    eyebrow='Candidature aperte 2026', h1='Candidati al PugliAI Accelerator.', lead='Compila il modulo in 5–10 minuti. Ti confermiamo la ricezione entro 24 ore.',
+    eyebrow='Programma per startup AI', h1='Candidati al PugliAI Accelerator.', lead='Compila il modulo in 5–10 minuti. Ti confermiamo la ricezione entro 24 ore.',
     sections=[
         ('Il founder', [('text', 'Nome e cognome', 'founder_name', True, 'name'), ('email', 'Email', 'founder_email', True, 'email'), ('tel', 'Telefono con prefisso internazionale', 'founder_phone', True, 'tel'), ('url', 'Profilo LinkedIn', 'founder_linkedin', True, 'url'),
                         ('select', 'Ruolo attuale', 'founder_role', True, [('full-time', 'Founder a tempo pieno'), ('part-time', 'Founder a tempo parziale (in transizione)'), ('employee', 'Dipendente, pronto a lasciare'), ('student', 'Studente o ricercatore'), ('other', 'Altro')]),
@@ -158,7 +158,7 @@ F_EN = dict(
     path='en/accelerator-apply.html', alt='acceleratore-candidatura.html',
     title='Apply to the PugliAI Accelerator | PugliAI',
     description='Apply with your startup to the PugliAI Accelerator: the form takes 5–10 minutes. Confirmation within 24 hours, review in a week, video interview, decision.',
-    eyebrow='Applications open 2026', h1='Apply to the PugliAI Accelerator.', lead='Fill in the form in 5–10 minutes. We confirm receipt within 24 hours.',
+    eyebrow='Programme for AI startups', h1='Apply to the PugliAI Accelerator.', lead='Fill in the form in 5–10 minutes. We confirm receipt within 24 hours.',
     sections=[
         ('The founder', [('text', 'Full name', 'founder_name', True, 'name'), ('email', 'Email', 'founder_email', True, 'email'), ('tel', 'Phone including country code', 'founder_phone', True, 'tel'), ('url', 'LinkedIn profile', 'founder_linkedin', True, 'url'),
                          ('select', 'Current role', 'founder_role', True, [('full-time', 'Full-time founder'), ('part-time', 'Part-time founder (in transition)'), ('employee', 'Employee, ready to leave'), ('student', 'Student or researcher'), ('other', 'Other')]),

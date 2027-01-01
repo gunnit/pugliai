@@ -139,7 +139,7 @@ def manifatturiero(lang):
                 ('faq', [
                     ('Come può l’AI aiutare un’azienda manifatturiera?', 'Anticipando i guasti con la manutenzione predittiva, rilevando i difetti in linea con la visione artificiale, ottimizzando scorte e filiera e collegando i dati di fabbrica alle decisioni. I risultati si misurano sui KPI concordati prima dell’avvio.'),
                     ('Cos’è la manutenzione predittiva?', 'L’uso di sensori e modelli di apprendimento automatico per analizzare in tempo reale il funzionamento dei macchinari e prevedere i guasti prima che si verifichino, sostituendo gli interventi a intervalli fissi con interventi mirati.'),
-                    ('Quanto costa implementare l’AI nel manifatturiero?', 'Dipende dalla complessità. Consigliamo di partire con un progetto pilota su un singolo caso d’uso ad alto impatto, con investimento contenuto e risultati misurabili in 8 settimane; i progetti tipici per PMI partono da €25.000, IVA esclusa.'),
+                    ('Quanto costa implementare l’AI nel manifatturiero?', 'Per testare un solo processo, Rapid POC costa €25.000 per 4 settimane. Standard POC costa €50.000 per 8 settimane. Il costo di un progetto su più sistemi dipende dalle integrazioni richieste. Prezzi IVA esclusa.'),
                     ('L’AI si integra con MES e SCADA esistenti?', 'Sì. Le soluzioni sono progettate per integrarsi con MES, SCADA, PLC ed ERP in modo non invasivo, con modelli installati on-premise o sul bordo della rete per prestazioni in tempo reale e sicurezza dei dati.')]),
                 ('cta_default',),
             ])
@@ -181,7 +181,7 @@ def manifatturiero(lang):
                 ('faq', [
                     ('How can AI help a manufacturing company?', 'By anticipating failures with predictive maintenance, detecting defects in line with computer vision, optimising stock and supply chain and connecting factory data to decisions. Results are measured on KPIs agreed before the start.'),
                     ('What is predictive maintenance?', 'The use of sensors and machine-learning models to analyse machine operation in real time and predict failures before they occur, replacing fixed-interval interventions with targeted ones.'),
-                    ('How much does implementing AI in manufacturing cost?', 'It depends on complexity. We recommend starting with a pilot on a single high-impact use case, with a contained investment and measurable results in 8 weeks; typical projects for SMEs start at €25,000, VAT excluded.'),
+                    ('How much does implementing AI in manufacturing cost?', 'To test one process, Rapid POC costs €25,000 for 4 weeks. Standard POC costs €50,000 for 8 weeks. The cost of a project spanning several systems depends on the integrations required. Prices exclude VAT.'),
                     ('Does AI integrate with existing MES and SCADA?', 'Yes. Solutions are designed to integrate with MES, SCADA, PLCs and ERP non-invasively, with models installed on-premise or at the network edge for real-time performance and data security.')]),
                 ('cta_default',),
             ])
