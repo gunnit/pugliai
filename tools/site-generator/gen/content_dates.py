@@ -103,6 +103,12 @@ CONTENT_UPDATES = {
          'Aligned payback with the three-year model and prevented sharing outdated estimates.'),
         (('servizi.html', 'en/services.html', 'consulenza-strategica.html', 'en/strategic-consulting.html'),
          '2026-12-27', 'Linked service and consulting options directly to the pricing comparison.'),
+        (('collegare-chatgpt-al-gestionale.html', 'en/connect-chatgpt-to-business-software.html',
+          'collegare-chatgpt-a-teamsystem.html', 'en/connect-chatgpt-to-teamsystem.html',
+          'collegare-chatgpt-a-zucchetti.html', 'en/connect-chatgpt-to-zucchetti.html'),
+         '2027-01-02', 'Published practical guides to stock, payment and order lookups with ChatGPT.'),
+        (('risorse.html', 'en/resources.html', 'sviluppo-mcp.html', 'en/mcp-development.html'),
+         '2027-01-02', 'Added business software guides with product-specific examples and checks.'),
     )
     for path in paths
 }

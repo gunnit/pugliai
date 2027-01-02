@@ -3,6 +3,7 @@ from .html import *
 from .site import Page, SITE, url_of, ld_webpage, ld_faq, ld_breadcrumb, ld_service, ld_article, offer, content_modified, modified_date_text
 from .templates import detail_page
 from .offer_links import enquiry_url, minimum_offer
+from .pages_mcp import business_software_guides
 from .pages_services import packages, PK_NOTE
 from .data_articles import CEO_CATS, RES_CATS, FEATURED, RES_CATS_EN
 
@@ -72,6 +73,7 @@ def risorse(lang):
                 ('plug', 'Plugin AI e connettori', 'Come scegliere un’app per ChatGPT o un connettore per Claude.', 'plugin-ai.html', 'Confronta le opzioni'),
                 ('cpu', 'Sviluppo MCP', 'Come progettare un collegamento su misura partendo da una domanda sulle scorte.', 'sviluppo-mcp.html', 'Prova l’esempio'),
                 ('server', 'Ho già un server MCP', 'Confronta i canoni per aggiornamenti e monitoraggio in azienda o nel tuo cloud privato.', 'hosting-mcp.html#prezzi', 'Vedi i piani di hosting')], 2),
+            business_software_guides(lang),
             ('features', 'Da dove iniziare', 'Gli strumenti più usati.', None, tools, 3),
             ('html', section(section_head('Novità 2026', 'Le guide aggiornate nel 2026.', 'Agenti AI, conformità all’AI Act e misurazione del ROI: i tre temi più richiesti dalle PMI italiane.') + featured, cls='section--white')),
             ('html', section(section_head('Tutte le guide', f'{N_GUIDES} guide, organizzate per tema.', 'Ogni guida riporta esempi italiani, azioni concrete e la data dell’ultimo aggiornamento. Gli articoli sono in italiano.') + topics + stack(cats))),
@@ -111,6 +113,7 @@ def risorse(lang):
             ('plug', 'AI plugins and connectors', 'How to choose an app for ChatGPT or a connector for Claude.', 'ai-plugins.html', 'Compare options'),
             ('cpu', 'MCP development', 'How a question about stock can help you design a custom connection.', 'mcp-development.html', 'Try the example'),
             ('server', 'I already have an MCP server', 'Compare fees for updates and monitoring on your premises or in your private cloud.', 'mcp-hosting.html#pricing', 'See hosting plans')], 2),
+        business_software_guides(lang),
         ('features', 'Where to start', 'The most used tools.', None, tools, 3),
         ('html', section(section_head('Italian guide library', f'{N_GUIDES} guides, written for the Italian market.', 'Our editorial team publishes in Italian. These are the three most recent 2026 updates; the full library is one click away.') + featured + '<div class="mt-8">' + link('Browse the full Italian library', '../risorse.html') + '</div>', cls='section--white')),
         ('html', section(section_head('By topic', 'Eight areas, from fundamentals to market.', None) + overview, cls='section--flush-top')),

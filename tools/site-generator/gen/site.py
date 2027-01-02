@@ -320,6 +320,9 @@ def contact_href(page):
     topics = {
         'sviluppo-mcp.html': 'mcp', 'hosting-mcp.html': 'mcp',
         'plugin-ai.html': 'mcp', 'cos-e-mcp.html': 'mcp',
+        'collegare-chatgpt-al-gestionale.html': 'mcp',
+        'collegare-chatgpt-a-teamsystem.html': 'mcp',
+        'collegare-chatgpt-a-zucchetti.html': 'mcp',
         'voiceai-on-premise.html': 'voiceai', 'knowledgeai-enterprise.html': 'knowledgeai',
         'agenti-ai.html': 'agents', 'infrastrutture-ai.html': 'infrastructure',
         'architettura-tecnica.html': 'technical', 'consulenza-strategica.html': 'consulting',

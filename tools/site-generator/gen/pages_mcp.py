@@ -63,10 +63,12 @@ def order_example(lang):
             ('“Has order 482 shipped?”', '<p><strong>“It’s still in the warehouse. Pickup is scheduled for 4 pm today.”</strong></p><p>The MCP server checks permissions and requests the status and pickup time from the order system. The assistant uses those two fields to answer. You can check the order record before contacting the customer.</p>'),
             ('“How much did it cost us to make?”', '<p><strong>“I don’t have access to production costs.”</strong></p><p>Here the order system restricts costs to management. The connection excludes that field even when the sales rep explicitly requests it.</p>'),
             ('“Move pickup to tomorrow.”', '<p><strong>“I can check shipping details. Contact logistics to reschedule.”</strong></p><p>This connection only allows lookups. Updating a date would require a separate operation and a decision about who can approve it.</p>')]
-    paths = ([('Crea un collegamento', 'sviluppo-mcp.html'),
+    paths = ([('Verifica se puoi collegare ChatGPT', 'collegare-chatgpt-al-gestionale.html'),
+              ('Crea un collegamento', 'sviluppo-mcp.html'),
               ('Confronta i connettori', 'plugin-ai.html#scelta'),
               ('Gestisci un server esistente', 'hosting-mcp.html#prezzi')] if lang == 'it' else
-             [('Build a connection', 'mcp-development.html'),
+             [('Check if you can connect ChatGPT', 'connect-chatgpt-to-business-software.html'),
+              ('Build a connection', 'mcp-development.html'),
               ('Compare connectors', 'ai-plugins.html#options'),
               ('Manage an existing server', 'mcp-hosting.html#pricing')])
     actions = '<div class="cluster mt-6">' + ''.join(link(*path) for path in paths) + '</div>'
@@ -231,6 +233,18 @@ def stock_example(lang):
                             id_='magazzino' if lang == 'it' else 'warehouse'))
 
 
+def business_software_guides(lang):
+    if lang == 'it':
+        return ('features_white', 'Guide pratiche', 'Come collegare ChatGPT al gestionale', None, [
+            ('book', 'Da dove comincio?', 'Scegli una domanda che fai spesso in ufficio e scopri cosa chiedere al fornitore del programma.', 'collegare-chatgpt-al-gestionale.html', 'Vedi le prime verifiche'),
+            ('wallet', 'ChatGPT e TeamSystem', '«La fattura 24 risulta pagata?» Scopri quali dati servono per controllare il pagamento.', 'collegare-chatgpt-a-teamsystem.html', 'Leggi la guida per TeamSystem'),
+            ('bag', 'ChatGPT e Zucchetti', '«Il cliente ha accettato il preventivo. Abbiamo già creato l’ordine?» Scopri come verificare la risposta.', 'collegare-chatgpt-a-zucchetti.html', 'Leggi la guida per Zucchetti')], 3)
+    return ('features_white', 'Practical guides', 'How to connect ChatGPT to your business software', None, [
+        ('book', 'Where do I start?', 'Pick a question you often ask at work and find out what to check with your software provider.', 'connect-chatgpt-to-business-software.html', 'See what to check first'),
+        ('wallet', 'ChatGPT and TeamSystem', '“Has invoice 24 been paid?” Find out which records you need to check the payment.', 'connect-chatgpt-to-teamsystem.html', 'Read the TeamSystem guide'),
+        ('bag', 'ChatGPT and Zucchetti', '“The customer accepted the quote. Have we created the order yet?” See how to check the answer.', 'connect-chatgpt-to-zucchetti.html', 'Read the Zucchetti guide')], 3)
+
+
 def development(lang):
     if lang == 'it':
         return render(lang, 'development', 'Sviluppo server MCP', dict(
@@ -265,6 +279,7 @@ def development(lang):
                      ('TeamSystem Contabilità in Cloud', 'È arrivata tutta la merce ordinata al fornitore?'),
                      ('Zucchetti Ad Hoc Revolution Web', 'Il preventivo accettato è già diventato un ordine?'),
                      ('SAP S/4HANA Cloud', 'A che punto è la consegna dell’ordine 482?')], 'gestionali'),
+                business_software_guides(lang),
                 ('faq', [
                      ('Posso collegare ChatGPT a TeamSystem, Zucchetti o SAP?', 'Dipende dal prodotto, dalla versione e dalla licenza. Verifichiamo con chi gestisce il software se la funzione richiesta è disponibile, poi controlliamo il piano dell’assistente e le regole dell’azienda.'),
                      ('Quanto costa sviluppare un server MCP?', 'Prepariamo un preventivo in base ai programmi da collegare, alle operazioni e ai profili di accesso. Il canone di hosting parte da €290 al mese, IVA esclusa. È il prezzo della gestione del server. Lo sviluppo su misura si valuta a parte.'),
@@ -304,6 +319,7 @@ def development(lang):
                  ('TeamSystem Contabilità in Cloud', 'Has everything we ordered from our supplier arrived?'),
                  ('Zucchetti Ad Hoc Revolution Web', 'Has the accepted quote been turned into an order yet?'),
                  ('SAP S/4HANA Cloud', 'What is the delivery status of order 482?')], 'software'),
+            business_software_guides(lang),
             ('faq', [
                  ('Can I connect ChatGPT to TeamSystem, Zucchetti or SAP?', 'It depends on the product, version and licence. We check the required function with your software administrator, then review the assistant plan and company policies.'),
                  ('How much does MCP development cost?', 'We quote based on systems, operations and access roles. Hosting starts at €290 per month excluding VAT for server management. Custom development is assessed separately.'),
@@ -328,6 +344,7 @@ def plugins(lang):
                  [('In ChatGPT', 'Puoi trovare app pronte o collegamenti personalizzati che la tua azienda ha abilitato.'),
                   ('In Claude', 'Un connettore permette all’assistente di consultare un altro programma o di eseguire un’operazione autorizzata.'),
                   ('Dove entra MCP', 'MCP è uno standard che l’app o il connettore può usare per comunicare con il software aziendale. Il server MCP è il programma che riceve le richieste.')],
+                 'Vuoi <a href="collegare-chatgpt-al-gestionale.html">collegare ChatGPT al gestionale</a>? Parti da una domanda che fai spesso in ufficio. '
                  'Consulta le guide ufficiali di <a href="https://help.openai.com/it-it/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> e <a href="https://support.claude.com/it/articles/11175166-iniziare-con-i-connettori-personalizzati-utilizzando-mcp-remoto">Claude</a> per piani e autorizzazioni.'),
                 connector_comparison(lang),
                 ('steps', 'Un esempio commerciale', 'Prima di inviare un sollecito', None, [
@@ -356,6 +373,7 @@ def plugins(lang):
              [('In ChatGPT', 'You may find existing apps or custom connections your organisation has enabled.'),
               ('In Claude', 'A connector allows the assistant to query another program or perform an authorised action.'),
               ('Where MCP fits', 'MCP is a standard that an app or connector can use to communicate with company software. The MCP server is the program that receives requests.')],
+             'Want to <a href="connect-chatgpt-to-business-software.html">connect ChatGPT to your business software</a>? Start with a question you often ask at work. '
              'See the official <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> and <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Claude</a> guides for plans and permissions.'),
             connector_comparison(lang),
             ('steps', 'A sales example', 'Before sending a reminder', None, [

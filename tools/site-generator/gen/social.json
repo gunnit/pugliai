@@ -70,5 +70,59 @@
     ["01", "Check the CRM"],
     ["02", "Draft a message"],
     ["03", "Review and send"]
+  ],
+  "collegare-chatgpt-al-gestionale": [
+    "ChatGPT e il gestionale",
+    "Posso promettere|12 pezzi?",
+    "Esempio con dati di fantasia",
+    "Articolo A12 · Bari",
+    ["In magazzino", "20"],
+    ["Prenotati", "11"],
+    ["Disponibili", "9"]
+  ],
+  "en/connect-chatgpt-to-business-software": [
+    "ChatGPT and your business software",
+    "Can I promise|12 units?",
+    "Example with fictional data",
+    "Item A12 · Bari",
+    ["In stock", "20"],
+    ["Reserved", "11"],
+    ["Available", "9"]
+  ],
+  "collegare-chatgpt-a-teamsystem": [
+    "ChatGPT e TeamSystem",
+    "Quanto resta|da incassare?",
+    "Fatture in Cloud · Esempio con dati di fantasia",
+    "Fattura 24 · Scadenza 12 marzo",
+    ["Totale", "1.200 €"],
+    ["Incassato", "600 €"],
+    ["Da incassare", "600 €"]
+  ],
+  "en/connect-chatgpt-to-teamsystem": [
+    "ChatGPT and TeamSystem",
+    "How much is|still due?",
+    "Fatture in Cloud · Example with fictional data",
+    "Invoice 24 · Due March 12",
+    ["Total", "€1,200"],
+    ["Paid", "€600"],
+    ["Outstanding", "€600"]
+  ],
+  "collegare-chatgpt-a-zucchetti": [
+    "ChatGPT e Zucchetti",
+    "Il preventivo 184|è già un ordine?",
+    "Ad Hoc Revolution Web · Esempio con dati di fantasia",
+    "Documenti di vendita",
+    ["Preventivo", "184"],
+    ["Ordine collegato", "72"],
+    ["Stato ordine", "Confermato"]
+  ],
+  "en/connect-chatgpt-to-zucchetti": [
+    "ChatGPT and Zucchetti",
+    "Did quote 184|become an order?",
+    "Ad Hoc Revolution Web · Example with fictional data",
+    "Sales documents",
+    ["Quote", "184"],
+    ["Linked order", "72"],
+    ["Order status", "Confirmed"]
   ]
 }
